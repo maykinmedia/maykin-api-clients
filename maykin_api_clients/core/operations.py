@@ -18,7 +18,7 @@ from typing import (
 )
 
 import msgspec
-from ape_pie.decorators import EndpointMethod, _URLPath, endpoint
+from ape_pie import EndpointMethod, URLPath, endpoint
 from requests import Response
 
 from .resources import BaseResource
@@ -53,7 +53,7 @@ A funtion or method that returns an HTTP response and the struct to decode it in
 """
 
 
-class _Operation[T, **P]:
+class Operation[T, **P]:
     """
     An operation bound to a resource.
 
@@ -71,7 +71,7 @@ class _Operation[T, **P]:
         response, output_shape = self.f(*args, **kwargs)
         return process_response(response, into=output_shape)
 
-    def returning[R](self, returns: type[R]) -> _Operation[R, P]:
+    def returning[R](self, returns: type[R]) -> Operation[R, P]:
         """
         Derive the same operation, but processing the response into ``returns``.
 
@@ -88,7 +88,7 @@ class _Operation[T, **P]:
             response, _ = f(*args, **kwargs)
             return response, returns
 
-        return _Operation(call_with_override)
+        return Operation(call_with_override)
 
 
 class _OperationMethod[S: BaseResource, **P, T]:
@@ -118,17 +118,17 @@ class _OperationMethod[S: BaseResource, **P, T]:
     @overload
     def __get__(
         self, resource: S, owner: type[object] | None = None
-    ) -> _Operation[T, P]: ...
+    ) -> Operation[T, P]: ...
 
     def __get__(
         self, resource: S | None, owner: type[object] | None = None
-    ) -> Self | _Operation[T, P]:
+    ) -> Self | Operation[T, P]:
 
         # class attribute access
         if resource is None:
             return self
 
-        operation = _Operation(self.e.__get__(resource, owner))
+        operation = Operation(self.e.__get__(resource, owner))
         # Cache on the resource. Because this is a non-data descriptor
         # (disabled __set__), the resource attribute now shadows it, so later
         # accesses skip __get__ and return the same bound resource.
@@ -165,7 +165,7 @@ class operation:
 
     def __call__[S: BaseResource, **P, T](
         self,
-        f: Callable[Concatenate[S, _URLPath, P], tuple[Response, type[T]]],
+        f: Callable[Concatenate[S, URLPath, P], tuple[Response, type[T]]],
         /,
     ) -> _OperationMethod[S, P, T]:
         if __debug__:
