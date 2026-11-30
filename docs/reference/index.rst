@@ -7,5 +7,6 @@ Python API reference
 .. toctree::
    :maxdepth: 2
 
-   clients
-   operations
+   defining-clients
+   data-types
+   resources
