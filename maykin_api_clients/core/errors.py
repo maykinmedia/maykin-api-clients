@@ -1,3 +1,6 @@
+# DISCUSSION: an impressionistic sketch, just to get the discussion started.
+# Error handling is still to be explored, see "First class error handling" in
+# docs/philosophy.rst.
 """
 Declare how error responses of an API are shaped.
 
