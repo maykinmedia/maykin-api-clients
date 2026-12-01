@@ -2,7 +2,7 @@ from collections.abc import Sequence
 
 from maykin_api_clients.core import UNSET, UnsetType
 
-from ..common import Handelsnaam, KvKDate, KvKStruct, Links
+from ..common import Handelsnaam, KvKDate, KvKStruct, Links, Rsin, Vestigingsnummer
 
 # NOTE: the Naamgeving spec (v1.1.1, see specs/kvk/naamgeving.yaml) is incorrect about
 # ``links``. Its schemas declare an object with named keys (``self``/``basisprofiel``
@@ -24,7 +24,7 @@ class NaamgevingVestiging(KvKStruct):
     * niet-commercieel: ``naam`` and ``ook_genoemd``
     """
 
-    vestigingsnummer: str  # 12 digits
+    vestigingsnummer: Vestigingsnummer
     # deviates from the spec - see the note at the top of the module
     links: Links | UnsetType = UNSET
     # CommercieleVestiging
@@ -37,7 +37,7 @@ class NaamgevingVestiging(KvKStruct):
 
 class Naamgeving(KvKStruct):
     kvk_nummer: str
-    rsin: str | UnsetType = UNSET  # 9 digits, may contain leading zeroes
+    rsin: Rsin | UnsetType = UNSET
     statutaire_naam: str | UnsetType = UNSET
     naam: str | UnsetType = UNSET  # naam or eerste handelsnaam
     # alternative name for verenigingen, stichtingen and VvE's
