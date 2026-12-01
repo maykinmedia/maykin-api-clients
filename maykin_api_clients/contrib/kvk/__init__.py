@@ -7,6 +7,7 @@ from .basisprofiel import (
     VestigingList,
 )
 from .client import KVK_PRODUCTION_URL, KVK_TEST_URL, KvKClient
+from .dates import PartialDate
 from .naamgeving import Naamgeving, NaamgevingVestiging
 from .vestigingsprofiel import VestigingsprofielParams
 from .zoeken import (
@@ -27,6 +28,7 @@ __all__ = [
     "KvKClient",
     "Naamgeving",
     "NaamgevingVestiging",
+    "PartialDate",
     "Resultaat",
     "ResultaatItem",
     "Vestiging",
