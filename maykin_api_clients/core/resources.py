@@ -2,9 +2,11 @@ from __future__ import annotations
 
 import copy
 import logging
-from typing import Self, final
+from typing import ClassVar, Self, final
 
 from ape_pie import APIClient
+
+from .errors import ErrorMap
 
 logger = logging.getLogger(__name__)
 
@@ -21,6 +23,14 @@ class BaseResource[C: APIClient]:
         class MyResource(BaseResource[ExpectedClient]):
             def retrieve(self, ...) -> ...:
                 ...
+    """
+
+    errors: ClassVar[ErrorMap] = {}
+    """
+    Error response shapes shared by all operations of the resource.
+
+    Operations can declare their own ``errors``, which take precedence. Define a base
+    resource class for an API to share the error declarations across resources.
     """
 
     _name: str = ""
