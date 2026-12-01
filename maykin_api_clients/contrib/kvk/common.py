@@ -6,12 +6,13 @@ components, like addresses, links and the error shape. They're defined once here
 """
 
 from collections.abc import Mapping, Sequence
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, ClassVar
 
 from maykin_api_clients.core import (
     UNSET,
     BaseResource,
     BaseSchemaStruct,
+    ErrorMap,
     UnsetType,
     as_params,
 )
@@ -62,12 +63,6 @@ def as_kvk_params(params: KvKStruct | None) -> Mapping[str, ParamValue] | None:
         key: (str(value).lower() if isinstance(value, bool) else value)
         for key, value in query.items()
     }
-
-
-class KvKResource(BaseResource["KvKClient"]):
-    """
-    Base resource for all KvK APIs.
-    """
 
 
 class Link(KvKStruct):
@@ -173,8 +168,16 @@ class Fout(KvKStruct):
 class ErrorResponseBody(KvKStruct):
     """
     Error body for 4xx/5xx responses.
-
-    .. todo:: Wire up once the core supports response-shape aware error handling.
     """
 
     fout: Sequence[Fout] | UnsetType = UNSET
+
+
+class KvKResource(BaseResource["KvKClient"]):
+    """
+    Base resource for all KvK APIs - they share the same error response shape.
+
+    Note that a 401 has an empty body, which results in ``exc.body`` being ``None``.
+    """
+
+    errors: ClassVar[ErrorMap] = {"default": ErrorResponseBody}
