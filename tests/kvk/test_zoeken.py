@@ -14,9 +14,9 @@ from maykin_api_clients.contrib.kvk import (
     ZoekenPostcodePostbusParams,
 )
 from maykin_api_clients.contrib.kvk.common import as_kvk_params
-from maykin_api_clients.core import UNSET
+from maykin_api_clients.core import UNSET, ClientResponseError
 
-from .data import VALID_KVK_NUMMERS
+from .data import ERROR_KVK_NUMMERS, VALID_KVK_NUMMERS, no_results_error_factory
 
 
 @pytest.mark.vcr
@@ -66,6 +66,29 @@ def test_search_pagination(kvk_client: KvKClient):
     assert resultaat.resultaten_per_pagina == 5
     assert resultaat.resultaten is not UNSET
     assert len(resultaat.resultaten) <= 5
+
+
+@pytest.mark.vcr
+def test_search_without_results(kvk_client: KvKClient):
+    # the spec documents a 404 (rather than an empty result) when nothing matches
+    with pytest.raises(ClientResponseError) as exc_info:
+        kvk_client.Zoeken.list(params=ZoekenParams(naam="bestaat-niet-xyzzy"))
+
+    exc = exc_info.value
+    assert exc.status_code == 404
+    assert exc.body == no_results_error_factory()
+
+
+@pytest.mark.vcr
+@pytest.mark.parametrize("kvk_nummer", ERROR_KVK_NUMMERS)
+def test_search_by_error_kvk_nummer(kvk_client: KvKClient, kvk_nummer: str):
+    # unlike the other APIs, Zoeken treats these as "no results" rather than IPD0005
+    with pytest.raises(ClientResponseError) as exc_info:
+        kvk_client.Zoeken.list(params=ZoekenParams(kvk_nummer=kvk_nummer))
+
+    exc = exc_info.value
+    assert exc.status_code == 404
+    assert exc.body == no_results_error_factory()
 
 
 def test_params_serialization():
