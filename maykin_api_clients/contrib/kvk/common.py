@@ -6,7 +6,9 @@ components, like addresses, links and the error shape. They're defined once here
 """
 
 from collections.abc import Mapping, Sequence
-from typing import TYPE_CHECKING, ClassVar
+from typing import TYPE_CHECKING, Annotated, ClassVar
+
+import msgspec
 
 from maykin_api_clients.core import (
     UNSET,
@@ -35,6 +37,25 @@ Dates are formatted as ``yyyymmdd`` (e.g. ``"20120101"``), not ISO-8601.
 
 Note: ``datumAanvang``/``datumEinde`` can contain partial dates with ``00`` for the
 unknown parts, so they cannot reliably be parsed into :class:`datetime.date`.
+"""
+
+# Identifiers with the patterns as declared in the specs. The constraints are only
+# checked when decoding responses - not when constructing structs or sending query
+# parameters - so only use them for response fields the spec declares a pattern for.
+#
+# NOTE: deliberately not ``type`` statements - msgspec handles TypeAliasType
+# differently (see UnsetType in maykin_api_clients.core.structs), so keep these plain
+# assignments to be sure the constraints are applied.
+
+Rsin = Annotated[str, msgspec.Meta(pattern=r"^[0-9]{9}$")]
+"""
+RSIN (Rechtspersonen en Samenwerkingsverbanden Informatienummer) - 9 digits, may
+contain leading zeroes.
+"""
+
+Vestigingsnummer = Annotated[str, msgspec.Meta(pattern=r"^[0-9]{12}$")]
+"""
+Vestigingsnummer - 12 digits.
 """
 
 

@@ -4,9 +4,10 @@ Tests against the KvK test environment.
 Record cassettes with ``pytest tests/kvk --record-mode=once``.
 """
 
+import msgspec
 import pytest
 
-from maykin_api_clients.contrib.kvk import KvKClient
+from maykin_api_clients.contrib.kvk import KvKClient, Naamgeving
 from maykin_api_clients.core import UNSET, ClientResponseError
 
 from .data import ERROR_KVK_NUMMERS, VALID_KVK_NUMMERS, not_deliverable_error_factory
@@ -57,3 +58,21 @@ def test_retrieve_naamgeving_error(kvk_client: KvKClient, kvk_nummer: str):
     exc = exc_info.value
     assert exc.status_code == 404
     assert exc.body == not_deliverable_error_factory(kvk_nummer)
+
+
+@pytest.mark.parametrize(
+    "data",
+    [
+        pytest.param({"kvkNummer": "68750110", "rsin": "85758797"}, id="rsin"),
+        pytest.param(
+            {
+                "kvkNummer": "68750110",
+                "vestigingen": [{"vestigingsnummer": "37178598"}],
+            },
+            id="vestigingsnummer",
+        ),
+    ],
+)
+def test_identifier_patterns_are_enforced(data: dict[str, object]):
+    with pytest.raises(msgspec.ValidationError, match="regex"):
+        msgspec.convert(data, type=Naamgeving)
