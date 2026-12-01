@@ -24,6 +24,7 @@ Features
    :maxdepth: 2
 
    quickstart
+   clients/index
    reference/index
    philosophy
    changelog

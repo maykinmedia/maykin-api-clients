@@ -20,4 +20,4 @@ Requirements
 Usage
 =====
 
-.. todo:: Give proper examples once there are some actual clients implemented.
+See :ref:`clients_index` for the available clients and how to use them.
