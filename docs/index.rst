@@ -10,16 +10,22 @@ Feature-complete clients for APIs in the Dutch government API landscape.
 Features
 ========
 
-* Resource-driven Python API, e.g. ``cases_client.case.create(...)``
-* Fully type-annotated for type safety and editor autocomplete support
-* Built on top of requests and `msgspec <https://msgspec.dev/>`_
-* Bring your own types if you want
+* Resource-driven Python API, e.g. ``cases_client.Zaak.create(...)``.
+* Fully type-annotated for type safety and editor autocomplete support.
+* `msgspec <https://msgspec.dev/>`_-powered, but your project can use plain (data)
+  classes if you want.
+* Bring your own replacement types at runtime if you want.
 * Only import what you need - zero overhead for unused clients.
+* Batteries included and extensible.
+* Familiarity of :mod:`requests` for client developers.
+* Composes with :mod:`zgw_consumers`.
 
 .. toctree::
    :maxdepth: 2
 
    quickstart
+   reference/index
+   philosophy
    changelog
 
 .. |build-status| image:: https://github.com/maykinmedia/maykin-api-clients/actions/workflows/ci.yml/badge.svg

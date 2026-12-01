@@ -15,3 +15,24 @@ extensions = [
 exclude_patterns = ["_build"]
 html_theme = "sphinx_rtd_theme"
 root_doc = "index"
+
+todo_include_todos = True
+
+intersphinx_mapping = {
+    "ape_pie": (
+        "https://ape-pie.readthedocs.io/en/latest/",
+        None,
+    ),
+    "msgspec": (
+        "https://msgspec.dev/",
+        None,
+    ),
+    "requests": (
+        "https://requests.readthedocs.io/en/latest/",
+        None,
+    ),
+    "zgw_consumers": (
+        "https://zgw-consumers.readthedocs.io/en/latest/",
+        None,
+    ),
+}
