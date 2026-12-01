@@ -20,6 +20,8 @@ from maykin_api_clients.core import (
 )
 from maykin_api_clients.core.operations import ParamValue
 
+from .dates import PartialDate, parse_optional
+
 if TYPE_CHECKING:
     # resolves the "KvKClient" forward reference in KvKResource for type checkers
     from .client import KvKClient  # noqa: F401
@@ -36,7 +38,8 @@ type KvKDate = str
 Dates are formatted as ``yyyymmdd`` (e.g. ``"20120101"``), not ISO-8601.
 
 Note: ``datumAanvang``/``datumEinde`` can contain partial dates with ``00`` for the
-unknown parts, so they cannot reliably be parsed into :class:`datetime.date`.
+unknown parts, so they cannot reliably be parsed into :class:`datetime.date`. Use
+:meth:`~maykin_api_clients.contrib.kvk.dates.PartialDate.parse` instead.
 """
 
 # Identifiers with the patterns as declared in the specs. The constraints are only
@@ -140,6 +143,20 @@ class MaterieleRegistratie(KvKStruct):
     # Basisprofiel of the onderneming.
     datum_aanvang: KvKDate | UnsetType = UNSET
     datum_einde: KvKDate | UnsetType = UNSET
+
+    @property
+    def aanvang(self) -> PartialDate | None:
+        """
+        :attr:`datum_aanvang` as :class:`PartialDate`, ``None`` if absent.
+        """
+        return parse_optional(self.datum_aanvang)
+
+    @property
+    def einde(self) -> PartialDate | None:
+        """
+        :attr:`datum_einde` as :class:`PartialDate`, ``None`` if absent.
+        """
+        return parse_optional(self.datum_einde)
 
 
 class SBIActiviteit(KvKStruct):
