@@ -1,0 +1,66 @@
+interactions:
+- request:
+    body: '{"type": "RaadpleegMetBurgerservicenummer", "fields": ["aNummer", "burgerservicenummer",
+      "datumEersteInschrijvingGBA", "geslacht", "leeftijd", "naam", "geboorte", "overlijden",
+      "nationaliteiten", "verblijfplaats", "immigratie", "gemeenteVanInschrijving",
+      "datumInschrijvingInGemeente", "adressering", "indicatieCurateleRegister", "gezag",
+      "verblijfstitel", "uitsluitingKiesrecht", "europeesKiesrecht", "kinderen", "ouders",
+      "partners"], "burgerservicenummer": ["999994037"]}'
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '474'
+      Content-Type:
+      - application/json
+      User-Agent:
+      - BRPClient
+    method: POST
+    uri: http://localhost:5010/haalcentraal/api/brp/personen
+  response:
+    body:
+      string: '{"type":"RaadpleegMetBurgerservicenummer","personen":[{"aNummer":"8249248594","burgerservicenummer":"999994037","datumEersteInschrijvingGBA":{"type":"Datum","datum":"1994-03-10","langFormaat":"10
+        maart 1994"},"geslacht":{"code":"V","omschrijving":"vrouw"},"leeftijd":70,"naam":{"aanduidingNaamgebruik":{"code":"P","omschrijving":"geslachtsnaam
+        echtgenoot/geregistreerd partner"},"voornamen":"Carolina","adellijkeTitelPredicaat":{"soort":"titel","code":"BS","omschrijving":"barones"},"voorvoegsel":"van
+        der","geslachtsnaam":"Hom","voorletters":"C.","volledigeNaam":"Carolina barones
+        van der Hom"},"nationaliteiten":[{"type":"Nationaliteit","nationaliteit":{"code":"0001","omschrijving":"Nederlandse"},"redenOpname":{"code":"001","omschrijving":"Wet
+        op het Nederlanderschap 1892, art. 1, onder a"},"datumIngangGeldigheid":{"type":"Datum","datum":"1955-12-12","langFormaat":"12
+        december 1955"}}],"geboorte":{"land":{"code":"6030","omschrijving":"Nederland"},"plaats":{"code":"0344","omschrijving":"Utrecht"},"datum":{"type":"Datum","datum":"1955-12-12","langFormaat":"12
+        december 1955"}},"verblijfplaats":{"type":"Adres","verblijfadres":{"officieleStraatnaam":"Fahrenheitstraat","korteStraatnaam":"Fahrenheitstraat","huisnummer":190,"postcode":"2561EH","woonplaats":"''s-Gravenhage"},"functieAdres":{"code":"W","omschrijving":"woonadres"},"adresseerbaarObjectIdentificatie":"0518010000786152","nummeraanduidingIdentificatie":"0518200000786161","datumVan":{"type":"Datum","datum":"1992-04-01","langFormaat":"1
+        april 1992"},"datumIngangGeldigheid":{"type":"Datum","datum":"2011-11-01","langFormaat":"1
+        november 2011"}},"gemeenteVanInschrijving":{"code":"0518","omschrijving":"''s-Gravenhage"},"datumInschrijvingInGemeente":{"type":"Datum","datum":"1971-07-12","langFormaat":"12
+        juli 1971"},"adressering":{"aanhef":"Hoogwelgeboren vrouwe","aanschrijfwijze":{"naam":"C.
+        barones van Brest naar Kempen","aanspreekvorm":"De hoogwelgeboren vrouwe"},"gebruikInLopendeTekst":"barones
+        van Brest naar Kempen","adresregel1":"Fahrenheitstraat 190","adresregel2":"2561
+        EH  ''S-GRAVENHAGE"},"gezag":[],"kinderen":[{"naam":{"voornamen":"Petronella","adellijkeTitelPredicaat":{"soort":"predicaat","code":"JV","omschrijving":"jonkvrouw"},"voorvoegsel":"van","geslachtsnaam":"Brest
+        naar Kempen","voorletters":"P."},"geboorte":{"land":{"code":"6030","omschrijving":"Nederland"},"plaats":{"code":"0518","omschrijving":"''s-Gravenhage"},"datum":{"type":"Datum","datum":"1988-04-25","langFormaat":"25
+        april 1988"}},"burgerservicenummer":"999995029"},{"naam":{"voornamen":"Jozef
+        Petrus","adellijkeTitelPredicaat":{"soort":"titel","code":"B","omschrijving":"baron"},"voorvoegsel":"van","geslachtsnaam":"Brest
+        naar Kempen","voorletters":"J.P."},"geboorte":{"land":{"code":"6030","omschrijving":"Nederland"},"plaats":{"code":"0518","omschrijving":"''s-Gravenhage"},"datum":{"type":"Datum","datum":"1983-01-23","langFormaat":"23
+        januari 1983"}}}],"ouders":[{"datumIngangFamilierechtelijkeBetrekking":{"type":"Datum","datum":"1955-12-12","langFormaat":"12
+        december 1955"},"naam":{"voornamen":"Andrea","adellijkeTitelPredicaat":{"soort":"titel","code":"BS","omschrijving":"barones"},"geslachtsnaam":"Gram","voorletters":"A."},"geboorte":{"land":{"code":"6030","omschrijving":"Nederland"},"plaats":{"code":"0344","omschrijving":"Utrecht"},"datum":{"type":"Datum","datum":"1930-12-01","langFormaat":"1
+        december 1930"}},"geslacht":{"code":"V","omschrijving":"vrouw"},"ouderAanduiding":"1"},{"datumIngangFamilierechtelijkeBetrekking":{"type":"Datum","datum":"1955-12-12","langFormaat":"12
+        december 1955"},"naam":{"voornamen":"Christoffel","adellijkeTitelPredicaat":{"soort":"titel","code":"B","omschrijving":"baron"},"voorvoegsel":"van
+        der","geslachtsnaam":"Hom","voorletters":"C."},"geboorte":{"land":{"code":"6030","omschrijving":"Nederland"},"plaats":{"code":"0947","omschrijving":"Neer"},"datum":{"type":"Datum","datum":"1930-01-18","langFormaat":"18
+        januari 1930"}},"geslacht":{"code":"M","omschrijving":"man"},"ouderAanduiding":"2"}],"partners":[{"naam":{"voornamen":"Marcelius
+        Gerardus Franciscus Michaelis Vincentius","adellijkeTitelPredicaat":{"soort":"titel","code":"B","omschrijving":"baron"},"voorvoegsel":"van","geslachtsnaam":"Brest
+        naar Kempen","voorletters":"M.G.F.M.V."},"geboorte":{"land":{"code":"6030","omschrijving":"Nederland"},"plaats":{"code":"0947","omschrijving":"Neer"},"datum":{"type":"Datum","datum":"1954-04-21","langFormaat":"21
+        april 1954"}},"aangaanHuwelijkPartnerschap":{"datum":{"type":"Datum","datum":"1982-05-11","langFormaat":"11
+        mei 1982"},"land":{"code":"6030","omschrijving":"Nederland"},"plaats":{"code":"0518","omschrijving":"''s-Gravenhage"}},"burgerservicenummer":"999993422","geslacht":{"code":"M","omschrijving":"man"},"soortVerbintenis":{"code":"H","omschrijving":"huwelijk"}}]}]}'
+    headers:
+      Content-Length:
+      - '4784'
+      Content-Type:
+      - application/json; charset=utf-8
+      Date:
+      - Tue, 01 Dec 2026 16:43:08 GMT
+      Server:
+      - Kestrel
+    status:
+      code: 200
+      message: OK
+version: 1

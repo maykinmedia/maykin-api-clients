@@ -1,0 +1,39 @@
+interactions:
+- request:
+    body: '{"type": "RaadpleegMetBurgerservicenummer", "fields": ["gezag"], "burgerservicenummer":
+      ["999970094"]}'
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '102'
+      Content-Type:
+      - application/json
+      User-Agent:
+      - BRPClient
+    method: POST
+    uri: http://localhost:5010/haalcentraal/api/brp/personen
+  response:
+    body:
+      string: '{"type":"RaadpleegMetBurgerservicenummer","personen":[{"gezag":[{"type":"EenhoofdigOuderlijkGezag","ouder":{"burgerservicenummer":"999970094","naam":{"volledigeNaam":"Olga
+        Oostingh"}},"minderjarige":{"burgerservicenummer":"999970100","naam":{"volledigeNaam":"Olle
+        Oostingh"},"leeftijd":4}},{"type":"GezamenlijkGezag","ouder":{"burgerservicenummer":"999970094","naam":{"volledigeNaam":"Olga
+        Oostingh"}},"derde":{"type":"OnbekendeDerde"},"minderjarige":{"burgerservicenummer":"999970112","naam":{"volledigeNaam":"Onne
+        Oostingh"},"leeftijd":4}}]}]}'
+    headers:
+      Content-Length:
+      - '545'
+      Content-Type:
+      - application/json; charset=utf-8
+      Date:
+      - Tue, 01 Dec 2026 16:43:09 GMT
+      Server:
+      - Kestrel
+    status:
+      code: 200
+      message: OK
+version: 1

@@ -1,0 +1,40 @@
+interactions:
+- request:
+    body: '{"type": "RaadpleegMetBurgerservicenummer", "fields": ["nationaliteiten"],
+      "burgerservicenummer": ["999991504"]}'
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '112'
+      Content-Type:
+      - application/json
+      User-Agent:
+      - BRPClient
+    method: POST
+    uri: http://localhost:5010/haalcentraal/api/brp/personen
+  response:
+    body:
+      string: '{"type":"RaadpleegMetBurgerservicenummer","personen":[{"nationaliteiten":[{"type":"Staatloos","datumIngangGeldigheid":{"type":"DatumOnbekend","onbekend":true,"langFormaat":"onbekend"}}],"opschortingBijhouding":{"datum":{"type":"Datum","datum":"2012-10-01","langFormaat":"1
+        oktober 2012"},"reden":{"code":"R","omschrijving":"pl is aangelegd in de rni"}},"rni":[{"deelnemer":{"code":"0401","omschrijving":"CAK
+        (inzake zorgverzekeringen)"},"categorie":"Persoon"},{"deelnemer":{"code":"0401","omschrijving":"CAK
+        (inzake zorgverzekeringen)"},"categorie":"Verblijfplaats"},{"deelnemer":{"code":"0401","omschrijving":"CAK
+        (inzake zorgverzekeringen)"},"categorie":"Nationaliteit"}],"verificatie":{"datum":{"type":"Datum","datum":"2012-10-20","langFormaat":"20
+        oktober 2012"},"omschrijving":"Correctie adres"}}]}'
+    headers:
+      Content-Length:
+      - '803'
+      Content-Type:
+      - application/json; charset=utf-8
+      Date:
+      - Tue, 01 Dec 2026 16:43:09 GMT
+      Server:
+      - Kestrel
+    status:
+      code: 200
+      message: OK
+version: 1

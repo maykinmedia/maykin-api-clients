@@ -1,0 +1,36 @@
+interactions:
+- request:
+    body: '{"type": "RaadpleegMetBurgerservicenummer", "fields": ["geboorte.datum"],
+      "burgerservicenummer": ["999995856"]}'
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '111'
+      Content-Type:
+      - application/json
+      User-Agent:
+      - BRPClient
+    method: POST
+    uri: http://localhost:5010/haalcentraal/api/brp/personen
+  response:
+    body:
+      string: '{"type":"RaadpleegMetBurgerservicenummer","personen":[{"geboorte":{"datum":{"type":"JaarMaandDatum","jaar":1975,"maand":2,"langFormaat":"februari
+        1975"}}}]}'
+    headers:
+      Content-Length:
+      - '156'
+      Content-Type:
+      - application/json; charset=utf-8
+      Date:
+      - Tue, 01 Dec 2026 16:43:09 GMT
+      Server:
+      - Kestrel
+    status:
+      code: 200
+      message: OK
+version: 1

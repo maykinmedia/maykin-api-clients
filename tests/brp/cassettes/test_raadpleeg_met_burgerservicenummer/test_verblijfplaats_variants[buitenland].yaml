@@ -1,0 +1,39 @@
+interactions:
+- request:
+    body: '{"type": "RaadpleegMetBurgerservicenummer", "fields": ["verblijfplaats"],
+      "burgerservicenummer": ["999998754"]}'
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '111'
+      Content-Type:
+      - application/json
+      User-Agent:
+      - BRPClient
+    method: POST
+    uri: http://localhost:5010/haalcentraal/api/brp/personen
+  response:
+    body:
+      string: "{\"type\":\"RaadpleegMetBurgerservicenummer\",\"personen\":[{\"opschortingBijhouding\":{\"datum\":{\"type\":\"Datum\",\"datum\":\"2018-12-01\",\"langFormaat\":\"1
+        december 2018\"},\"reden\":{\"code\":\"E\",\"omschrijving\":\"emigratie\"}},\"verblijfplaats\":{\"type\":\"VerblijfplaatsBuitenland\",\"verblijfadres\":{\"regel1\":\"51
+        Little Bourke Straat\",\"regel2\":\"3000 Melbourne\",\"land\":{\"code\":\"6016\",\"omschrijving\":\"Australi\xEB\"}},\"datumVan\":{\"type\":\"Datum\",\"datum\":\"2018-12-01\",\"langFormaat\":\"1
+        december 2018\"},\"datumIngangGeldigheid\":{\"type\":\"Datum\",\"datum\":\"2018-12-01\",\"langFormaat\":\"1
+        december 2018\"}}}]}"
+    headers:
+      Content-Length:
+      - '567'
+      Content-Type:
+      - application/json; charset=utf-8
+      Date:
+      - Tue, 01 Dec 2026 16:43:09 GMT
+      Server:
+      - Kestrel
+    status:
+      code: 200
+      message: OK
+version: 1

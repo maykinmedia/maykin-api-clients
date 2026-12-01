@@ -1,0 +1,55 @@
+interactions:
+- request:
+    body: '{"type": "RaadpleegMetBurgerservicenummer", "fields": ["aNummer", "burgerservicenummer",
+      "datumEersteInschrijvingGBA", "geslacht", "leeftijd", "naam", "geboorte", "overlijden",
+      "nationaliteiten", "verblijfplaats", "immigratie", "gemeenteVanInschrijving",
+      "datumInschrijvingInGemeente", "adressering", "indicatieCurateleRegister", "gezag",
+      "verblijfstitel", "uitsluitingKiesrecht", "europeesKiesrecht", "kinderen", "ouders",
+      "partners"], "burgerservicenummer": ["999998572"]}'
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '474'
+      Content-Type:
+      - application/json
+      User-Agent:
+      - BRPClient
+    method: POST
+    uri: http://localhost:5010/haalcentraal/api/brp/personen
+  response:
+    body:
+      string: '{"type":"RaadpleegMetBurgerservicenummer","personen":[{"aNummer":"1343796029","burgerservicenummer":"999998572","datumEersteInschrijvingGBA":{"type":"Datum","datum":"2013-10-01","langFormaat":"1
+        oktober 2013"},"geslacht":{"code":"V","omschrijving":"vrouw"},"leeftijd":13,"naam":{"aanduidingNaamgebruik":{"code":"E","omschrijving":"eigen
+        geslachtsnaam"},"voornamen":"Eline","geslachtsnaam":"Eizenga","voorletters":"E.","volledigeNaam":"Eline
+        Eizenga"},"nationaliteiten":[{"type":"Nationaliteit","nationaliteit":{"code":"0001","omschrijving":"Nederlandse"},"redenOpname":{"code":"017","omschrijving":"Rijkswet
+        op het Nederlanderschap 1984, art. 3, lid 1"},"datumIngangGeldigheid":{"type":"Datum","datum":"2013-10-01","langFormaat":"1
+        oktober 2013"}}],"geboorte":{"land":{"code":"6030","omschrijving":"Nederland"},"plaats":{"code":"0518","omschrijving":"''s-Gravenhage"},"datum":{"type":"Datum","datum":"2013-10-01","langFormaat":"1
+        oktober 2013"}},"verblijfplaats":{"type":"Adres","verblijfadres":{"officieleStraatnaam":"Turfmarkt","korteStraatnaam":"Turfmarkt","huisnummer":9,"postcode":"2511CA","woonplaats":"''s-Gravenhage"},"functieAdres":{"code":"W","omschrijving":"woonadres"},"adresseerbaarObjectIdentificatie":"0518010000583532","nummeraanduidingIdentificatie":"0518200000583532","datumVan":{"type":"Datum","datum":"2013-10-01","langFormaat":"1
+        oktober 2013"},"datumIngangGeldigheid":{"type":"Datum","datum":"2013-10-01","langFormaat":"1
+        oktober 2013"}},"gemeenteVanInschrijving":{"code":"0518","omschrijving":"''s-Gravenhage"},"datumInschrijvingInGemeente":{"type":"Datum","datum":"2013-10-01","langFormaat":"1
+        oktober 2013"},"adressering":{"aanhef":"Geachte mevrouw Eizenga","aanschrijfwijze":{"naam":"E.
+        Eizenga"},"gebruikInLopendeTekst":"mevrouw Eizenga","adresregel1":"Turfmarkt
+        9","adresregel2":"2511 CA  ''S-GRAVENHAGE"},"gezag":[{"type":"Voogdij","derden":[],"minderjarige":{"burgerservicenummer":"999998572","naam":{"volledigeNaam":"Eline
+        Eizenga"},"leeftijd":13}}],"kinderen":[],"ouders":[{"datumIngangFamilierechtelijkeBetrekking":{"type":"Datum","datum":"2013-10-01","langFormaat":"1
+        oktober 2013"},"naam":{"voornamen":"Erica","geslachtsnaam":"Elbertsen","voorletters":"E."},"geboorte":{"land":{"code":"6030","omschrijving":"Nederland"},"plaats":{"code":"0518","omschrijving":"''s-Gravenhage"},"datum":{"type":"Datum","datum":"1980-10-01","langFormaat":"1
+        oktober 1980"}},"burgerservicenummer":"999998547","geslacht":{"code":"V","omschrijving":"vrouw"},"ouderAanduiding":"1"},{"datumIngangFamilierechtelijkeBetrekking":{"type":"Datum","datum":"2013-10-01","langFormaat":"1
+        oktober 2013"},"naam":{"voornamen":"Evert","geslachtsnaam":"Eizenga","voorletters":"E."},"geboorte":{"land":{"code":"6030","omschrijving":"Nederland"},"plaats":{"code":"0518","omschrijving":"''s-Gravenhage"},"datum":{"type":"Datum","datum":"1978-10-01","langFormaat":"1
+        oktober 1978"}},"burgerservicenummer":"999998559","geslacht":{"code":"M","omschrijving":"man"},"ouderAanduiding":"2"}],"partners":[]}]}'
+    headers:
+      Content-Length:
+      - '2990'
+      Content-Type:
+      - application/json; charset=utf-8
+      Date:
+      - Tue, 01 Dec 2026 16:43:08 GMT
+      Server:
+      - Kestrel
+    status:
+      code: 200
+      message: OK
+version: 1

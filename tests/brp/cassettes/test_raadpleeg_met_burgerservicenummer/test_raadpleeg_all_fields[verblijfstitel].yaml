@@ -1,0 +1,55 @@
+interactions:
+- request:
+    body: '{"type": "RaadpleegMetBurgerservicenummer", "fields": ["aNummer", "burgerservicenummer",
+      "datumEersteInschrijvingGBA", "geslacht", "leeftijd", "naam", "geboorte", "overlijden",
+      "nationaliteiten", "verblijfplaats", "immigratie", "gemeenteVanInschrijving",
+      "datumInschrijvingInGemeente", "adressering", "indicatieCurateleRegister", "gezag",
+      "verblijfstitel", "uitsluitingKiesrecht", "europeesKiesrecht", "kinderen", "ouders",
+      "partners"], "burgerservicenummer": ["999992399"]}'
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '474'
+      Content-Type:
+      - application/json
+      User-Agent:
+      - BRPClient
+    method: POST
+    uri: http://localhost:5010/haalcentraal/api/brp/personen
+  response:
+    body:
+      string: "{\"type\":\"RaadpleegMetBurgerservicenummer\",\"personen\":[{\"aNummer\":\"6571253654\",\"burgerservicenummer\":\"999992399\",\"datumEersteInschrijvingGBA\":{\"type\":\"Datum\",\"datum\":\"1994-09-21\",\"langFormaat\":\"21
+        september 1994\"},\"geslacht\":{\"code\":\"V\",\"omschrijving\":\"vrouw\"},\"leeftijd\":34,\"naam\":{\"aanduidingNaamgebruik\":{\"code\":\"E\",\"omschrijving\":\"eigen
+        geslachtsnaam\"},\"voornamen\":\"Bahareh\",\"geslachtsnaam\":\"Kumari\",\"voorletters\":\"B.\",\"volledigeNaam\":\"Bahareh
+        Kumari\"},\"nationaliteiten\":[{\"type\":\"Nationaliteit\",\"nationaliteit\":{\"code\":\"0315\",\"omschrijving\":\"Iraanse\"},\"redenOpname\":{\"code\":\"301\",\"omschrijving\":\"Vaststelling
+        bezit vreemde nationaliteit\"},\"datumIngangGeldigheid\":{\"type\":\"DatumOnbekend\",\"onbekend\":true,\"langFormaat\":\"onbekend\"}}],\"geboorte\":{\"land\":{\"code\":\"5012\",\"omschrijving\":\"Iran\"},\"plaats\":{\"omschrijving\":\"Teheran\"},\"datum\":{\"type\":\"Datum\",\"datum\":\"1992-03-21\",\"langFormaat\":\"21
+        maart 1992\"}},\"verblijfplaats\":{\"type\":\"Adres\",\"verblijfadres\":{\"korteStraatnaam\":\"Amp\xE8restraat\",\"huisnummer\":4,\"postcode\":\"1098NK\",\"woonplaats\":\"Amsterdam\"},\"functieAdres\":{\"code\":\"W\",\"omschrijving\":\"woonadres\"},\"datumVan\":{\"type\":\"Datum\",\"datum\":\"1995-10-20\",\"langFormaat\":\"20
+        oktober 1995\"},\"datumIngangGeldigheid\":{\"type\":\"Datum\",\"datum\":\"1995-10-20\",\"langFormaat\":\"20
+        oktober 1995\"}},\"immigratie\":{\"datumVestigingInNederland\":{\"type\":\"Datum\",\"datum\":\"1994-09-14\",\"langFormaat\":\"14
+        september 1994\"},\"indicatieVestigingVanuitBuitenland\":true,\"landVanwaarIngeschreven\":{\"code\":\"5012\",\"omschrijving\":\"Iran\"}},\"gemeenteVanInschrijving\":{\"code\":\"0363\",\"omschrijving\":\"Amsterdam\"},\"datumInschrijvingInGemeente\":{\"type\":\"Datum\",\"datum\":\"1994-09-14\",\"langFormaat\":\"14
+        september 1994\"},\"adressering\":{\"aanhef\":\"Geachte mevrouw Kumari\",\"aanschrijfwijze\":{\"naam\":\"B.
+        Kumari\"},\"gebruikInLopendeTekst\":\"mevrouw Kumari\",\"adresregel1\":\"Amp\xE8restraat
+        4\",\"adresregel2\":\"1098 NK  AMSTERDAM\"},\"gezag\":[],\"verblijfstitel\":{\"datumIngang\":{\"type\":\"Datum\",\"datum\":\"2011-03-21\",\"langFormaat\":\"21
+        maart 2011\"},\"aanduiding\":{\"code\":\"25\",\"omschrijving\":\"Vw 2000 art.
+        8, sub b, verg. reg. onbep. tijd of langdurig ingez., arbeid vrij\"}},\"kinderen\":[],\"ouders\":[{\"datumIngangFamilierechtelijkeBetrekking\":{\"type\":\"Datum\",\"datum\":\"1993-04-12\",\"langFormaat\":\"12
+        april 1993\"},\"naam\":{\"voornamen\":\"Zahra\",\"geslachtsnaam\":\"Sohrabi\",\"voorletters\":\"Z.\"},\"geboorte\":{\"land\":{\"code\":\"5012\",\"omschrijving\":\"Iran\"},\"plaats\":{\"omschrijving\":\"Teheran\"},\"datum\":{\"type\":\"Datum\",\"datum\":\"1961-10-14\",\"langFormaat\":\"14
+        oktober 1961\"}},\"burgerservicenummer\":\"999990809\",\"geslacht\":{\"code\":\"V\",\"omschrijving\":\"vrouw\"},\"ouderAanduiding\":\"1\"},{\"datumIngangFamilierechtelijkeBetrekking\":{\"type\":\"DatumOnbekend\",\"onbekend\":true,\"langFormaat\":\"onbekend\"},\"naam\":{\"voornamen\":\"Valiallah\",\"geslachtsnaam\":\"Kumari\",\"voorletters\":\"V.\"},\"geboorte\":{\"land\":{\"code\":\"5012\",\"omschrijving\":\"Iran\"},\"plaats\":{\"omschrijving\":\"Teheran\"},\"datum\":{\"type\":\"Datum\",\"datum\":\"1953-09-19\",\"langFormaat\":\"19
+        september 1953\"}},\"geslacht\":{\"code\":\"M\",\"omschrijving\":\"man\"},\"ouderAanduiding\":\"2\"}],\"partners\":[]}]}"
+    headers:
+      Content-Length:
+      - '3035'
+      Content-Type:
+      - application/json; charset=utf-8
+      Date:
+      - Tue, 01 Dec 2026 16:43:09 GMT
+      Server:
+      - Kestrel
+    status:
+      code: 200
+      message: OK
+version: 1

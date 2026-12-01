@@ -1,0 +1,56 @@
+interactions:
+- request:
+    body: '{"type": "RaadpleegMetBurgerservicenummer", "fields": ["aNummer", "burgerservicenummer",
+      "datumEersteInschrijvingGBA", "geslacht", "leeftijd", "naam", "geboorte", "overlijden",
+      "nationaliteiten", "verblijfplaats", "immigratie", "gemeenteVanInschrijving",
+      "datumInschrijvingInGemeente", "adressering", "indicatieCurateleRegister", "gezag",
+      "verblijfstitel", "uitsluitingKiesrecht", "europeesKiesrecht", "kinderen", "ouders",
+      "partners"], "burgerservicenummer": ["999991504"]}'
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '474'
+      Content-Type:
+      - application/json
+      User-Agent:
+      - BRPClient
+    method: POST
+    uri: http://localhost:5010/haalcentraal/api/brp/personen
+  response:
+    body:
+      string: '{"type":"RaadpleegMetBurgerservicenummer","personen":[{"aNummer":"4090582023","burgerservicenummer":"999991504","datumEersteInschrijvingGBA":{"type":"Datum","datum":"2012-10-01","langFormaat":"1
+        oktober 2012"},"geslacht":{"code":"M","omschrijving":"man"},"leeftijd":38,"naam":{"voornamen":"Thanatossy","geslachtsnaam":"Olympossos","voorletters":"T.","volledigeNaam":"Thanatossy
+        Olympossos"},"nationaliteiten":[{"type":"Staatloos","datumIngangGeldigheid":{"type":"DatumOnbekend","onbekend":true,"langFormaat":"onbekend"}}],"geboorte":{"land":{"code":"6030","omschrijving":"Nederland"},"plaats":{"code":"0109","omschrijving":"Coevorden"},"datum":{"type":"Datum","datum":"1988-04-01","langFormaat":"1
+        april 1988"}},"opschortingBijhouding":{"datum":{"type":"Datum","datum":"2012-10-01","langFormaat":"1
+        oktober 2012"},"reden":{"code":"R","omschrijving":"pl is aangelegd in de rni"}},"verblijfplaats":{"type":"VerblijfplaatsBuitenland","verblijfadres":{"regel1":"Av.
+        Vasco de Quiroga 3000/7","regel2":"01210 Mexico-Stad","regel3":"Edificio Calakmul,
+        Colonia","land":{"code":"5095","omschrijving":"Aruba"}},"datumVan":{"type":"Datum","datum":"2012-10-01","langFormaat":"1
+        oktober 2012"},"datumIngangGeldigheid":{"type":"Datum","datum":"2012-10-01","langFormaat":"1
+        oktober 2012"}},"gemeenteVanInschrijving":{"code":"1999","omschrijving":"Registratie
+        Niet Ingezetenen (RNI)"},"datumInschrijvingInGemeente":{"type":"Datum","datum":"2012-10-01","langFormaat":"1
+        oktober 2012"},"adressering":{"aanhef":"Geachte heer Olympossos","aanschrijfwijze":{"naam":"T.
+        Olympossos"},"gebruikInLopendeTekst":"de heer Olympossos","adresregel1":"Av.
+        Vasco de Quiroga 3000/7","adresregel2":"01210 Mexico-Stad","adresregel3":"Edificio
+        Calakmul, Colonia","land":{"code":"5095","omschrijving":"Aruba"}},"gezag":[],"kinderen":[],"ouders":[],"partners":[],"rni":[{"deelnemer":{"code":"0401","omschrijving":"CAK
+        (inzake zorgverzekeringen)"},"categorie":"Persoon"},{"deelnemer":{"code":"0401","omschrijving":"CAK
+        (inzake zorgverzekeringen)"},"categorie":"Verblijfplaats"},{"deelnemer":{"code":"0401","omschrijving":"CAK
+        (inzake zorgverzekeringen)"},"categorie":"Nationaliteit"}],"verificatie":{"datum":{"type":"Datum","datum":"2012-10-20","langFormaat":"20
+        oktober 2012"},"omschrijving":"Correctie adres"}}]}'
+    headers:
+      Content-Length:
+      - '2275'
+      Content-Type:
+      - application/json; charset=utf-8
+      Date:
+      - Tue, 01 Dec 2026 16:43:08 GMT
+      Server:
+      - Kestrel
+    status:
+      code: 200
+      message: OK
+version: 1

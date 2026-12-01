@@ -1,0 +1,61 @@
+interactions:
+- request:
+    body: '{"type": "RaadpleegMetBurgerservicenummer", "fields": ["aNummer", "burgerservicenummer",
+      "datumEersteInschrijvingGBA", "geslacht", "leeftijd", "naam", "geboorte", "overlijden",
+      "nationaliteiten", "verblijfplaats", "immigratie", "gemeenteVanInschrijving",
+      "datumInschrijvingInGemeente", "adressering", "indicatieCurateleRegister", "gezag",
+      "verblijfstitel", "uitsluitingKiesrecht", "europeesKiesrecht", "kinderen", "ouders",
+      "partners"], "burgerservicenummer": ["999991929"]}'
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '474'
+      Content-Type:
+      - application/json
+      User-Agent:
+      - BRPClient
+    method: POST
+    uri: http://localhost:5010/haalcentraal/api/brp/personen
+  response:
+    body:
+      string: "{\"type\":\"RaadpleegMetBurgerservicenummer\",\"personen\":[{\"aNummer\":\"5875306514\",\"burgerservicenummer\":\"999991929\",\"datumEersteInschrijvingGBA\":{\"type\":\"Datum\",\"datum\":\"1994-09-30\",\"langFormaat\":\"30
+        september 1994\"},\"geslacht\":{\"code\":\"V\",\"omschrijving\":\"vrouw\"},\"uitsluitingKiesrecht\":{\"uitgeslotenVanKiesrecht\":true},\"leeftijd\":70,\"naam\":{\"aanduidingNaamgebruik\":{\"code\":\"V\",\"omschrijving\":\"geslachtsnaam
+        echtgenoot/geregistreerd partner voor eigen geslachtsnaam\"},\"voornamen\":\"Yvonne
+        Johanna\",\"geslachtsnaam\":\"Kierkegaard\",\"voorletters\":\"Y.J.\",\"volledigeNaam\":\"Yvonne
+        Johanna Kierkegaard\"},\"nationaliteiten\":[{\"type\":\"Nationaliteit\",\"nationaliteit\":{\"code\":\"0001\",\"omschrijving\":\"Nederlandse\"},\"redenOpname\":{\"code\":\"001\",\"omschrijving\":\"Wet
+        op het Nederlanderschap 1892, art. 1, onder a\"},\"datumIngangGeldigheid\":{\"type\":\"Datum\",\"datum\":\"1956-11-15\",\"langFormaat\":\"15
+        november 1956\"}}],\"geboorte\":{\"land\":{\"code\":\"6030\",\"omschrijving\":\"Nederland\"},\"plaats\":{\"code\":\"0518\",\"omschrijving\":\"'s-Gravenhage\"},\"datum\":{\"type\":\"Datum\",\"datum\":\"1956-11-15\",\"langFormaat\":\"15
+        november 1956\"}},\"verblijfplaats\":{\"type\":\"Adres\",\"verblijfadres\":{\"korteStraatnaam\":\"Rodenrijselaan\",\"huisnummer\":15,\"huisletter\":\"a\",\"postcode\":\"3037XB\"},\"functieAdres\":{\"code\":\"B\",\"omschrijving\":\"briefadres\"},\"datumVan\":{\"type\":\"Datum\",\"datum\":\"2004-12-01\",\"langFormaat\":\"1
+        december 2004\"},\"datumIngangGeldigheid\":{\"type\":\"Datum\",\"datum\":\"2004-12-01\",\"langFormaat\":\"1
+        december 2004\"}},\"gemeenteVanInschrijving\":{\"code\":\"0599\",\"omschrijving\":\"Rotterdam\"},\"datumInschrijvingInGemeente\":{\"type\":\"Datum\",\"datum\":\"2002-04-23\",\"langFormaat\":\"23
+        april 2002\"},\"adressering\":{\"aanhef\":\"Geachte mevrouw Bronwa\xDFer-Kierkegaard\",\"aanschrijfwijze\":{\"naam\":\"Y.J.
+        Bronwa\xDFer-Kierkegaard\"},\"gebruikInLopendeTekst\":\"mevrouw Bronwa\xDFer-Kierkegaard\",\"adresregel1\":\"Rodenrijselaan
+        15 a\",\"adresregel2\":\"3037 XB  ROTTERDAM\"},\"gezag\":[],\"kinderen\":[{\"naam\":{\"voornamen\":\"Ingeborg
+        Elvira\",\"geslachtsnaam\":\"Bronwa\xDFer\",\"voorletters\":\"I.E.\"},\"geboorte\":{\"land\":{\"code\":\"6030\",\"omschrijving\":\"Nederland\"},\"plaats\":{\"code\":\"0548\",\"omschrijving\":\"Leidschendam\"},\"datum\":{\"type\":\"Datum\",\"datum\":\"1979-06-07\",\"langFormaat\":\"7
+        juni 1979\"}},\"burgerservicenummer\":\"999992752\"},{\"naam\":{\"voornamen\":\"Kilian
+        Sebastiaan Arok\",\"geslachtsnaam\":\"Bronwasser\",\"voorletters\":\"K.S.A.\"},\"geboorte\":{\"land\":{\"code\":\"6030\",\"omschrijving\":\"Nederland\"},\"plaats\":{\"code\":\"0548\",\"omschrijving\":\"Leidschendam\"},\"datum\":{\"type\":\"Datum\",\"datum\":\"1977-11-19\",\"langFormaat\":\"19
+        november 1977\"}},\"burgerservicenummer\":\"999995224\"}],\"ouders\":[{\"datumIngangFamilierechtelijkeBetrekking\":{\"type\":\"Datum\",\"datum\":\"1956-11-15\",\"langFormaat\":\"15
+        november 1956\"},\"naam\":{\"voornamen\":\"Christina Maria\",\"geslachtsnaam\":\"Maassen\",\"voorletters\":\"C.M.\"},\"geboorte\":{\"land\":{\"code\":\"6030\",\"omschrijving\":\"Nederland\"},\"plaats\":{\"code\":\"1033\",\"omschrijving\":\"Buggenum\"},\"datum\":{\"type\":\"Datum\",\"datum\":\"1928-09-05\",\"langFormaat\":\"5
+        september 1928\"}},\"burgerservicenummer\":\"999995078\",\"geslacht\":{\"code\":\"V\",\"omschrijving\":\"vrouw\"},\"ouderAanduiding\":\"1\"},{\"datumIngangFamilierechtelijkeBetrekking\":{\"type\":\"Datum\",\"datum\":\"1956-11-15\",\"langFormaat\":\"15
+        november 1956\"},\"naam\":{\"voornamen\":\"Leonardus Fredericus\",\"geslachtsnaam\":\"Kierkegaard\",\"voorletters\":\"L.F.\"},\"geboorte\":{\"land\":{\"code\":\"6030\",\"omschrijving\":\"Nederland\"},\"plaats\":{\"code\":\"0835\",\"omschrijving\":\"Ravenstein\"},\"datum\":{\"type\":\"Datum\",\"datum\":\"1926-05-05\",\"langFormaat\":\"5
+        mei 1926\"}},\"burgerservicenummer\":\"999993021\",\"geslacht\":{\"code\":\"M\",\"omschrijving\":\"man\"},\"ouderAanduiding\":\"2\"}],\"partners\":[{\"naam\":{\"voornamen\":\"Robert\",\"geslachtsnaam\":\"Bronwa\xDFer\",\"voorletters\":\"R.\"},\"geboorte\":{\"land\":{\"code\":\"6030\",\"omschrijving\":\"Nederland\"},\"plaats\":{\"code\":\"0548\",\"omschrijving\":\"Leidschendam\"},\"datum\":{\"type\":\"Datum\",\"datum\":\"1953-07-22\",\"langFormaat\":\"22
+        juli 1953\"}},\"aangaanHuwelijkPartnerschap\":{\"datum\":{\"type\":\"Datum\",\"datum\":\"1976-10-12\",\"langFormaat\":\"12
+        oktober 1976\"},\"land\":{\"code\":\"6030\",\"omschrijving\":\"Nederland\"},\"plaats\":{\"code\":\"0518\",\"omschrijving\":\"'s-Gravenhage\"}},\"burgerservicenummer\":\"999992971\",\"geslacht\":{\"code\":\"M\",\"omschrijving\":\"man\"},\"soortVerbintenis\":{\"code\":\"H\",\"omschrijving\":\"huwelijk\"}}]}]}"
+    headers:
+      Content-Length:
+      - '4195'
+      Content-Type:
+      - application/json; charset=utf-8
+      Date:
+      - Tue, 01 Dec 2026 16:43:09 GMT
+      Server:
+      - Kestrel
+    status:
+      code: 200
+      message: OK
+version: 1

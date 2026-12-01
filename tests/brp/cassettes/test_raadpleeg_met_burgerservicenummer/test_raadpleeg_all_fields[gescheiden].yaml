@@ -1,0 +1,61 @@
+interactions:
+- request:
+    body: '{"type": "RaadpleegMetBurgerservicenummer", "fields": ["aNummer", "burgerservicenummer",
+      "datumEersteInschrijvingGBA", "geslacht", "leeftijd", "naam", "geboorte", "overlijden",
+      "nationaliteiten", "verblijfplaats", "immigratie", "gemeenteVanInschrijving",
+      "datumInschrijvingInGemeente", "adressering", "indicatieCurateleRegister", "gezag",
+      "verblijfstitel", "uitsluitingKiesrecht", "europeesKiesrecht", "kinderen", "ouders",
+      "partners"], "burgerservicenummer": ["999998626"]}'
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '474'
+      Content-Type:
+      - application/json
+      User-Agent:
+      - BRPClient
+    method: POST
+    uri: http://localhost:5010/haalcentraal/api/brp/personen
+  response:
+    body:
+      string: '{"type":"RaadpleegMetBurgerservicenummer","personen":[{"aNummer":"9278260678","burgerservicenummer":"999998626","datumEersteInschrijvingGBA":{"type":"Datum","datum":"1994-09-30","langFormaat":"30
+        september 1994"},"geslacht":{"code":"V","omschrijving":"vrouw"},"leeftijd":46,"naam":{"aanduidingNaamgebruik":{"code":"E","omschrijving":"eigen
+        geslachtsnaam"},"voornamen":"Gea","geslachtsnaam":"Gerritsen","voorletters":"G.","volledigeNaam":"Gea
+        Gerritsen"},"nationaliteiten":[{"type":"Nationaliteit","nationaliteit":{"code":"0001","omschrijving":"Nederlandse"},"datumIngangGeldigheid":{"type":"DatumOnbekend","onbekend":true,"langFormaat":"onbekend"}}],"geboorte":{"land":{"code":"6030","omschrijving":"Nederland"},"plaats":{"code":"0518","omschrijving":"''s-Gravenhage"},"datum":{"type":"Datum","datum":"1980-08-01","langFormaat":"1
+        augustus 1980"}},"verblijfplaats":{"type":"Adres","verblijfadres":{"officieleStraatnaam":"Turfmarkt","korteStraatnaam":"Turfmarkt","huisnummer":13,"postcode":"2511CA","woonplaats":"''s-Gravenhage"},"functieAdres":{"code":"W","omschrijving":"woonadres"},"adresseerbaarObjectIdentificatie":"0518010000583534","nummeraanduidingIdentificatie":"0518200000583534","datumVan":{"type":"Datum","datum":"1980-08-01","langFormaat":"1
+        augustus 1980"},"datumIngangGeldigheid":{"type":"Datum","datum":"2011-11-01","langFormaat":"1
+        november 2011"}},"gemeenteVanInschrijving":{"code":"0518","omschrijving":"''s-Gravenhage"},"datumInschrijvingInGemeente":{"type":"Datum","datum":"1980-08-01","langFormaat":"1
+        augustus 1980"},"adressering":{"aanhef":"Geachte mevrouw Gerritsen","aanschrijfwijze":{"naam":"G.
+        Gerritsen"},"gebruikInLopendeTekst":"mevrouw Gerritsen","adresregel1":"Turfmarkt
+        13","adresregel2":"2511 CA  ''S-GRAVENHAGE"},"gezag":[{"type":"GezamenlijkOuderlijkGezag","ouders":[{"burgerservicenummer":"999998626","naam":{"volledigeNaam":"Gea
+        Gerritsen"}},{"burgerservicenummer":"999998638","naam":{"volledigeNaam":"Govert
+        van Groningen"}}],"minderjarige":{"burgerservicenummer":"999998663","naam":{"volledigeNaam":"Gaston
+        van Groningen"},"leeftijd":13}},{"type":"GezamenlijkOuderlijkGezag","ouders":[{"burgerservicenummer":"999998626","naam":{"volledigeNaam":"Gea
+        Gerritsen"}},{"burgerservicenummer":"999998638","naam":{"volledigeNaam":"Govert
+        van Groningen"}}],"minderjarige":{"burgerservicenummer":"999998651","naam":{"volledigeNaam":"Gabriel
+        van Groningen"},"leeftijd":16}}],"kinderen":[{"naam":{"voornamen":"Gaston","voorvoegsel":"van","geslachtsnaam":"Groningen","voorletters":"G."},"geboorte":{"land":{"code":"6030","omschrijving":"Nederland"},"plaats":{"code":"0518","omschrijving":"''s-Gravenhage"},"datum":{"type":"Datum","datum":"2013-08-01","langFormaat":"1
+        augustus 2013"}},"burgerservicenummer":"999998663"},{"naam":{"voornamen":"Gabriel","voorvoegsel":"van","geslachtsnaam":"Groningen","voorletters":"G."},"geboorte":{"land":{"code":"6030","omschrijving":"Nederland"},"plaats":{"code":"0518","omschrijving":"''s-Gravenhage"},"datum":{"type":"Datum","datum":"2010-08-01","langFormaat":"1
+        augustus 2010"}},"burgerservicenummer":"999998651"}],"ouders":[{"datumIngangFamilierechtelijkeBetrekking":{"type":"DatumOnbekend","onbekend":true,"langFormaat":"onbekend"},"naam":{"voornamen":"Gerritje","geslachtsnaam":"Gaastra","voorletters":"G."},"geboorte":{"land":{"code":"6030","omschrijving":"Nederland"},"plaats":{"code":"0518","omschrijving":"''s-Gravenhage"},"datum":{"type":"Datum","datum":"1950-08-01","langFormaat":"1
+        augustus 1950"}},"geslacht":{"code":"V","omschrijving":"vrouw"},"ouderAanduiding":"1"},{"datumIngangFamilierechtelijkeBetrekking":{"type":"DatumOnbekend","onbekend":true,"langFormaat":"onbekend"},"naam":{"voornamen":"Gerrit","geslachtsnaam":"Gerritsen","voorletters":"G."},"geboorte":{"land":{"code":"6030","omschrijving":"Nederland"},"plaats":{"code":"0518","omschrijving":"''s-Gravenhage"},"datum":{"type":"Datum","datum":"1948-08-01","langFormaat":"1
+        augustus 1948"}},"geslacht":{"code":"M","omschrijving":"man"},"ouderAanduiding":"2"}],"partners":[{"naam":{"voornamen":"Govert","voorvoegsel":"van","geslachtsnaam":"Groningen","voorletters":"G."},"geboorte":{"land":{"code":"6030","omschrijving":"Nederland"},"plaats":{"code":"0518","omschrijving":"''s-Gravenhage"},"datum":{"type":"Datum","datum":"1982-08-01","langFormaat":"1
+        augustus 1982"}},"aangaanHuwelijkPartnerschap":{"datum":{"type":"Datum","datum":"2012-08-01","langFormaat":"1
+        augustus 2012"},"land":{"code":"6030","omschrijving":"Nederland"},"plaats":{"code":"0518","omschrijving":"''s-Gravenhage"}},"ontbindingHuwelijkPartnerschap":{"datum":{"type":"Datum","datum":"2020-08-01","langFormaat":"1
+        augustus 2020"}},"burgerservicenummer":"999998638","geslacht":{"code":"M","omschrijving":"man"},"soortVerbintenis":{"code":"H","omschrijving":"huwelijk"}}]}]}'
+    headers:
+      Content-Length:
+      - '4764'
+      Content-Type:
+      - application/json; charset=utf-8
+      Date:
+      - Tue, 01 Dec 2026 16:43:08 GMT
+      Server:
+      - Kestrel
+    status:
+      code: 200
+      message: OK
+version: 1

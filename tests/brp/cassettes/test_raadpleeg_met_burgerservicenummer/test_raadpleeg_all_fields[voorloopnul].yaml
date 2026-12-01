@@ -1,0 +1,59 @@
+interactions:
+- request:
+    body: '{"type": "RaadpleegMetBurgerservicenummer", "fields": ["aNummer", "burgerservicenummer",
+      "datumEersteInschrijvingGBA", "geslacht", "leeftijd", "naam", "geboorte", "overlijden",
+      "nationaliteiten", "verblijfplaats", "immigratie", "gemeenteVanInschrijving",
+      "datumInschrijvingInGemeente", "adressering", "indicatieCurateleRegister", "gezag",
+      "verblijfstitel", "uitsluitingKiesrecht", "europeesKiesrecht", "kinderen", "ouders",
+      "partners"], "burgerservicenummer": ["000009866"]}'
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '474'
+      Content-Type:
+      - application/json
+      User-Agent:
+      - BRPClient
+    method: POST
+    uri: http://localhost:5010/haalcentraal/api/brp/personen
+  response:
+    body:
+      string: "{\"type\":\"RaadpleegMetBurgerservicenummer\",\"personen\":[{\"aNummer\":\"6939026090\",\"burgerservicenummer\":\"000009866\",\"datumEersteInschrijvingGBA\":{\"type\":\"Datum\",\"datum\":\"1994-09-30\",\"langFormaat\":\"30
+        september 1994\"},\"geslacht\":{\"code\":\"V\",\"omschrijving\":\"vrouw\"},\"leeftijd\":80,\"naam\":{\"aanduidingNaamgebruik\":{\"code\":\"E\",\"omschrijving\":\"eigen
+        geslachtsnaam\"},\"voornamen\":\"Julia Christina\",\"geslachtsnaam\":\"Melapatti\",\"voorletters\":\"J.C.\",\"volledigeNaam\":\"Julia
+        Christina Melapatti\"},\"nationaliteiten\":[{\"type\":\"BehandeldAlsNederlander\",\"redenOpname\":{\"code\":\"310\",\"omschrijving\":\"Vaststelling
+        bijzonder Nederlanderschap\"},\"datumIngangGeldigheid\":{\"type\":\"Datum\",\"datum\":\"1957-01-15\",\"langFormaat\":\"15
+        januari 1957\"}}],\"geboorte\":{\"land\":{\"code\":\"9030\",\"omschrijving\":\"Nederlands-Indi\xEB\"},\"plaats\":{\"omschrijving\":\"Banda-Neira\"},\"datum\":{\"type\":\"Datum\",\"datum\":\"1946-09-12\",\"langFormaat\":\"12
+        september 1946\"}},\"verblijfplaats\":{\"type\":\"Adres\",\"verblijfadres\":{\"officieleStraatnaam\":\"Javastraat\",\"korteStraatnaam\":\"Javastraat\",\"huisnummer\":50,\"postcode\":\"2585AE\",\"woonplaats\":\"'s-Gravenhage\"},\"functieAdres\":{\"code\":\"W\",\"omschrijving\":\"woonadres\"},\"adresseerbaarObjectIdentificatie\":\"0518011170050001\",\"nummeraanduidingIdentificatie\":\"0518201170050001\",\"datumVan\":{\"type\":\"Datum\",\"datum\":\"1954-10-12\",\"langFormaat\":\"12
+        oktober 1954\"},\"datumIngangGeldigheid\":{\"type\":\"Datum\",\"datum\":\"2009-11-01\",\"langFormaat\":\"1
+        november 2009\"}},\"immigratie\":{\"datumVestigingInNederland\":{\"type\":\"Datum\",\"datum\":\"1954-10-12\",\"langFormaat\":\"12
+        oktober 1954\"},\"indicatieVestigingVanuitBuitenland\":true,\"landVanwaarIngeschreven\":{\"code\":\"6024\",\"omschrijving\":\"Indonesi\xEB\"}},\"gemeenteVanInschrijving\":{\"code\":\"0518\",\"omschrijving\":\"'s-Gravenhage\"},\"datumInschrijvingInGemeente\":{\"type\":\"Datum\",\"datum\":\"1954-10-12\",\"langFormaat\":\"12
+        oktober 1954\"},\"adressering\":{\"aanhef\":\"Geachte mevrouw Melapatti\",\"aanschrijfwijze\":{\"naam\":\"J.C.
+        Melapatti\"},\"gebruikInLopendeTekst\":\"mevrouw Melapatti\",\"adresregel1\":\"Javastraat
+        50\",\"adresregel2\":\"2585 AE  'S-GRAVENHAGE\"},\"gezag\":[],\"kinderen\":[],\"ouders\":[{\"datumIngangFamilierechtelijkeBetrekking\":{\"type\":\"Datum\",\"datum\":\"1946-09-12\",\"langFormaat\":\"12
+        september 1946\"},\"naam\":{\"voornamen\":\"Wilhelmina Catarina\",\"geslachtsnaam\":\"Lilipaly\",\"voorletters\":\"W.C.\"},\"geboorte\":{\"land\":{\"code\":\"9030\",\"omschrijving\":\"Nederlands-Indi\xEB\"},\"plaats\":{\"omschrijving\":\"Ambon\"},\"datum\":{\"type\":\"Datum\",\"datum\":\"1910-03-15\",\"langFormaat\":\"15
+        maart 1910\"}},\"geslacht\":{\"code\":\"V\",\"omschrijving\":\"vrouw\"},\"ouderAanduiding\":\"1\"},{\"datumIngangFamilierechtelijkeBetrekking\":{\"type\":\"Datum\",\"datum\":\"1946-09-12\",\"langFormaat\":\"12
+        september 1946\"},\"naam\":{\"voornamen\":\"Gerard\",\"geslachtsnaam\":\"Melapatti\",\"voorletters\":\"G.\"},\"geboorte\":{\"land\":{\"code\":\"9030\",\"omschrijving\":\"Nederlands-Indi\xEB\"},\"plaats\":{\"omschrijving\":\"Banda-Neira\"},\"datum\":{\"type\":\"Datum\",\"datum\":\"1904-09-06\",\"langFormaat\":\"6
+        september 1904\"}},\"geslacht\":{\"code\":\"M\",\"omschrijving\":\"man\"},\"ouderAanduiding\":\"2\"}],\"partners\":[{\"naam\":{\"voornamen\":\"Johan
+        Pieter\",\"geslachtsnaam\":\"Hitijahubessy\",\"voorletters\":\"J.P.\"},\"geboorte\":{\"land\":{\"code\":\"9030\",\"omschrijving\":\"Nederlands-Indi\xEB\"},\"plaats\":{\"omschrijving\":\"Telagakodok\"},\"datum\":{\"type\":\"Datum\",\"datum\":\"1944-02-29\",\"langFormaat\":\"29
+        februari 1944\"}},\"aangaanHuwelijkPartnerschap\":{\"datum\":{\"type\":\"Datum\",\"datum\":\"1996-02-29\",\"langFormaat\":\"29
+        februari 1996\"},\"land\":{\"code\":\"6024\",\"omschrijving\":\"Indonesi\xEB\"},\"plaats\":{\"omschrijving\":\"Ambon\"}},\"ontbindingHuwelijkPartnerschap\":{\"datum\":{\"type\":\"Datum\",\"datum\":\"1996-02-29\",\"langFormaat\":\"29
+        februari 1996\"}},\"geslacht\":{\"code\":\"M\",\"omschrijving\":\"man\"},\"soortVerbintenis\":{\"code\":\"H\",\"omschrijving\":\"huwelijk\"}}]}]}"
+    headers:
+      Content-Length:
+      - '3684'
+      Content-Type:
+      - application/json; charset=utf-8
+      Date:
+      - Tue, 01 Dec 2026 16:43:08 GMT
+      Server:
+      - Kestrel
+    status:
+      code: 200
+      message: OK
+version: 1

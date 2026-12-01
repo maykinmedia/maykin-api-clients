@@ -1,0 +1,58 @@
+interactions:
+- request:
+    body: '{"type": "RaadpleegMetBurgerservicenummer", "fields": ["aNummer", "burgerservicenummer",
+      "datumEersteInschrijvingGBA", "geslacht", "leeftijd", "naam", "geboorte", "overlijden",
+      "nationaliteiten", "verblijfplaats", "immigratie", "gemeenteVanInschrijving",
+      "datumInschrijvingInGemeente", "adressering", "indicatieCurateleRegister", "gezag",
+      "verblijfstitel", "uitsluitingKiesrecht", "europeesKiesrecht", "kinderen", "ouders",
+      "partners"], "burgerservicenummer": ["999998754"]}'
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '474'
+      Content-Type:
+      - application/json
+      User-Agent:
+      - BRPClient
+    method: POST
+    uri: http://localhost:5010/haalcentraal/api/brp/personen
+  response:
+    body:
+      string: "{\"type\":\"RaadpleegMetBurgerservicenummer\",\"personen\":[{\"aNummer\":\"4726010897\",\"burgerservicenummer\":\"999998754\",\"datumEersteInschrijvingGBA\":{\"type\":\"Datum\",\"datum\":\"1994-09-30\",\"langFormaat\":\"30
+        september 1994\"},\"geslacht\":{\"code\":\"M\",\"omschrijving\":\"man\"},\"leeftijd\":64,\"naam\":{\"aanduidingNaamgebruik\":{\"code\":\"E\",\"omschrijving\":\"eigen
+        geslachtsnaam\"},\"voornamen\":\"Hendrik\",\"voorvoegsel\":\"van\",\"geslachtsnaam\":\"Hapert\",\"voorletters\":\"H.\",\"volledigeNaam\":\"Hendrik
+        van Hapert\"},\"nationaliteiten\":[{\"type\":\"Nationaliteit\",\"nationaliteit\":{\"code\":\"0001\",\"omschrijving\":\"Nederlandse\"},\"datumIngangGeldigheid\":{\"type\":\"DatumOnbekend\",\"onbekend\":true,\"langFormaat\":\"onbekend\"}}],\"geboorte\":{\"land\":{\"code\":\"6030\",\"omschrijving\":\"Nederland\"},\"plaats\":{\"code\":\"0518\",\"omschrijving\":\"'s-Gravenhage\"},\"datum\":{\"type\":\"Datum\",\"datum\":\"1962-07-02\",\"langFormaat\":\"2
+        juli 1962\"}},\"opschortingBijhouding\":{\"datum\":{\"type\":\"Datum\",\"datum\":\"2018-12-01\",\"langFormaat\":\"1
+        december 2018\"},\"reden\":{\"code\":\"E\",\"omschrijving\":\"emigratie\"}},\"verblijfplaats\":{\"type\":\"VerblijfplaatsBuitenland\",\"verblijfadres\":{\"regel1\":\"51
+        Little Bourke Straat\",\"regel2\":\"3000 Melbourne\",\"land\":{\"code\":\"6016\",\"omschrijving\":\"Australi\xEB\"}},\"datumVan\":{\"type\":\"Datum\",\"datum\":\"2018-12-01\",\"langFormaat\":\"1
+        december 2018\"},\"datumIngangGeldigheid\":{\"type\":\"Datum\",\"datum\":\"2018-12-01\",\"langFormaat\":\"1
+        december 2018\"}},\"gemeenteVanInschrijving\":{\"code\":\"1999\",\"omschrijving\":\"Registratie
+        Niet Ingezetenen (RNI)\"},\"datumInschrijvingInGemeente\":{\"type\":\"Datum\",\"datum\":\"2018-12-01\",\"langFormaat\":\"1
+        december 2018\"},\"adressering\":{\"aanhef\":\"Geachte heer Van Hapert\",\"aanschrijfwijze\":{\"naam\":\"H.
+        van Hapert\"},\"gebruikInLopendeTekst\":\"de heer Van Hapert\",\"adresregel1\":\"51
+        Little Bourke Straat\",\"adresregel2\":\"3000 Melbourne\",\"land\":{\"code\":\"6016\",\"omschrijving\":\"Australi\xEB\"}},\"gezag\":[],\"kinderen\":[{\"naam\":{\"voornamen\":\"Hanna\",\"voorvoegsel\":\"van\",\"geslachtsnaam\":\"Hapert\",\"voorletters\":\"H.\"},\"geboorte\":{\"land\":{\"code\":\"6030\",\"omschrijving\":\"Nederland\"},\"plaats\":{\"code\":\"0518\",\"omschrijving\":\"'s-Gravenhage\"},\"datum\":{\"type\":\"Datum\",\"datum\":\"2010-12-01\",\"langFormaat\":\"1
+        december 2010\"}},\"burgerservicenummer\":\"999999242\"}],\"ouders\":[{\"datumIngangFamilierechtelijkeBetrekking\":{\"type\":\"DatumOnbekend\",\"onbekend\":true,\"langFormaat\":\"onbekend\"},\"naam\":{\"voornamen\":\"Henri\xEBtte\",\"geslachtsnaam\":\"Hazelhoff\",\"voorletters\":\"H.\"},\"geboorte\":{\"land\":{\"code\":\"6030\",\"omschrijving\":\"Nederland\"},\"plaats\":{\"code\":\"0518\",\"omschrijving\":\"'s-Gravenhage\"},\"datum\":{\"type\":\"Datum\",\"datum\":\"1943-03-01\",\"langFormaat\":\"1
+        maart 1943\"}},\"geslacht\":{\"code\":\"V\",\"omschrijving\":\"vrouw\"},\"ouderAanduiding\":\"1\"},{\"datumIngangFamilierechtelijkeBetrekking\":{\"type\":\"DatumOnbekend\",\"onbekend\":true,\"langFormaat\":\"onbekend\"},\"naam\":{\"voornamen\":\"Hero\",\"voorvoegsel\":\"van\",\"geslachtsnaam\":\"Hapert\",\"voorletters\":\"H.\"},\"geboorte\":{\"land\":{\"code\":\"6030\",\"omschrijving\":\"Nederland\"},\"plaats\":{\"code\":\"0518\",\"omschrijving\":\"'s-Gravenhage\"},\"datum\":{\"type\":\"Datum\",\"datum\":\"1939-12-01\",\"langFormaat\":\"1
+        december 1939\"}},\"geslacht\":{\"code\":\"M\",\"omschrijving\":\"man\"},\"ouderAanduiding\":\"2\"}],\"partners\":[{\"naam\":{\"voornamen\":\"Hedwig\",\"geslachtsnaam\":\"Harmsen\",\"voorletters\":\"H.\"},\"geboorte\":{\"land\":{\"code\":\"6030\",\"omschrijving\":\"Nederland\"},\"plaats\":{\"code\":\"0518\",\"omschrijving\":\"'s-Gravenhage\"},\"datum\":{\"type\":\"Datum\",\"datum\":\"1970-04-01\",\"langFormaat\":\"1
+        april 1970\"}},\"aangaanHuwelijkPartnerschap\":{\"datum\":{\"type\":\"Datum\",\"datum\":\"2002-07-01\",\"langFormaat\":\"1
+        juli 2002\"},\"land\":{\"code\":\"6030\",\"omschrijving\":\"Nederland\"},\"plaats\":{\"code\":\"0518\",\"omschrijving\":\"'s-Gravenhage\"}},\"ontbindingHuwelijkPartnerschap\":{\"datum\":{\"type\":\"Datum\",\"datum\":\"2011-07-01\",\"langFormaat\":\"1
+        juli 2011\"}},\"burgerservicenummer\":\"999998729\",\"geslacht\":{\"code\":\"V\",\"omschrijving\":\"vrouw\"},\"soortVerbintenis\":{\"code\":\"P\",\"omschrijving\":\"geregistreerd
+        partnerschap\"}}]}]}"
+    headers:
+      Content-Length:
+      - '3877'
+      Content-Type:
+      - application/json; charset=utf-8
+      Date:
+      - Tue, 01 Dec 2026 16:43:08 GMT
+      Server:
+      - Kestrel
+    status:
+      code: 200
+      message: OK
+version: 1

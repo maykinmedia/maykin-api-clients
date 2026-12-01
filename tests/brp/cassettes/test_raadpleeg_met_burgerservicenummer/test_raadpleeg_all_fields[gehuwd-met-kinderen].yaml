@@ -1,0 +1,75 @@
+interactions:
+- request:
+    body: '{"type": "RaadpleegMetBurgerservicenummer", "fields": ["aNummer", "burgerservicenummer",
+      "datumEersteInschrijvingGBA", "geslacht", "leeftijd", "naam", "geboorte", "overlijden",
+      "nationaliteiten", "verblijfplaats", "immigratie", "gemeenteVanInschrijving",
+      "datumInschrijvingInGemeente", "adressering", "indicatieCurateleRegister", "gezag",
+      "verblijfstitel", "uitsluitingKiesrecht", "europeesKiesrecht", "kinderen", "ouders",
+      "partners"], "burgerservicenummer": ["999998778"]}'
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '474'
+      Content-Type:
+      - application/json
+      User-Agent:
+      - BRPClient
+    method: POST
+    uri: http://localhost:5010/haalcentraal/api/brp/personen
+  response:
+    body:
+      string: '{"type":"RaadpleegMetBurgerservicenummer","personen":[{"aNummer":"8704810394","burgerservicenummer":"999998778","datumEersteInschrijvingGBA":{"type":"Datum","datum":"1994-09-30","langFormaat":"30
+        september 1994"},"geslacht":{"code":"V","omschrijving":"vrouw"},"leeftijd":44,"naam":{"aanduidingNaamgebruik":{"code":"E","omschrijving":"eigen
+        geslachtsnaam"},"voornamen":"Annet","geslachtsnaam":"Adema","voorletters":"A.","volledigeNaam":"Annet
+        Adema"},"nationaliteiten":[{"type":"Nationaliteit","nationaliteit":{"code":"0001","omschrijving":"Nederlandse"},"datumIngangGeldigheid":{"type":"DatumOnbekend","onbekend":true,"langFormaat":"onbekend"}}],"geboorte":{"land":{"code":"6030","omschrijving":"Nederland"},"plaats":{"code":"0518","omschrijving":"''s-Gravenhage"},"datum":{"type":"Datum","datum":"1982-01-01","langFormaat":"1
+        januari 1982"}},"verblijfplaats":{"type":"Adres","verblijfadres":{"officieleStraatnaam":"Turfmarkt","korteStraatnaam":"Turfmarkt","huisnummer":1,"postcode":"2511CA","woonplaats":"''s-Gravenhage"},"functieAdres":{"code":"W","omschrijving":"woonadres"},"adresseerbaarObjectIdentificatie":"0518010000583527","nummeraanduidingIdentificatie":"0518200000583526","datumVan":{"type":"Datum","datum":"1982-01-01","langFormaat":"1
+        januari 1982"},"datumIngangGeldigheid":{"type":"Datum","datum":"2011-11-01","langFormaat":"1
+        november 2011"}},"gemeenteVanInschrijving":{"code":"0518","omschrijving":"''s-Gravenhage"},"datumInschrijvingInGemeente":{"type":"Datum","datum":"1982-01-01","langFormaat":"1
+        januari 1982"},"adressering":{"aanhef":"Geachte mevrouw Adema","aanschrijfwijze":{"naam":"A.
+        Adema"},"gebruikInLopendeTekst":"mevrouw Adema","adresregel1":"Turfmarkt 1","adresregel2":"2511
+        CA  ''S-GRAVENHAGE"},"gezag":[{"type":"GezamenlijkGezag","ouder":{"burgerservicenummer":"999998778","naam":{"volledigeNaam":"Annet
+        Adema"}},"derde":{"type":"OnbekendeDerde"},"minderjarige":{"burgerservicenummer":"999999771","naam":{"volledigeNaam":"Xandra
+        Arendsen"},"leeftijd":16}},{"type":"GezamenlijkOuderlijkGezag","ouders":[{"burgerservicenummer":"999998778","naam":{"volledigeNaam":"Annet
+        Adema"}},{"burgerservicenummer":"999998791","naam":{"volledigeNaam":"Adam
+        Arendsen"}}],"minderjarige":{"burgerservicenummer":"999998341","naam":{"volledigeNaam":"Alicia
+        Arendsen"},"leeftijd":12}},{"type":"EenhoofdigOuderlijkGezag","ouder":{"burgerservicenummer":"999998778","naam":{"volledigeNaam":"Annet
+        Adema"}},"minderjarige":{"burgerservicenummer":"999999746","naam":{"volledigeNaam":"Ariana
+        Arendsen"},"leeftijd":16}},{"type":"GezamenlijkOuderlijkGezag","ouders":[{"burgerservicenummer":"999998778","naam":{"volledigeNaam":"Annet
+        Adema"}},{"burgerservicenummer":"999998791","naam":{"volledigeNaam":"Adam
+        Arendsen"}}],"minderjarige":{"burgerservicenummer":"999998316","naam":{"volledigeNaam":"Axel
+        Arendsen"},"leeftijd":11}},{"type":"GezamenlijkOuderlijkGezag","ouders":[{"burgerservicenummer":"999998778","naam":{"volledigeNaam":"Annet
+        Adema"}},{"burgerservicenummer":"999998791","naam":{"volledigeNaam":"Adam
+        Arendsen"}}],"minderjarige":{"burgerservicenummer":"999998328","naam":{"volledigeNaam":"Alexa
+        Arendsen"},"leeftijd":17}},{"type":"GezamenlijkGezag","ouder":{"burgerservicenummer":"999998778","naam":{"volledigeNaam":"Annet
+        Adema"}},"derde":{"type":"OnbekendeDerde"},"minderjarige":{"burgerservicenummer":"999999758","naam":{"volledigeNaam":"Astrid
+        Arendsen"},"leeftijd":16}}],"kinderen":[{"naam":{"voornamen":"Amalia","geslachtsnaam":"Arendsen","voorletters":"A."},"geboorte":{"land":{"code":"6030","omschrijving":"Nederland"},"plaats":{"code":"0518","omschrijving":"''s-Gravenhage"},"datum":{"type":"Datum","datum":"2015-12-01","langFormaat":"1
+        december 2015"}},"burgerservicenummer":"999999734"},{"naam":{"voornamen":"Axel","geslachtsnaam":"Arendsen","voorletters":"A."},"geboorte":{"land":{"code":"6030","omschrijving":"Nederland"},"plaats":{"code":"0518","omschrijving":"''s-Gravenhage"},"datum":{"type":"Datum","datum":"2015-12-01","langFormaat":"1
+        december 2015"}},"burgerservicenummer":"999998316"},{"naam":{"voornamen":"Xander","geslachtsnaam":"Arendsen","voorletters":"X."},"geboorte":{"land":{"code":"6030","omschrijving":"Nederland"},"plaats":{"code":"0518","omschrijving":"''s-Gravenhage"},"datum":{"type":"Datum","datum":"2015-12-01","langFormaat":"1
+        december 2015"}},"burgerservicenummer":"999998353"},{"naam":{"voornamen":"Ariana","geslachtsnaam":"Arendsen","voorletters":"A."},"geboorte":{"land":{"code":"6030","omschrijving":"Nederland"},"plaats":{"code":"0518","omschrijving":"''s-Gravenhage"},"datum":{"type":"Datum","datum":"2010-06-01","langFormaat":"1
+        juni 2010"}},"burgerservicenummer":"999999746"},{"naam":{"voornamen":"Astrid","geslachtsnaam":"Arendsen","voorletters":"A."},"geboorte":{"land":{"code":"6030","omschrijving":"Nederland"},"plaats":{"code":"0518","omschrijving":"''s-Gravenhage"},"datum":{"type":"Datum","datum":"2010-06-01","langFormaat":"1
+        juni 2010"}},"burgerservicenummer":"999999758"},{"naam":{"voornamen":"Xandra","geslachtsnaam":"Arendsen","voorletters":"X."},"geboorte":{"land":{"code":"6030","omschrijving":"Nederland"},"plaats":{"code":"0518","omschrijving":"''s-Gravenhage"},"datum":{"type":"Datum","datum":"2010-06-01","langFormaat":"1
+        juni 2010"}},"burgerservicenummer":"999999771"},{"naam":{"voornamen":"Alicia","geslachtsnaam":"Arendsen","voorletters":"A."},"geboorte":{"land":{"code":"6030","omschrijving":"Nederland"},"plaats":{"code":"0518","omschrijving":"''s-Gravenhage"},"datum":{"type":"Datum","datum":"2014-04-01","langFormaat":"1
+        april 2014"}},"burgerservicenummer":"999998341"},{"naam":{"voornamen":"Alexa","geslachtsnaam":"Arendsen","voorletters":"A."},"geboorte":{"land":{"code":"6030","omschrijving":"Nederland"},"plaats":{"code":"0518","omschrijving":"''s-Gravenhage"},"datum":{"type":"Datum","datum":"2009-04-01","langFormaat":"1
+        april 2009"}},"burgerservicenummer":"999998328"}],"ouders":[{"datumIngangFamilierechtelijkeBetrekking":{"type":"DatumOnbekend","onbekend":true,"langFormaat":"onbekend"},"naam":{"voornamen":"Bea","geslachtsnaam":"Brouwer","voorletters":"B."},"geboorte":{"land":{"code":"6030","omschrijving":"Nederland"},"plaats":{"code":"0518","omschrijving":"''s-Gravenhage"},"datum":{"type":"Datum","datum":"1960-01-01","langFormaat":"1
+        januari 1960"}},"geslacht":{"code":"V","omschrijving":"vrouw"},"ouderAanduiding":"1"},{"datumIngangFamilierechtelijkeBetrekking":{"type":"DatumOnbekend","onbekend":true,"langFormaat":"onbekend"},"naam":{"voornamen":"Christiaan","geslachtsnaam":"Adema","voorletters":"C."},"geboorte":{"land":{"code":"6030","omschrijving":"Nederland"},"plaats":{"code":"0518","omschrijving":"''s-Gravenhage"},"datum":{"type":"Datum","datum":"1960-01-01","langFormaat":"1
+        januari 1960"}},"geslacht":{"code":"M","omschrijving":"man"},"ouderAanduiding":"2"}],"partners":[{"naam":{"voornamen":"Adam","geslachtsnaam":"Arendsen","voorletters":"A."},"geboorte":{"land":{"code":"6030","omschrijving":"Nederland"},"plaats":{"code":"0518","omschrijving":"''s-Gravenhage"},"datum":{"type":"Datum","datum":"1981-01-01","langFormaat":"1
+        januari 1981"}},"aangaanHuwelijkPartnerschap":{"datum":{"type":"Datum","datum":"2014-12-01","langFormaat":"1
+        december 2014"},"land":{"code":"6030","omschrijving":"Nederland"},"plaats":{"code":"0518","omschrijving":"''s-Gravenhage"}},"burgerservicenummer":"999998791","geslacht":{"code":"M","omschrijving":"man"},"soortVerbintenis":{"code":"H","omschrijving":"huwelijk"}}]}]}'
+    headers:
+      Content-Length:
+      - '7398'
+      Content-Type:
+      - application/json; charset=utf-8
+      Date:
+      - Tue, 01 Dec 2026 16:43:08 GMT
+      Server:
+      - Kestrel
+    status:
+      code: 200
+      message: OK
+version: 1

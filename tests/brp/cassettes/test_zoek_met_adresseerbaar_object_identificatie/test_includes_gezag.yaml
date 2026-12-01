@@ -1,0 +1,87 @@
+interactions:
+- request:
+    body: '{"type": "ZoekMetAdresseerbaarObjectIdentificatie", "fields": ["burgerservicenummer",
+      "gezag"], "adresseerbaarObjectIdentificatie": "0518010000583527"}'
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '151'
+      Content-Type:
+      - application/json
+      User-Agent:
+      - BRPClient
+    method: POST
+    uri: http://localhost:5010/haalcentraal/api/brp/personen
+  response:
+    body:
+      string: "{\"type\":\"ZoekMetAdresseerbaarObjectIdentificatie\",\"personen\":[{\"gezag\":[{\"type\":\"TijdelijkGeenGezag\",\"toelichting\":\"Tijdelijk
+        geen gezag omdat beide ouders onbekend zijn.\",\"minderjarige\":{\"burgerservicenummer\":\"999999631\",\"naam\":{\"volledigeNaam\":\"Zacharias
+        Vondeling\"},\"leeftijd\":5}}],\"burgerservicenummer\":\"999999631\"},{\"gezag\":[{\"type\":\"GezamenlijkGezag\",\"ouder\":{\"burgerservicenummer\":\"999998778\",\"naam\":{\"volledigeNaam\":\"Annet
+        Adema\"}},\"derde\":{\"type\":\"OnbekendeDerde\"},\"minderjarige\":{\"burgerservicenummer\":\"999999771\",\"naam\":{\"volledigeNaam\":\"Xandra
+        Arendsen\"},\"leeftijd\":16}},{\"type\":\"GezamenlijkOuderlijkGezag\",\"ouders\":[{\"burgerservicenummer\":\"999998778\",\"naam\":{\"volledigeNaam\":\"Annet
+        Adema\"}},{\"burgerservicenummer\":\"999998791\",\"naam\":{\"volledigeNaam\":\"Adam
+        Arendsen\"}}],\"minderjarige\":{\"burgerservicenummer\":\"999998341\",\"naam\":{\"volledigeNaam\":\"Alicia
+        Arendsen\"},\"leeftijd\":12}},{\"type\":\"EenhoofdigOuderlijkGezag\",\"ouder\":{\"burgerservicenummer\":\"999998778\",\"naam\":{\"volledigeNaam\":\"Annet
+        Adema\"}},\"minderjarige\":{\"burgerservicenummer\":\"999999746\",\"naam\":{\"volledigeNaam\":\"Ariana
+        Arendsen\"},\"leeftijd\":16}},{\"type\":\"GezamenlijkOuderlijkGezag\",\"ouders\":[{\"burgerservicenummer\":\"999998778\",\"naam\":{\"volledigeNaam\":\"Annet
+        Adema\"}},{\"burgerservicenummer\":\"999998791\",\"naam\":{\"volledigeNaam\":\"Adam
+        Arendsen\"}}],\"minderjarige\":{\"burgerservicenummer\":\"999998316\",\"naam\":{\"volledigeNaam\":\"Axel
+        Arendsen\"},\"leeftijd\":11}},{\"type\":\"GezamenlijkOuderlijkGezag\",\"ouders\":[{\"burgerservicenummer\":\"999998778\",\"naam\":{\"volledigeNaam\":\"Annet
+        Adema\"}},{\"burgerservicenummer\":\"999998791\",\"naam\":{\"volledigeNaam\":\"Adam
+        Arendsen\"}}],\"minderjarige\":{\"burgerservicenummer\":\"999998328\",\"naam\":{\"volledigeNaam\":\"Alexa
+        Arendsen\"},\"leeftijd\":17}},{\"type\":\"GezamenlijkGezag\",\"ouder\":{\"burgerservicenummer\":\"999998778\",\"naam\":{\"volledigeNaam\":\"Annet
+        Adema\"}},\"derde\":{\"type\":\"OnbekendeDerde\"},\"minderjarige\":{\"burgerservicenummer\":\"999999758\",\"naam\":{\"volledigeNaam\":\"Astrid
+        Arendsen\"},\"leeftijd\":16}}],\"burgerservicenummer\":\"999998778\"},{\"gezag\":[{\"type\":\"GezamenlijkOuderlijkGezag\",\"ouders\":[{\"burgerservicenummer\":\"999998778\",\"naam\":{\"volledigeNaam\":\"Annet
+        Adema\"}},{\"burgerservicenummer\":\"999998791\",\"naam\":{\"volledigeNaam\":\"Adam
+        Arendsen\"}}],\"minderjarige\":{\"burgerservicenummer\":\"999998341\",\"naam\":{\"volledigeNaam\":\"Alicia
+        Arendsen\"},\"leeftijd\":12}},{\"type\":\"GezamenlijkOuderlijkGezag\",\"ouders\":[{\"burgerservicenummer\":\"999998778\",\"naam\":{\"volledigeNaam\":\"Annet
+        Adema\"}},{\"burgerservicenummer\":\"999998791\",\"naam\":{\"volledigeNaam\":\"Adam
+        Arendsen\"}}],\"minderjarige\":{\"burgerservicenummer\":\"999998316\",\"naam\":{\"volledigeNaam\":\"Axel
+        Arendsen\"},\"leeftijd\":11}},{\"type\":\"EenhoofdigOuderlijkGezag\",\"ouder\":{\"burgerservicenummer\":\"999998791\",\"naam\":{\"volledigeNaam\":\"Adam
+        Arendsen\"}},\"minderjarige\":{\"burgerservicenummer\":\"999999734\",\"naam\":{\"volledigeNaam\":\"Amalia
+        Arendsen\"},\"leeftijd\":9}},{\"type\":\"GezamenlijkOuderlijkGezag\",\"ouders\":[{\"burgerservicenummer\":\"999998778\",\"naam\":{\"volledigeNaam\":\"Annet
+        Adema\"}},{\"burgerservicenummer\":\"999998791\",\"naam\":{\"volledigeNaam\":\"Adam
+        Arendsen\"}}],\"minderjarige\":{\"burgerservicenummer\":\"999998328\",\"naam\":{\"volledigeNaam\":\"Alexa
+        Arendsen\"},\"leeftijd\":17}}],\"burgerservicenummer\":\"999998791\"},{\"gezag\":[{\"type\":\"EenhoofdigOuderlijkGezag\",\"ouder\":{\"burgerservicenummer\":\"999998791\",\"naam\":{\"volledigeNaam\":\"Adam
+        Arendsen\"}},\"minderjarige\":{\"burgerservicenummer\":\"999999734\",\"naam\":{\"volledigeNaam\":\"Amalia
+        Arendsen\"},\"leeftijd\":9}}],\"burgerservicenummer\":\"999999734\"},{\"gezag\":[{\"type\":\"EenhoofdigOuderlijkGezag\",\"ouder\":{\"burgerservicenummer\":\"999998778\",\"naam\":{\"volledigeNaam\":\"Annet
+        Adema\"}},\"minderjarige\":{\"burgerservicenummer\":\"999999746\",\"naam\":{\"volledigeNaam\":\"Ariana
+        Arendsen\"},\"leeftijd\":16}}],\"burgerservicenummer\":\"999999746\"},{\"gezag\":[{\"type\":\"GezamenlijkGezag\",\"ouder\":{\"burgerservicenummer\":\"999998778\",\"naam\":{\"volledigeNaam\":\"Annet
+        Adema\"}},\"derde\":{\"type\":\"OnbekendeDerde\"},\"minderjarige\":{\"burgerservicenummer\":\"999999758\",\"naam\":{\"volledigeNaam\":\"Astrid
+        Arendsen\"},\"leeftijd\":16}}],\"burgerservicenummer\":\"999999758\"},{\"gezag\":[{\"type\":\"GezamenlijkGezag\",\"ouder\":{\"burgerservicenummer\":\"999998778\",\"naam\":{\"volledigeNaam\":\"Annet
+        Adema\"}},\"derde\":{\"type\":\"OnbekendeDerde\"},\"minderjarige\":{\"burgerservicenummer\":\"999999771\",\"naam\":{\"volledigeNaam\":\"Xandra
+        Arendsen\"},\"leeftijd\":16}}],\"burgerservicenummer\":\"999999771\"},{\"gezag\":[{\"type\":\"GezamenlijkOuderlijkGezag\",\"ouders\":[{\"burgerservicenummer\":\"999998778\",\"naam\":{\"volledigeNaam\":\"Annet
+        Adema\"}},{\"burgerservicenummer\":\"999998791\",\"naam\":{\"volledigeNaam\":\"Adam
+        Arendsen\"}}],\"minderjarige\":{\"burgerservicenummer\":\"999998316\",\"naam\":{\"volledigeNaam\":\"Axel
+        Arendsen\"},\"leeftijd\":11}}],\"burgerservicenummer\":\"999998316\"},{\"gezag\":[{\"type\":\"GezamenlijkOuderlijkGezag\",\"ouders\":[{\"burgerservicenummer\":\"999998778\",\"naam\":{\"volledigeNaam\":\"Annet
+        Adema\"}},{\"burgerservicenummer\":\"999998791\",\"naam\":{\"volledigeNaam\":\"Adam
+        Arendsen\"}}],\"minderjarige\":{\"burgerservicenummer\":\"999998341\",\"naam\":{\"volledigeNaam\":\"Alicia
+        Arendsen\"},\"leeftijd\":12}}],\"burgerservicenummer\":\"999998341\"},{\"gezag\":[{\"type\":\"GezagNietTeBepalen\",\"toelichting\":\"Gezag
+        kan niet worden bepaald omdat minderjarige in het buitenland is geboren.\",\"minderjarige\":{\"burgerservicenummer\":\"999998365\",\"naam\":{\"volledigeNaam\":\"Adil
+        Tafesh\"},\"leeftijd\":16}}],\"burgerservicenummer\":\"999998365\"},{\"gezag\":[{\"type\":\"GezagNietTeBepalen\",\"toelichting\":\"Gezag
+        kan niet worden bepaald omdat \xE9\xE9n of meer ouders van minderjarige onbekend
+        zijn.\",\"minderjarige\":{\"burgerservicenummer\":\"999998377\",\"naam\":{\"volledigeNaam\":\"Alberta
+        Vondeling\"},\"leeftijd\":5}}],\"burgerservicenummer\":\"999998377\"},{\"gezag\":[{\"type\":\"GezagNietTeBepalen\",\"toelichting\":\"Gezag
+        kan niet worden bepaald omdat minderjarige in het buitenland is geboren.\",\"minderjarige\":{\"burgerservicenummer\":\"999998389\",\"naam\":{\"volledigeNaam\":\"An
+        Xue\"},\"leeftijd\":5}}],\"burgerservicenummer\":\"999998389\"},{\"gezag\":[{\"type\":\"GezamenlijkOuderlijkGezag\",\"ouders\":[{\"burgerservicenummer\":\"999998778\",\"naam\":{\"volledigeNaam\":\"Annet
+        Adema\"}},{\"burgerservicenummer\":\"999998791\",\"naam\":{\"volledigeNaam\":\"Adam
+        Arendsen\"}}],\"minderjarige\":{\"burgerservicenummer\":\"999998328\",\"naam\":{\"volledigeNaam\":\"Alexa
+        Arendsen\"},\"leeftijd\":17}}],\"burgerservicenummer\":\"999998328\"}]}"
+    headers:
+      Content-Length:
+      - '6254'
+      Content-Type:
+      - application/json; charset=utf-8
+      Date:
+      - Tue, 01 Dec 2026 16:43:10 GMT
+      Server:
+      - Kestrel
+    status:
+      code: 200
+      message: OK
+version: 1

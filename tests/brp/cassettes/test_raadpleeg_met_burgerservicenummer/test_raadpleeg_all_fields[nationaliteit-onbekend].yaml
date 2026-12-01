@@ -1,0 +1,51 @@
+interactions:
+- request:
+    body: '{"type": "RaadpleegMetBurgerservicenummer", "fields": ["aNummer", "burgerservicenummer",
+      "datumEersteInschrijvingGBA", "geslacht", "leeftijd", "naam", "geboorte", "overlijden",
+      "nationaliteiten", "verblijfplaats", "immigratie", "gemeenteVanInschrijving",
+      "datumInschrijvingInGemeente", "adressering", "indicatieCurateleRegister", "gezag",
+      "verblijfstitel", "uitsluitingKiesrecht", "europeesKiesrecht", "kinderen", "ouders",
+      "partners"], "burgerservicenummer": ["999993367"]}'
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '474'
+      Content-Type:
+      - application/json
+      User-Agent:
+      - BRPClient
+    method: POST
+    uri: http://localhost:5010/haalcentraal/api/brp/personen
+  response:
+    body:
+      string: "{\"type\":\"RaadpleegMetBurgerservicenummer\",\"personen\":[{\"aNummer\":\"3863040540\",\"burgerservicenummer\":\"999993367\",\"datumEersteInschrijvingGBA\":{\"type\":\"Datum\",\"datum\":\"1997-05-15\",\"langFormaat\":\"15
+        mei 1997\"},\"geslacht\":{\"code\":\"V\",\"omschrijving\":\"vrouw\"},\"leeftijd\":47,\"naam\":{\"aanduidingNaamgebruik\":{\"code\":\"E\",\"omschrijving\":\"eigen
+        geslachtsnaam\"},\"voorvoegsel\":\"El\",\"geslachtsnaam\":\"Nawal Hussein
+        Mohamed\",\"volledigeNaam\":\"El Nawal Hussein Mohamed\"},\"nationaliteiten\":[{\"type\":\"NationaliteitOnbekend\",\"redenOpname\":{\"code\":\"311\",\"omschrijving\":\"Vaststelling
+        onbekende nationaliteit\"},\"datumIngangGeldigheid\":{\"type\":\"DatumOnbekend\",\"onbekend\":true,\"langFormaat\":\"onbekend\"}}],\"geboorte\":{\"land\":{\"code\":\"6013\",\"omschrijving\":\"Somali\xEB\"},\"plaats\":{\"omschrijving\":\"Mogadishu\"},\"datum\":{\"type\":\"Datum\",\"datum\":\"1979-02-26\",\"langFormaat\":\"26
+        februari 1979\"}},\"verblijfplaats\":{\"type\":\"Adres\",\"verblijfadres\":{\"officieleStraatnaam\":\"Zamenhofstraat\",\"korteStraatnaam\":\"Zamenhofstraat\",\"huisnummer\":150,\"postcode\":\"1022AG\",\"woonplaats\":\"Amsterdam\"},\"functieAdres\":{\"code\":\"W\",\"omschrijving\":\"woonadres\"},\"adresseerbaarObjectIdentificatie\":\"0363010001014485\",\"nummeraanduidingIdentificatie\":\"0363200000451645\",\"datumVan\":{\"type\":\"Datum\",\"datum\":\"2012-06-06\",\"langFormaat\":\"6
+        juni 2012\"},\"datumIngangGeldigheid\":{\"type\":\"Datum\",\"datum\":\"2012-06-06\",\"langFormaat\":\"6
+        juni 2012\"}},\"immigratie\":{\"datumVestigingInNederland\":{\"type\":\"Datum\",\"datum\":\"1997-05-15\",\"langFormaat\":\"15
+        mei 1997\"},\"indicatieVestigingVanuitBuitenland\":true,\"landVanwaarIngeschreven\":{\"code\":\"5048\",\"omschrijving\":\"Jemen\"}},\"gemeenteVanInschrijving\":{\"code\":\"0363\",\"omschrijving\":\"Amsterdam\"},\"datumInschrijvingInGemeente\":{\"type\":\"Datum\",\"datum\":\"2012-06-06\",\"langFormaat\":\"6
+        juni 2012\"},\"adressering\":{\"aanhef\":\"Geachte mevrouw El Nawal Hussein
+        Mohamed\",\"aanschrijfwijze\":{\"naam\":\"El Nawal Hussein Mohamed\"},\"gebruikInLopendeTekst\":\"mevrouw
+        El Nawal Hussein Mohamed\",\"adresregel1\":\"Zamenhofstraat 150\",\"adresregel2\":\"1022
+        AG  AMSTERDAM\"},\"gezag\":[],\"kinderen\":[],\"ouders\":[{\"datumIngangFamilierechtelijkeBetrekking\":{\"type\":\"DatumOnbekend\",\"onbekend\":true,\"langFormaat\":\"onbekend\"},\"naam\":{},\"geslacht\":{\"code\":\"V\",\"omschrijving\":\"vrouw\"},\"ouderAanduiding\":\"1\"},{\"datumIngangFamilierechtelijkeBetrekking\":{\"type\":\"DatumOnbekend\",\"onbekend\":true,\"langFormaat\":\"onbekend\"},\"naam\":{},\"geslacht\":{\"code\":\"M\",\"omschrijving\":\"man\"},\"ouderAanduiding\":\"2\"}],\"partners\":[]}]}"
+    headers:
+      Content-Length:
+      - '2433'
+      Content-Type:
+      - application/json; charset=utf-8
+      Date:
+      - Tue, 01 Dec 2026 16:43:08 GMT
+      Server:
+      - Kestrel
+    status:
+      code: 200
+      message: OK
+version: 1

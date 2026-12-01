@@ -1,0 +1,35 @@
+interactions:
+- request:
+    body: '{"type": "ZoekMetGeslachtsnaamEnGeboortedatum", "fields": ["burgerservicenummer"],
+      "geslachtsnaam": "Moulin", "geboortedatum": "1985-12-01", "geslacht": "V"}'
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '157'
+      Content-Type:
+      - application/json
+      User-Agent:
+      - BRPClient
+    method: POST
+    uri: http://localhost:5010/haalcentraal/api/brp/personen
+  response:
+    body:
+      string: '{"type":"ZoekMetGeslachtsnaamEnGeboortedatum","personen":[{"burgerservicenummer":"999993653"}]}'
+    headers:
+      Content-Length:
+      - '95'
+      Content-Type:
+      - application/json; charset=utf-8
+      Date:
+      - Tue, 01 Dec 2026 16:43:11 GMT
+      Server:
+      - Kestrel
+    status:
+      code: 200
+      message: OK
+version: 1
