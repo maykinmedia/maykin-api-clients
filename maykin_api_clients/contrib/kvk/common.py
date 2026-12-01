@@ -26,6 +26,10 @@ if TYPE_CHECKING:
     # resolves the "KvKClient" forward reference in KvKResource for type checkers
     from .client import KvKClient  # noqa: F401
 
+# DISCUSSION: the KvK APIs are full of these *de facto* enums. Making them
+# Literals would be a nice affordance, but goes beyond strict adherence to the spec -
+# which is itself inconsistent: Zoeken declares enums for ``type`` and ``AdresType``,
+# but Ja/Nee is never declared as one. What's our policy?
 type JaNee = str
 """
 KvK models boolean indicators as ``"Ja"``/``"Nee"`` strings.
@@ -33,6 +37,17 @@ KvK models boolean indicators as ``"Ja"``/``"Nee"`` strings.
 The spec doesn't declare an enum, so we don't enforce a ``Literal`` either.
 """
 
+# DISCUSSION: how deep do we go? As a "client" our job could be to just pass
+# the value along. On the other hand, projects will write "parse this to a date if
+# possible" helpers, and avoiding that duplication (and its pitfalls) across Maykin
+# projects is one of the goals of this library. Do we offer such sugar, and if so,
+# where - so it's optional but still discoverable? See also "Client users operate 100%
+# in the Python domain" in docs/philosophy.rst.
+#
+# Current answer: opt-in sugar. The field stays a string, PartialDate (see
+# ``dates.py``) parses it, exposed as properties on the struct where partial dates
+# occur. Making PartialDate the field type itself would need a decoder hook mechanism
+# in core (msgspec only decodes custom types through a ``dec_hook``).
 type KvKDate = str
 """
 Dates are formatted as ``yyyymmdd`` (e.g. ``"20120101"``), not ISO-8601.
@@ -218,4 +233,6 @@ class KvKResource(BaseResource["KvKClient"]):
     Note that a 401 has an empty body, which results in ``exc.body`` being ``None``.
     """
 
+    # DISCUSSION: a first sketch of declaring the error responses, this needs
+    # a more fleshed out example. See ``maykin_api_clients/core/errors.py``.
     errors: ClassVar[ErrorMap] = {"default": ErrorResponseBody}

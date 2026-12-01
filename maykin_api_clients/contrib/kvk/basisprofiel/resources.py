@@ -19,6 +19,8 @@ class BasisprofielResource(KvKResource):
         self,
         _url_path: str,
         *,
+        # DISCUSSION: parse, don't validate indeed - but *should* we expose
+        # validators (e.g. for the 8 digit KvK-nummer) somewhere?
         kvk_nummer: str,  # 8 digits
         params: BasisprofielParams | None = None,
     ):

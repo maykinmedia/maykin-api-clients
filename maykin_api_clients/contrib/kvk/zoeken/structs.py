@@ -14,6 +14,8 @@ class BinnenlandsAdres(KvKStruct):
     huisnummer: int | UnsetType = UNSET
     huisletter: str | UnsetType = UNSET
     # only provided for postadres
+    # DISCUSSION: would a tagged union on ``type`` (bezoekadres/postadres) add
+    # much here, given that ``postbusnummer`` is optional regardless of its value?
     postbusnummer: int | UnsetType = UNSET
     postcode: str | UnsetType = UNSET
     plaats: str | UnsetType = UNSET
@@ -44,6 +46,9 @@ class ResultaatItem(KvKStruct):
     naam: str | UnsetType = UNSET
     adres: ZoekAdres | UnsetType = UNSET
     # hoofdvestiging/nevenvestiging/rechtspersoon - not declared as enum in the spec
+    # DISCUSSION: should we nevertheless make this a Literal? The spec does
+    # declare these values as an enum for the ``type`` query parameter (ZoekType). See
+    # also the "de facto enums" discussion on JaNee in ``common.py``.
     type: str | UnsetType = UNSET
     actief: JaNee | UnsetType = UNSET
     vervallen_naam: str | UnsetType = UNSET

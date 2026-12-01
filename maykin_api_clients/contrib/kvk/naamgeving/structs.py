@@ -10,6 +10,13 @@ from ..common import Handelsnaam, KvKDate, KvKStruct, Links, Rsin, Vestigingsnum
 # same array of ``{rel, href, title}`` link objects as the other KvK APIs - which
 # matches the ``example`` in the spec itself. We model what the API actually returns.
 # Verified against the test environment on 2026-11-25.
+#
+# DISCUSSION: this can of course happen, and shows the limit of "we raise on
+# spec violations" - who will take care of the violation? The spec is wrong, and the
+# KvK is a necessary part of a lot of flows, so not working around it doesn't seem like
+# a serious option (we can suggest improvements to the KvK, but standards and APIs
+# change slowly once in production). See also "Support for multiple API vendor
+# versions / dialects" in docs/philosophy.rst.
 
 
 class NaamgevingVestiging(KvKStruct):
