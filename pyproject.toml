@@ -27,8 +27,9 @@ classifiers = [
 ]
 requires-python = ">=3.12"
 dependencies = [
-    "ape-pie>=0.2.0",
-    "msgspec>=0.22.0"
+    "ape-pie>=0.3.0-beta.0",
+    "msgspec>=0.22.0",
+    "typing-extensions",
 ]
 
 [project.urls]
