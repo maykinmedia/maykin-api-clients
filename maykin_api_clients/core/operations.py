@@ -18,30 +18,30 @@ from typing import (
 )
 
 import msgspec
+import requests
 from ape_pie import EndpointMethod, URLPath, endpoint
 from requests import Response
 
+from .errors import ErrorMap, StatusKey, build_response_error
+from .exceptions import ClientIOError
 from .resources import BaseResource
 
 if TYPE_CHECKING:
     from _typeshed import DataclassInstance
 
 
-def process_response[T](response: Response, into: type[T]) -> T:
+def process_response[T](
+    response: Response, into: type[T], errors: ErrorMap | None = None
+) -> T:
     """
     Process the :class:`requests.Response` into structured data.
 
-    .. todo:: Implement default error handling here & discern between IO and semantic
-      errors.
+    :param errors: The declared error response shapes, see
+      :mod:`maykin_api_clients.core.errors`.
+    :raises ClientResponseError: if the response has a 4xx or 5xx status code.
     """
-    # TODO - error handling. Inspect status code & compose with error handler callback,
-    # since different APIs will have different error response shapes.
-    # TODO: - error handling: best-effort parse into documented shapes, but fall back
-    # to malformed handlers in case an intermediate proxy returns the same error code
-    # but with a different content type (e.g. 503 with HTML instead of JSON).
-
-    # for now: assume no errors :)
-    # response.raise_for_status()
+    if not response.ok:
+        raise build_response_error(response, errors=errors or {})
 
     response_data = response.json()
     return msgspec.convert(response_data, type=into)
@@ -58,18 +58,25 @@ class Operation[T, **P]:
     An operation bound to a resource.
 
     Calling it makes the HTTP call and processes the response into ``T``.
+
+    :param errors: The error response shapes of the operation, see
+      :mod:`maykin_api_clients.core.errors`.
     """
 
-    def __init__(self, f: HttpCallFunc[T, P]) -> None:
+    def __init__(self, f: HttpCallFunc[T, P], errors: ErrorMap | None = None) -> None:
         self.f = f
+        self.errors = errors
         update_wrapper(self, f, updated=())
         # Resolved eagerly: following __wrapped__ to a bound endpoint method reaches the
         # unbound endpoint's __signature__, which still includes ``self``.
         self.__signature__ = inspect.signature(f)
 
     def __call__(self, *args: P.args, **kwargs: P.kwargs) -> T:
-        response, output_shape = self.f(*args, **kwargs)
-        return process_response(response, into=output_shape)
+        try:
+            response, output_shape = self.f(*args, **kwargs)
+        except requests.RequestException as exc:
+            raise ClientIOError(str(exc)) from exc
+        return process_response(response, into=output_shape, errors=self.errors)
 
     def returning[R](self, returns: type[R]) -> Operation[R, P]:
         """
@@ -88,7 +95,7 @@ class Operation[T, **P]:
             response, _ = f(*args, **kwargs)
             return response, returns
 
-        return Operation(call_with_override)
+        return Operation(call_with_override, errors=self.errors)
 
 
 class _OperationMethod[S: BaseResource, **P, T]:
@@ -98,8 +105,13 @@ class _OperationMethod[S: BaseResource, **P, T]:
 
     _name: str = ""
 
-    def __init__(self, e: EndpointMethod[S, P, tuple[Response, type[T]]]) -> None:
+    def __init__(
+        self,
+        e: EndpointMethod[S, P, tuple[Response, type[T]]],
+        errors: ErrorMap | None = None,
+    ) -> None:
         self.e = e
+        self.errors = errors
         # Like functools.update_wrapper, which is typed for callables only. Skips
         # copying __dict__, which holds the endpoint's internals.
         for attr in WRAPPER_ASSIGNMENTS:
@@ -128,7 +140,9 @@ class _OperationMethod[S: BaseResource, **P, T]:
         if resource is None:
             return self
 
-        operation = Operation(self.e.__get__(resource, owner))
+        # operation-level declarations take precedence over the resource-level ones
+        errors: dict[StatusKey, object] = {**resource.errors, **(self.errors or {})}
+        operation = Operation(self.e.__get__(resource, owner), errors=errors)
         # Cache on the resource. Because this is a non-data descriptor
         # (disabled __set__), the resource attribute now shadows it, so later
         # accesses skip __get__ and return the same bound resource.
@@ -156,12 +170,17 @@ class operation:
             def retrieve(self, url_path: str, /, uuid: UUID):
                 return self.http_client.get(url_path), ToDo
 
+    The shapes of error responses can be declared with ``errors``, see
+    :mod:`maykin_api_clients.core.errors`. They take precedence over the errors
+    declared on the resource (:attr:`BaseResource.errors`).
+
     .. todo:: accept arguments, e.g. to override the (default) process_response
       callable. This must support composition.
     """
 
-    def __init__(self, path: str) -> None:
+    def __init__(self, path: str, *, errors: ErrorMap | None = None) -> None:
         self._endpoint = endpoint(path)
+        self._errors = errors
 
     def __call__[S: BaseResource, **P, T](
         self,
@@ -170,7 +189,7 @@ class operation:
     ) -> _OperationMethod[S, P, T]:
         if __debug__:
             _check_signature(f)
-        return _OperationMethod(self._endpoint(f))
+        return _OperationMethod(self._endpoint(f), errors=self._errors)
 
 
 def _check_signature(method: Callable[..., object]) -> None:
