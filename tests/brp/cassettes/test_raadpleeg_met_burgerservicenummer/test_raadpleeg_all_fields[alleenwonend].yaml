@@ -1,0 +1,58 @@
+interactions:
+- request:
+    body: '{"type": "RaadpleegMetBurgerservicenummer", "fields": ["aNummer", "burgerservicenummer",
+      "datumEersteInschrijvingGBA", "geslacht", "leeftijd", "naam", "geboorte", "overlijden",
+      "nationaliteiten", "verblijfplaats", "immigratie", "gemeenteVanInschrijving",
+      "datumInschrijvingInGemeente", "adressering", "indicatieCurateleRegister", "gezag",
+      "verblijfstitel", "uitsluitingKiesrecht", "europeesKiesrecht", "kinderen", "ouders",
+      "partners"], "burgerservicenummer": ["999993653"]}'
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '474'
+      Content-Type:
+      - application/json
+      User-Agent:
+      - BRPClient
+    method: POST
+    uri: http://localhost:5010/haalcentraal/api/brp/personen
+  response:
+    body:
+      string: "{\"type\":\"RaadpleegMetBurgerservicenummer\",\"personen\":[{\"aNummer\":\"8940402024\",\"burgerservicenummer\":\"999993653\",\"datumEersteInschrijvingGBA\":{\"type\":\"Datum\",\"datum\":\"2013-11-02\",\"langFormaat\":\"2
+        november 2013\"},\"geslacht\":{\"code\":\"V\",\"omschrijving\":\"vrouw\"},\"leeftijd\":41,\"naam\":{\"aanduidingNaamgebruik\":{\"code\":\"E\",\"omschrijving\":\"eigen
+        geslachtsnaam\"},\"voornamen\":\"Suzanne\",\"geslachtsnaam\":\"Moulin\",\"voorletters\":\"S.\",\"volledigeNaam\":\"Suzanne
+        Moulin\"},\"nationaliteiten\":[{\"type\":\"Nationaliteit\",\"nationaliteit\":{\"code\":\"0057\",\"omschrijving\":\"Franse\"},\"redenOpname\":{\"code\":\"301\",\"omschrijving\":\"Vaststelling
+        bezit vreemde nationaliteit\"},\"datumIngangGeldigheid\":{\"type\":\"DatumOnbekend\",\"onbekend\":true,\"langFormaat\":\"onbekend\"}}],\"geboorte\":{\"land\":{\"code\":\"5001\",\"omschrijving\":\"Canada\"},\"plaats\":{\"omschrijving\":\"Thann\"},\"datum\":{\"type\":\"Datum\",\"datum\":\"1985-12-01\",\"langFormaat\":\"1
+        december 1985\"}},\"verblijfplaats\":{\"type\":\"Adres\",\"verblijfadres\":{\"officieleStraatnaam\":\"Boterdiep\",\"korteStraatnaam\":\"Boterdiep\",\"huisnummer\":31,\"postcode\":\"3077AW\",\"woonplaats\":\"Rotterdam\"},\"functieAdres\":{\"code\":\"W\",\"omschrijving\":\"woonadres\"},\"adresseerbaarObjectIdentificatie\":\"0599010000208579\",\"nummeraanduidingIdentificatie\":\"0599200000219678\",\"datumVan\":{\"type\":\"Datum\",\"datum\":\"2015-08-08\",\"langFormaat\":\"8
+        augustus 2015\"},\"datumIngangGeldigheid\":{\"type\":\"Datum\",\"datum\":\"2015-08-08\",\"langFormaat\":\"8
+        augustus 2015\"}},\"immigratie\":{\"datumVestigingInNederland\":{\"type\":\"Datum\",\"datum\":\"2013-11-02\",\"langFormaat\":\"2
+        november 2013\"},\"indicatieVestigingVanuitBuitenland\":true,\"landVanwaarIngeschreven\":{\"code\":\"5002\",\"omschrijving\":\"Frankrijk\"}},\"gemeenteVanInschrijving\":{\"code\":\"0599\",\"omschrijving\":\"Rotterdam\"},\"datumInschrijvingInGemeente\":{\"type\":\"Datum\",\"datum\":\"2013-11-02\",\"langFormaat\":\"2
+        november 2013\"},\"adressering\":{\"aanhef\":\"Geachte mevrouw Moulin\",\"aanschrijfwijze\":{\"naam\":\"S.
+        Moulin\"},\"gebruikInLopendeTekst\":\"mevrouw Moulin\",\"adresregel1\":\"Boterdiep
+        31\",\"adresregel2\":\"3077 AW  ROTTERDAM\"},\"gezag\":[],\"kinderen\":[],\"ouders\":[{\"datumIngangFamilierechtelijkeBetrekking\":{\"type\":\"Datum\",\"datum\":\"1985-12-01\",\"langFormaat\":\"1
+        december 1985\"},\"naam\":{\"voornamen\":\"Lisette\",\"geslachtsnaam\":\"B\xE9amont\",\"voorletters\":\"L.\"},\"geboorte\":{\"land\":{\"code\":\"5002\",\"omschrijving\":\"Frankrijk\"},\"plaats\":{\"omschrijving\":\"Clermont-Ferrand\"},\"datum\":{\"type\":\"Datum\",\"datum\":\"1956-12-01\",\"langFormaat\":\"1
+        december 1956\"}},\"geslacht\":{\"code\":\"V\",\"omschrijving\":\"vrouw\"},\"ouderAanduiding\":\"1\"},{\"datumIngangFamilierechtelijkeBetrekking\":{\"type\":\"Datum\",\"datum\":\"1985-12-01\",\"langFormaat\":\"1
+        december 1985\"},\"naam\":{\"voornamen\":\"Gu\xEEllaum\xE9\",\"geslachtsnaam\":\"Moulin\",\"voorletters\":\"G.\"},\"geboorte\":{\"land\":{\"code\":\"5002\",\"omschrijving\":\"Frankrijk\"},\"plaats\":{\"omschrijving\":\"Toulon\"},\"datum\":{\"type\":\"Datum\",\"datum\":\"1955-04-03\",\"langFormaat\":\"3
+        april 1955\"}},\"geslacht\":{\"code\":\"M\",\"omschrijving\":\"man\"},\"ouderAanduiding\":\"2\"}],\"partners\":[{\"naam\":{\"voornamen\":\"Jean
+        Marie\",\"geslachtsnaam\":\"Beaudelaire\",\"voorletters\":\"J.M.\"},\"geboorte\":{\"land\":{\"code\":\"5002\",\"omschrijving\":\"Frankrijk\"},\"plaats\":{\"omschrijving\":\"Saint
+        Amarin\"},\"datum\":{\"type\":\"Datum\",\"datum\":\"1976-08-01\",\"langFormaat\":\"1
+        augustus 1976\"}},\"aangaanHuwelijkPartnerschap\":{\"datum\":{\"type\":\"Datum\",\"datum\":\"2008-12-01\",\"langFormaat\":\"1
+        december 2008\"},\"land\":{\"code\":\"5002\",\"omschrijving\":\"Frankrijk\"},\"plaats\":{\"omschrijving\":\"Thann\"}},\"geslacht\":{\"code\":\"M\",\"omschrijving\":\"man\"},\"soortVerbintenis\":{\"code\":\"H\",\"omschrijving\":\"huwelijk\"}}]}]}"
+    headers:
+      Content-Length:
+      - '3499'
+      Content-Type:
+      - application/json; charset=utf-8
+      Date:
+      - Tue, 01 Dec 2026 16:43:07 GMT
+      Server:
+      - Kestrel
+    status:
+      code: 200
+      message: OK
+version: 1

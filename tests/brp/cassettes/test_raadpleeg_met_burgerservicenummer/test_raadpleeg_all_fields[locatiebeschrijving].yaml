@@ -1,0 +1,53 @@
+interactions:
+- request:
+    body: '{"type": "RaadpleegMetBurgerservicenummer", "fields": ["aNummer", "burgerservicenummer",
+      "datumEersteInschrijvingGBA", "geslacht", "leeftijd", "naam", "geboorte", "overlijden",
+      "nationaliteiten", "verblijfplaats", "immigratie", "gemeenteVanInschrijving",
+      "datumInschrijvingInGemeente", "adressering", "indicatieCurateleRegister", "gezag",
+      "verblijfstitel", "uitsluitingKiesrecht", "europeesKiesrecht", "kinderen", "ouders",
+      "partners"], "burgerservicenummer": ["999997002"]}'
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '474'
+      Content-Type:
+      - application/json
+      User-Agent:
+      - BRPClient
+    method: POST
+    uri: http://localhost:5010/haalcentraal/api/brp/personen
+  response:
+    body:
+      string: "{\"type\":\"RaadpleegMetBurgerservicenummer\",\"personen\":[{\"aNummer\":\"2712803208\",\"burgerservicenummer\":\"999997002\",\"datumEersteInschrijvingGBA\":{\"type\":\"Datum\",\"datum\":\"1994-10-01\",\"langFormaat\":\"1
+        oktober 1994\"},\"geslacht\":{\"code\":\"M\",\"omschrijving\":\"man\"},\"leeftijd\":77,\"naam\":{\"aanduidingNaamgebruik\":{\"code\":\"E\",\"omschrijving\":\"eigen
+        geslachtsnaam\"},\"voornamen\":\"Jasper Roeland\",\"voorvoegsel\":\"van\",\"geslachtsnaam\":\"Duijn\",\"voorletters\":\"J.R.\",\"volledigeNaam\":\"Jasper
+        Roeland van Duijn\"},\"nationaliteiten\":[{\"type\":\"Nationaliteit\",\"nationaliteit\":{\"code\":\"0001\",\"omschrijving\":\"Nederlandse\"},\"datumIngangGeldigheid\":{\"type\":\"DatumOnbekend\",\"onbekend\":true,\"langFormaat\":\"onbekend\"}}],\"geboorte\":{\"land\":{\"code\":\"6030\",\"omschrijving\":\"Nederland\"},\"plaats\":{\"code\":\"0518\",\"omschrijving\":\"'s-Gravenhage\"},\"datum\":{\"type\":\"Datum\",\"datum\":\"1948-12-09\",\"langFormaat\":\"9
+        december 1948\"}},\"verblijfplaats\":{\"type\":\"Locatie\",\"datumVan\":{\"type\":\"Datum\",\"datum\":\"1990-07-01\",\"langFormaat\":\"1
+        juli 1990\"},\"functieAdres\":{\"code\":\"W\",\"omschrijving\":\"woonadres\"},\"verblijfadres\":{\"locatiebeschrijving\":\"woonaak
+        De Kabouter in Ruigoord\"},\"datumIngangGeldigheid\":{\"type\":\"Datum\",\"datum\":\"1990-07-01\",\"langFormaat\":\"1
+        juli 1990\"}},\"gemeenteVanInschrijving\":{\"code\":\"0363\",\"omschrijving\":\"Amsterdam\"},\"datumInschrijvingInGemeente\":{\"type\":\"Datum\",\"datum\":\"1968-05-10\",\"langFormaat\":\"10
+        mei 1968\"},\"adressering\":{\"aanhef\":\"Geachte heer Van Duijn\",\"aanschrijfwijze\":{\"naam\":\"J.R.
+        van Duijn\"},\"gebruikInLopendeTekst\":\"de heer Van Duijn\",\"adresregel1\":\"woonaak
+        De Kabouter in Ruigoord\",\"adresregel2\":\"AMSTERDAM\"},\"gezag\":[],\"kinderen\":[],\"ouders\":[{\"datumIngangFamilierechtelijkeBetrekking\":{\"type\":\"DatumOnbekend\",\"onbekend\":true,\"langFormaat\":\"onbekend\"},\"naam\":{\"voornamen\":\"Mathilda\",\"voorvoegsel\":\"van\",\"geslachtsnaam\":\"Aarnheim\",\"voorletters\":\"M.\"},\"geboorte\":{\"land\":{\"code\":\"6030\",\"omschrijving\":\"Nederland\"},\"plaats\":{\"code\":\"0599\",\"omschrijving\":\"Rotterdam\"},\"datum\":{\"type\":\"Datum\",\"datum\":\"1928-06-30\",\"langFormaat\":\"30
+        juni 1928\"}},\"geslacht\":{\"code\":\"V\",\"omschrijving\":\"vrouw\"},\"ouderAanduiding\":\"1\"},{\"datumIngangFamilierechtelijkeBetrekking\":{\"type\":\"DatumOnbekend\",\"onbekend\":true,\"langFormaat\":\"onbekend\"},\"naam\":{\"voornamen\":\"Alexander\",\"voorvoegsel\":\"van\",\"geslachtsnaam\":\"Duijn\",\"voorletters\":\"A.\"},\"geboorte\":{\"land\":{\"code\":\"6030\",\"omschrijving\":\"Nederland\"},\"plaats\":{\"code\":\"0518\",\"omschrijving\":\"'s-Gravenhage\"},\"datum\":{\"type\":\"Datum\",\"datum\":\"1921-03-04\",\"langFormaat\":\"4
+        maart 1921\"}},\"geslacht\":{\"code\":\"M\",\"omschrijving\":\"man\"},\"ouderAanduiding\":\"2\"}],\"partners\":[{\"naam\":{\"voornamen\":\"Nathalia\",\"geslachtsnaam\":\"Smirnova\",\"voorletters\":\"N.\"},\"geboorte\":{\"land\":{\"code\":\"6038\",\"omschrijving\":\"Oekra\xEFne\"},\"plaats\":{\"omschrijving\":\"Poltava\"},\"datum\":{\"type\":\"Datum\",\"datum\":\"1968-02-20\",\"langFormaat\":\"20
+        februari 1968\"}},\"aangaanHuwelijkPartnerschap\":{\"datum\":{\"type\":\"Datum\",\"datum\":\"2005-08-05\",\"langFormaat\":\"5
+        augustus 2005\"},\"land\":{\"code\":\"6030\",\"omschrijving\":\"Nederland\"},\"plaats\":{\"code\":\"0363\",\"omschrijving\":\"Amsterdam\"}},\"burgerservicenummer\":\"999997579\",\"geslacht\":{\"code\":\"V\",\"omschrijving\":\"vrouw\"},\"soortVerbintenis\":{\"code\":\"H\",\"omschrijving\":\"huwelijk\"}}]}]}"
+    headers:
+      Content-Length:
+      - '3185'
+      Content-Type:
+      - application/json; charset=utf-8
+      Date:
+      - Tue, 01 Dec 2026 16:43:08 GMT
+      Server:
+      - Kestrel
+    status:
+      code: 200
+      message: OK
+version: 1

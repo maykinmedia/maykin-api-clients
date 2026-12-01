@@ -1,0 +1,38 @@
+interactions:
+- request:
+    body: '{"type": "RaadpleegMetBurgerservicenummer", "fields": ["partners"], "burgerservicenummer":
+      ["999998626"]}'
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '105'
+      Content-Type:
+      - application/json
+      User-Agent:
+      - BRPClient
+    method: POST
+    uri: http://localhost:5010/haalcentraal/api/brp/personen
+  response:
+    body:
+      string: '{"type":"RaadpleegMetBurgerservicenummer","personen":[{"partners":[{"naam":{"voornamen":"Govert","voorvoegsel":"van","geslachtsnaam":"Groningen","voorletters":"G."},"geboorte":{"land":{"code":"6030","omschrijving":"Nederland"},"plaats":{"code":"0518","omschrijving":"''s-Gravenhage"},"datum":{"type":"Datum","datum":"1982-08-01","langFormaat":"1
+        augustus 1982"}},"aangaanHuwelijkPartnerschap":{"datum":{"type":"Datum","datum":"2012-08-01","langFormaat":"1
+        augustus 2012"},"land":{"code":"6030","omschrijving":"Nederland"},"plaats":{"code":"0518","omschrijving":"''s-Gravenhage"}},"ontbindingHuwelijkPartnerschap":{"datum":{"type":"Datum","datum":"2020-08-01","langFormaat":"1
+        augustus 2020"}},"burgerservicenummer":"999998638","geslacht":{"code":"M","omschrijving":"man"},"soortVerbintenis":{"code":"H","omschrijving":"huwelijk"}}]}]}'
+    headers:
+      Content-Length:
+      - '832'
+      Content-Type:
+      - application/json; charset=utf-8
+      Date:
+      - Tue, 01 Dec 2026 16:43:10 GMT
+      Server:
+      - Kestrel
+    status:
+      code: 200
+      message: OK
+version: 1

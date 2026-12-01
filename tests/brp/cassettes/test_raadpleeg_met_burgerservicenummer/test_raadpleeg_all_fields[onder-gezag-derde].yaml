@@ -1,0 +1,55 @@
+interactions:
+- request:
+    body: '{"type": "RaadpleegMetBurgerservicenummer", "fields": ["aNummer", "burgerservicenummer",
+      "datumEersteInschrijvingGBA", "geslacht", "leeftijd", "naam", "geboorte", "overlijden",
+      "nationaliteiten", "verblijfplaats", "immigratie", "gemeenteVanInschrijving",
+      "datumInschrijvingInGemeente", "adressering", "indicatieCurateleRegister", "gezag",
+      "verblijfstitel", "uitsluitingKiesrecht", "europeesKiesrecht", "kinderen", "ouders",
+      "partners"], "burgerservicenummer": ["999998961"]}'
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '474'
+      Content-Type:
+      - application/json
+      User-Agent:
+      - BRPClient
+    method: POST
+    uri: http://localhost:5010/haalcentraal/api/brp/personen
+  response:
+    body:
+      string: '{"type":"RaadpleegMetBurgerservicenummer","personen":[{"aNummer":"1469696761","burgerservicenummer":"999998961","datumEersteInschrijvingGBA":{"type":"Datum","datum":"2012-04-01","langFormaat":"1
+        april 2012"},"geslacht":{"code":"M","omschrijving":"man"},"leeftijd":14,"naam":{"aanduidingNaamgebruik":{"code":"E","omschrijving":"eigen
+        geslachtsnaam"},"voornamen":"Kerwin","geslachtsnaam":"Kornelissen","voorletters":"K.","volledigeNaam":"Kerwin
+        Kornelissen"},"nationaliteiten":[{"type":"Nationaliteit","nationaliteit":{"code":"0001","omschrijving":"Nederlandse"},"redenOpname":{"code":"017","omschrijving":"Rijkswet
+        op het Nederlanderschap 1984, art. 3, lid 1"},"datumIngangGeldigheid":{"type":"Datum","datum":"2012-04-01","langFormaat":"1
+        april 2012"}}],"geboorte":{"land":{"code":"6030","omschrijving":"Nederland"},"plaats":{"code":"0518","omschrijving":"''s-Gravenhage"},"datum":{"type":"Datum","datum":"2012-04-01","langFormaat":"1
+        april 2012"}},"verblijfplaats":{"type":"Adres","verblijfadres":{"officieleStraatnaam":"Turfmarkt","korteStraatnaam":"Turfmarkt","huisnummer":21,"postcode":"2511CA","woonplaats":"''s-Gravenhage"},"functieAdres":{"code":"W","omschrijving":"woonadres"},"adresseerbaarObjectIdentificatie":"0518010000583539","nummeraanduidingIdentificatie":"0518200000583539","datumVan":{"type":"Datum","datum":"2012-04-01","langFormaat":"1
+        april 2012"},"datumIngangGeldigheid":{"type":"Datum","datum":"2012-04-01","langFormaat":"1
+        april 2012"}},"gemeenteVanInschrijving":{"code":"0518","omschrijving":"''s-Gravenhage"},"datumInschrijvingInGemeente":{"type":"Datum","datum":"2012-04-01","langFormaat":"1
+        april 2012"},"adressering":{"aanhef":"Geachte heer Kornelissen","aanschrijfwijze":{"naam":"K.
+        Kornelissen"},"gebruikInLopendeTekst":"de heer Kornelissen","adresregel1":"Turfmarkt
+        21","adresregel2":"2511 CA  ''S-GRAVENHAGE"},"gezag":[{"type":"Voogdij","derden":[],"minderjarige":{"burgerservicenummer":"999998961","naam":{"volledigeNaam":"Kerwin
+        Kornelissen"},"leeftijd":14}}],"kinderen":[],"ouders":[{"datumIngangFamilierechtelijkeBetrekking":{"type":"Datum","datum":"2012-04-01","langFormaat":"1
+        april 2012"},"naam":{"voornamen":"Koosje","voorvoegsel":"van","geslachtsnaam":"Krabben","voorletters":"K."},"geboorte":{"land":{"code":"6030","omschrijving":"Nederland"},"plaats":{"code":"0518","omschrijving":"''s-Gravenhage"},"datum":{"type":"Datum","datum":"1982-04-01","langFormaat":"1
+        april 1982"}},"burgerservicenummer":"999998912","geslacht":{"code":"V","omschrijving":"vrouw"},"ouderAanduiding":"1"},{"datumIngangFamilierechtelijkeBetrekking":{"type":"Datum","datum":"2012-04-01","langFormaat":"1
+        april 2012"},"naam":{"voornamen":"Karel","geslachtsnaam":"Kornelissen","voorletters":"K."},"geboorte":{"land":{"code":"6030","omschrijving":"Nederland"},"plaats":{"code":"0518","omschrijving":"''s-Gravenhage"},"datum":{"type":"Datum","datum":"1980-04-01","langFormaat":"1
+        april 1980"}},"burgerservicenummer":"999998900","geslacht":{"code":"M","omschrijving":"man"},"ouderAanduiding":"2"}],"partners":[]}]}'
+    headers:
+      Content-Length:
+      - '3017'
+      Content-Type:
+      - application/json; charset=utf-8
+      Date:
+      - Tue, 01 Dec 2026 16:43:09 GMT
+      Server:
+      - Kestrel
+    status:
+      code: 200
+      message: OK
+version: 1

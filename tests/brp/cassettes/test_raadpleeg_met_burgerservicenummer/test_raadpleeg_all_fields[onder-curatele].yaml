@@ -1,0 +1,54 @@
+interactions:
+- request:
+    body: '{"type": "RaadpleegMetBurgerservicenummer", "fields": ["aNummer", "burgerservicenummer",
+      "datumEersteInschrijvingGBA", "geslacht", "leeftijd", "naam", "geboorte", "overlijden",
+      "nationaliteiten", "verblijfplaats", "immigratie", "gemeenteVanInschrijving",
+      "datumInschrijvingInGemeente", "adressering", "indicatieCurateleRegister", "gezag",
+      "verblijfstitel", "uitsluitingKiesrecht", "europeesKiesrecht", "kinderen", "ouders",
+      "partners"], "burgerservicenummer": ["999998596"]}'
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '474'
+      Content-Type:
+      - application/json
+      User-Agent:
+      - BRPClient
+    method: POST
+    uri: http://localhost:5010/haalcentraal/api/brp/personen
+  response:
+    body:
+      string: '{"type":"RaadpleegMetBurgerservicenummer","personen":[{"aNummer":"7539372865","burgerservicenummer":"999998596","datumEersteInschrijvingGBA":{"type":"Datum","datum":"1994-09-30","langFormaat":"30
+        september 1994"},"geslacht":{"code":"M","omschrijving":"man"},"leeftijd":47,"naam":{"aanduidingNaamgebruik":{"code":"E","omschrijving":"eigen
+        geslachtsnaam"},"voornamen":"Fabian","geslachtsnaam":"Faassen","voorletters":"F.","volledigeNaam":"Fabian
+        Faassen"},"nationaliteiten":[{"type":"Nationaliteit","nationaliteit":{"code":"0001","omschrijving":"Nederlandse"},"datumIngangGeldigheid":{"type":"DatumOnbekend","onbekend":true,"langFormaat":"onbekend"}}],"geboorte":{"land":{"code":"6030","omschrijving":"Nederland"},"plaats":{"code":"0518","omschrijving":"''s-Gravenhage"},"datum":{"type":"Datum","datum":"1979-12-01","langFormaat":"1
+        december 1979"}},"verblijfplaats":{"type":"Adres","verblijfadres":{"officieleStraatnaam":"Turfmarkt","korteStraatnaam":"Turfmarkt","huisnummer":11,"postcode":"2511CA","woonplaats":"''s-Gravenhage"},"functieAdres":{"code":"W","omschrijving":"woonadres"},"adresseerbaarObjectIdentificatie":"0518010000583533","nummeraanduidingIdentificatie":"0518200000583533","datumVan":{"type":"Datum","datum":"1979-12-01","langFormaat":"1
+        december 1979"},"datumIngangGeldigheid":{"type":"Datum","datum":"2011-11-01","langFormaat":"1
+        november 2011"}},"gemeenteVanInschrijving":{"code":"0518","omschrijving":"''s-Gravenhage"},"datumInschrijvingInGemeente":{"type":"Datum","datum":"1979-12-01","langFormaat":"1
+        december 1979"},"adressering":{"aanhef":"Geachte heer Faassen","aanschrijfwijze":{"naam":"F.
+        Faassen"},"gebruikInLopendeTekst":"de heer Faassen","adresregel1":"Turfmarkt
+        11","adresregel2":"2511 CA  ''S-GRAVENHAGE"},"indicatieCurateleRegister":true,"gezag":[],"kinderen":[{"naam":{"voornamen":"Frans","geslachtsnaam":"Frederiks","voorletters":"F."},"geboorte":{"land":{"code":"6030","omschrijving":"Nederland"},"plaats":{"code":"0518","omschrijving":"''s-Gravenhage"},"datum":{"type":"Datum","datum":"2018-12-01","langFormaat":"1
+        december 2018"}},"burgerservicenummer":"999998602"},{"naam":{"voornamen":"Frits","geslachtsnaam":"Frederiks","voorletters":"F."},"geboorte":{"land":{"code":"6030","omschrijving":"Nederland"},"plaats":{"code":"0518","omschrijving":"''s-Gravenhage"},"datum":{"type":"Datum","datum":"2017-12-01","langFormaat":"1
+        december 2017"}},"burgerservicenummer":"999998614"}],"ouders":[{"datumIngangFamilierechtelijkeBetrekking":{"type":"DatumOnbekend","onbekend":true,"langFormaat":"onbekend"},"naam":{"voornamen":"Francisca","geslachtsnaam":"Fabel","voorletters":"F."},"geboorte":{"land":{"code":"6030","omschrijving":"Nederland"},"plaats":{"code":"0518","omschrijving":"''s-Gravenhage"},"datum":{"type":"Datum","datum":"1944-12-01","langFormaat":"1
+        december 1944"}},"geslacht":{"code":"V","omschrijving":"vrouw"},"ouderAanduiding":"1"},{"datumIngangFamilierechtelijkeBetrekking":{"type":"DatumOnbekend","onbekend":true,"langFormaat":"onbekend"},"naam":{"voornamen":"Frederik","geslachtsnaam":"Faassen","voorletters":"F."},"geboorte":{"land":{"code":"6030","omschrijving":"Nederland"},"plaats":{"code":"0518","omschrijving":"''s-Gravenhage"},"datum":{"type":"Datum","datum":"1941-12-01","langFormaat":"1
+        december 1941"}},"geslacht":{"code":"M","omschrijving":"man"},"ouderAanduiding":"2"}],"partners":[{"naam":{"voornamen":"Fieke","geslachtsnaam":"Frederiks","voorletters":"F."},"geboorte":{"land":{"code":"6030","omschrijving":"Nederland"},"plaats":{"code":"0518","omschrijving":"''s-Gravenhage"},"datum":{"type":"Datum","datum":"1980-12-01","langFormaat":"1
+        december 1980"}},"aangaanHuwelijkPartnerschap":{"datum":{"type":"Datum","datum":"2008-05-01","langFormaat":"1
+        mei 2008"},"land":{"code":"6030","omschrijving":"Nederland"},"plaats":{"code":"0518","omschrijving":"''s-Gravenhage"}},"burgerservicenummer":"999998584","geslacht":{"code":"V","omschrijving":"vrouw"},"soortVerbintenis":{"code":"H","omschrijving":"huwelijk"}}]}]}'
+    headers:
+      Content-Length:
+      - '3963'
+      Content-Type:
+      - application/json; charset=utf-8
+      Date:
+      - Tue, 01 Dec 2026 16:43:08 GMT
+      Server:
+      - Kestrel
+    status:
+      code: 200
+      message: OK
+version: 1

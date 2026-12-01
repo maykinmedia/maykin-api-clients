@@ -1,0 +1,72 @@
+interactions:
+- request:
+    body: '{"type": "RaadpleegMetBurgerservicenummer", "fields": ["aNummer", "burgerservicenummer",
+      "datumEersteInschrijvingGBA", "geslacht", "leeftijd", "naam", "geboorte", "overlijden",
+      "nationaliteiten", "verblijfplaats", "immigratie", "gemeenteVanInschrijving",
+      "datumInschrijvingInGemeente", "adressering", "indicatieCurateleRegister", "gezag",
+      "verblijfstitel", "uitsluitingKiesrecht", "europeesKiesrecht", "kinderen", "ouders",
+      "partners"], "burgerservicenummer": ["999970008"]}'
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '474'
+      Content-Type:
+      - application/json
+      User-Agent:
+      - BRPClient
+    method: POST
+    uri: http://localhost:5010/haalcentraal/api/brp/personen
+  response:
+    body:
+      string: '{"type":"RaadpleegMetBurgerservicenummer","personen":[{"aNummer":"7609260806","burgerservicenummer":"999970008","datumEersteInschrijvingGBA":{"type":"Datum","datum":"1994-09-30","langFormaat":"30
+        september 1994"},"geslacht":{"code":"M","omschrijving":"man"},"inOnderzoek":{"datumIngangOnderzoekPersoon":{"type":"Datum","datum":"2022-08-25","langFormaat":"25
+        augustus 2022"},"leeftijd":true},"leeftijd":42,"naam":{"aanduidingNaamgebruik":{"code":"E","omschrijving":"eigen
+        geslachtsnaam"},"voornamen":"Govert","voorvoegsel":"de","geslachtsnaam":"Geus","voorletters":"G.","volledigeNaam":"Govert
+        de Geus"},"nationaliteiten":[{"type":"Nationaliteit","nationaliteit":{"code":"0001","omschrijving":"Nederlandse"},"datumIngangGeldigheid":{"type":"DatumOnbekend","onbekend":true,"langFormaat":"onbekend"}}],"geboorte":{"land":{"code":"6030","omschrijving":"Nederland"},"plaats":{"code":"0518","omschrijving":"''s-Gravenhage"},"inOnderzoek":{"datum":true,"land":true,"plaats":true,"datumIngangOnderzoek":{"type":"Datum","datum":"2022-08-25","langFormaat":"25
+        augustus 2022"}},"datum":{"type":"Datum","datum":"1984-10-02","langFormaat":"2
+        oktober 1984"}},"verblijfplaats":{"type":"Adres","verblijfadres":{"officieleStraatnaam":"Turfmarkt","korteStraatnaam":"Turfmarkt","huisnummer":55,"postcode":"2511CA","woonplaats":"''s-Gravenhage","inOnderzoek":{"aanduidingBijHuisnummer":true,"huisletter":true,"huisnummer":true,"huisnummertoevoeging":true,"officieleStraatnaam":true,"postcode":true,"korteStraatnaam":true,"woonplaats":true,"datumIngangOnderzoek":{"type":"Datum","datum":"2022-08-25","langFormaat":"25
+        augustus 2022"}}},"functieAdres":{"code":"W","omschrijving":"woonadres"},"adresseerbaarObjectIdentificatie":"0518010000583558","nummeraanduidingIdentificatie":"0518200000583558","datumVan":{"type":"Datum","datum":"1984-10-02","langFormaat":"2
+        oktober 1984"},"indicatieVastgesteldVerblijftNietOpAdres":true,"inOnderzoek":{"type":true,"datumVan":true,"datumIngangGeldigheid":true,"nummeraanduidingIdentificatie":true,"adresseerbaarObjectIdentificatie":true,"functieAdres":true,"datumIngangOnderzoek":{"type":"Datum","datum":"2022-08-25","langFormaat":"25
+        augustus 2022"}},"datumIngangGeldigheid":{"type":"Datum","datum":"2011-11-01","langFormaat":"1
+        november 2011"}},"immigratie":{},"gemeenteVanInschrijving":{"code":"0518","omschrijving":"''s-Gravenhage"},"datumInschrijvingInGemeente":{"type":"Datum","datum":"1984-10-02","langFormaat":"2
+        oktober 1984"},"adressering":{"aanhef":"Geachte heer De Geus","aanschrijfwijze":{"naam":"G.
+        de Geus"},"gebruikInLopendeTekst":"de heer De Geus","inOnderzoek":{"adresregel1":true,"adresregel2":true,"adresregel3":true,"land":true,"datumIngangOnderzoekVerblijfplaats":{"type":"Datum","datum":"2022-08-25","langFormaat":"25
+        augustus 2022"}},"adresregel1":"Turfmarkt 55","adresregel2":"2511 CA  ''S-GRAVENHAGE","indicatieVastgesteldVerblijftNietOpAdres":true},"gezag":[{"type":"GezamenlijkOuderlijkGezag","ouders":[{"burgerservicenummer":"999970008","naam":{"volledigeNaam":"Govert
+        de Geus"}},{"burgerservicenummer":"999970148","naam":{"volledigeNaam":"Grada
+        Goverwelle"}}],"minderjarige":{"burgerservicenummer":"999970288","naam":{"volledigeNaam":"Gerdien
+        de Geus"},"leeftijd":10},"inOnderzoek":true}],"kinderen":[{"inOnderzoek":{"burgerservicenummer":true,"datumIngangOnderzoek":{"type":"Datum","datum":"2022-08-25","langFormaat":"25
+        augustus 2022"}},"naam":{"voornamen":"Gloria","voorvoegsel":"de","geslachtsnaam":"Geus","voorletters":"G.","inOnderzoek":{"voornamen":true,"adellijkeTitelPredicaat":true,"voorvoegsel":true,"geslachtsnaam":true,"voorletters":true,"datumIngangOnderzoek":{"type":"Datum","datum":"2022-08-25","langFormaat":"25
+        augustus 2022"}}},"geboorte":{"land":{"code":"6030","omschrijving":"Nederland"},"plaats":{"code":"0518","omschrijving":"''s-Gravenhage"},"inOnderzoek":{"datum":true,"land":true,"plaats":true,"datumIngangOnderzoek":{"type":"Datum","datum":"2022-08-25","langFormaat":"25
+        augustus 2022"}},"datum":{"type":"Datum","datum":"2021-10-12","langFormaat":"12
+        oktober 2021"}},"burgerservicenummer":"999970422"},{"naam":{"voornamen":"Gijs","geslachtsnaam":"Geus","voorletters":"G."},"geboorte":{"plaats":{"omschrijving":"Gent"},"inOnderzoek":{"datum":true,"land":true,"plaats":true,"datumIngangOnderzoek":{"type":"Datum","datum":"2022-08-25","langFormaat":"25
+        augustus 2022"}},"datum":{"type":"Datum","datum":"2019-12-05","langFormaat":"5
+        december 2019"}},"burgerservicenummer":"999970331"},{"naam":{"voornamen":"Gerdien","voorvoegsel":"de","geslachtsnaam":"Geus","voorletters":"G."},"geboorte":{"land":{"code":"6030","omschrijving":"Nederland"},"plaats":{"code":"0518","omschrijving":"''s-Gravenhage"},"datum":{"type":"Datum","datum":"2016-06-07","langFormaat":"7
+        juni 2016"}},"burgerservicenummer":"999970288"}],"ouders":[{"datumIngangFamilierechtelijkeBetrekking":{"type":"DatumOnbekend","onbekend":true,"langFormaat":"onbekend"},"naam":{"voornamen":"Geurtje","voorvoegsel":"van
+        der","geslachtsnaam":"Plas","voorletters":"G.","inOnderzoek":{"voornamen":true,"adellijkeTitelPredicaat":true,"voorvoegsel":true,"geslachtsnaam":true,"voorletters":true,"datumIngangOnderzoek":{"type":"Datum","datum":"2022-08-25","langFormaat":"25
+        augustus 2022"}}},"inOnderzoek":{"burgerservicenummer":true,"datumIngangFamilierechtelijkeBetrekking":true,"geslacht":true,"datumIngangOnderzoek":{"type":"Datum","datum":"2022-08-25","langFormaat":"25
+        augustus 2022"}},"geboorte":{"inOnderzoek":{"datum":true,"land":true,"plaats":true,"datumIngangOnderzoek":{"type":"Datum","datum":"2022-08-25","langFormaat":"25
+        augustus 2022"}},"datum":{"type":"Datum","datum":"1912-09-01","langFormaat":"1
+        september 1912"}},"geslacht":{"code":"V","omschrijving":"vrouw"},"ouderAanduiding":"1"},{"datumIngangFamilierechtelijkeBetrekking":{"type":"DatumOnbekend","onbekend":true,"langFormaat":"onbekend"},"naam":{"voornamen":"Gerrit","voorvoegsel":"de","geslachtsnaam":"Geus","voorletters":"G."},"geboorte":{"land":{"code":"6030","omschrijving":"Nederland"},"plaats":{"code":"0518","omschrijving":"''s-Gravenhage"},"inOnderzoek":{"datum":true,"datumIngangOnderzoek":{"type":"Datum","datum":"2022-08-25","langFormaat":"25
+        augustus 2022"}},"datum":{"type":"Datum","datum":"1910-08-23","langFormaat":"23
+        augustus 1910"}},"geslacht":{"code":"M","omschrijving":"man"},"ouderAanduiding":"2"}],"partners":[{"naam":{"voornamen":"Grada","geslachtsnaam":"Goverwelle","voorletters":"G."},"geboorte":{"land":{"code":"6030","omschrijving":"Nederland"},"plaats":{"code":"0518","omschrijving":"''s-Gravenhage"},"datum":{"type":"Datum","datum":"1989-04-16","langFormaat":"16
+        april 1989"}},"aangaanHuwelijkPartnerschap":{"datum":{"type":"Datum","datum":"2005-12-03","langFormaat":"3
+        december 2005"},"inOnderzoek":{"datum":true,"datumIngangOnderzoek":{"type":"Datum","datum":"2022-08-25","langFormaat":"25
+        augustus 2022"}},"land":{"code":"6030","omschrijving":"Nederland"},"plaats":{"code":"0518","omschrijving":"''s-Gravenhage"}},"ontbindingHuwelijkPartnerschap":{},"burgerservicenummer":"999970148","geslacht":{"code":"V","omschrijving":"vrouw"},"soortVerbintenis":{"code":"H","omschrijving":"huwelijk"}}]}]}'
+    headers:
+      Content-Length:
+      - '7107'
+      Content-Type:
+      - application/json; charset=utf-8
+      Date:
+      - Tue, 01 Dec 2026 16:43:08 GMT
+      Server:
+      - Kestrel
+    status:
+      code: 200
+      message: OK
+version: 1

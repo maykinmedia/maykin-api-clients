@@ -1,0 +1,54 @@
+interactions:
+- request:
+    body: '{"type": "RaadpleegMetBurgerservicenummer", "fields": ["aNummer", "burgerservicenummer",
+      "datumEersteInschrijvingGBA", "geslacht", "leeftijd", "naam", "geboorte", "overlijden",
+      "nationaliteiten", "verblijfplaats", "immigratie", "gemeenteVanInschrijving",
+      "datumInschrijvingInGemeente", "adressering", "indicatieCurateleRegister", "gezag",
+      "verblijfstitel", "uitsluitingKiesrecht", "europeesKiesrecht", "kinderen", "ouders",
+      "partners"], "burgerservicenummer": ["999994220"]}'
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '474'
+      Content-Type:
+      - application/json
+      User-Agent:
+      - BRPClient
+    method: POST
+    uri: http://localhost:5010/haalcentraal/api/brp/personen
+  response:
+    body:
+      string: "{\"type\":\"RaadpleegMetBurgerservicenummer\",\"personen\":[{\"aNummer\":\"7523826821\",\"burgerservicenummer\":\"999994220\",\"datumEersteInschrijvingGBA\":{\"type\":\"Datum\",\"datum\":\"1994-03-10\",\"langFormaat\":\"10
+        maart 1994\"},\"geslacht\":{\"code\":\"V\",\"omschrijving\":\"vrouw\"},\"naam\":{\"aanduidingNaamgebruik\":{\"code\":\"E\",\"omschrijving\":\"eigen
+        geslachtsnaam\"},\"voornamen\":\"M\u0129ka\u0103\u0140\",\"geslachtsnaam\":\"V\u0138ov\u0101\u0173l\",\"voorletters\":\"M.\",\"volledigeNaam\":\"M\u0129ka\u0103\u0140
+        V\u0138ov\u0101\u0173l\"},\"nationaliteiten\":[{\"type\":\"Nationaliteit\",\"nationaliteit\":{\"code\":\"0042\",\"omschrijving\":\"Sloveense\"},\"redenOpname\":{\"code\":\"301\",\"omschrijving\":\"Vaststelling
+        bezit vreemde nationaliteit\"},\"datumIngangGeldigheid\":{\"type\":\"Datum\",\"datum\":\"1994-12-31\",\"langFormaat\":\"31
+        december 1994\"}},{\"type\":\"Nationaliteit\",\"nationaliteit\":{\"code\":\"0056\",\"omschrijving\":\"Finse\"},\"redenOpname\":{\"code\":\"301\",\"omschrijving\":\"Vaststelling
+        bezit vreemde nationaliteit\"},\"datumIngangGeldigheid\":{\"type\":\"Datum\",\"datum\":\"1993-12-10\",\"langFormaat\":\"10
+        december 1993\"}},{\"type\":\"Nationaliteit\",\"nationaliteit\":{\"code\":\"0067\",\"omschrijving\":\"Luxemburgse\"},\"redenOpname\":{\"code\":\"301\",\"omschrijving\":\"Vaststelling
+        bezit vreemde nationaliteit\"},\"datumIngangGeldigheid\":{\"type\":\"Datum\",\"datum\":\"1992-01-01\",\"langFormaat\":\"1
+        januari 1992\"}}],\"geboorte\":{\"datum\":{\"type\":\"DatumOnbekend\",\"onbekend\":true,\"langFormaat\":\"onbekend\"}},\"verblijfplaats\":{\"type\":\"Adres\",\"verblijfadres\":{\"officieleStraatnaam\":\"Obrechtstraat\",\"korteStraatnaam\":\"Obrechtstraat\",\"huisnummer\":452,\"postcode\":\"2517VK\",\"woonplaats\":\"'s-Gravenhage\"},\"functieAdres\":{\"code\":\"W\",\"omschrijving\":\"woonadres\"},\"adresseerbaarObjectIdentificatie\":\"0518010000410621\",\"nummeraanduidingIdentificatie\":\"0518200000410620\",\"datumVan\":{\"type\":\"Datum\",\"datum\":\"2016-08-16\",\"langFormaat\":\"16
+        augustus 2016\"},\"datumIngangGeldigheid\":{\"type\":\"Datum\",\"datum\":\"2016-08-16\",\"langFormaat\":\"16
+        augustus 2016\"}},\"immigratie\":{\"datumVestigingInNederland\":{\"type\":\"Datum\",\"datum\":\"1989-11-19\",\"langFormaat\":\"19
+        november 1989\"},\"indicatieVestigingVanuitBuitenland\":true,\"landVanwaarIngeschreven\":{\"code\":\"7048\",\"omschrijving\":\"Tsjecho-Slowakije\"}},\"gemeenteVanInschrijving\":{\"code\":\"0518\",\"omschrijving\":\"'s-Gravenhage\"},\"datumInschrijvingInGemeente\":{\"type\":\"Datum\",\"datum\":\"2016-08-16\",\"langFormaat\":\"16
+        augustus 2016\"},\"adressering\":{\"aanhef\":\"Geachte mevrouw V\u0138ov\u0101\u0173l\",\"aanschrijfwijze\":{\"naam\":\"M.
+        V\u0138ov\u0101\u0173l\"},\"gebruikInLopendeTekst\":\"mevrouw V\u0138ov\u0101\u0173l\",\"adresregel1\":\"Obrechtstraat
+        452\",\"adresregel2\":\"2517 VK  'S-GRAVENHAGE\"},\"gezag\":[],\"kinderen\":[],\"ouders\":[{\"datumIngangFamilierechtelijkeBetrekking\":{\"type\":\"DatumOnbekend\",\"onbekend\":true,\"langFormaat\":\"onbekend\"},\"naam\":{\"voornamen\":\"Danuta\",\"geslachtsnaam\":\"V\u0173l\u0138ov\u0101\",\"voorletters\":\"D.\"},\"geslacht\":{\"code\":\"V\",\"omschrijving\":\"vrouw\"},\"ouderAanduiding\":\"1\"}],\"partners\":[]}]}"
+    headers:
+      Content-Length:
+      - '2809'
+      Content-Type:
+      - application/json; charset=utf-8
+      Date:
+      - Tue, 01 Dec 2026 16:43:08 GMT
+      Server:
+      - Kestrel
+    status:
+      code: 200
+      message: OK
+version: 1

@@ -1,0 +1,70 @@
+interactions:
+- request:
+    body: '{"type": "RaadpleegMetBurgerservicenummer", "fields": ["verblijfplaats"],
+      "burgerservicenummer": ["999993653"]}'
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '111'
+      Content-Type:
+      - application/json
+      User-Agent:
+      - BRPClient
+    method: POST
+    uri: http://localhost:5010/haalcentraal/api/brp/personen
+  response:
+    body:
+      string: '{"type":"RaadpleegMetBurgerservicenummer","personen":[{"verblijfplaats":{"type":"Adres","verblijfadres":{"officieleStraatnaam":"Boterdiep","korteStraatnaam":"Boterdiep","huisnummer":31,"postcode":"3077AW","woonplaats":"Rotterdam"},"functieAdres":{"code":"W","omschrijving":"woonadres"},"adresseerbaarObjectIdentificatie":"0599010000208579","nummeraanduidingIdentificatie":"0599200000219678","datumVan":{"type":"Datum","datum":"2015-08-08","langFormaat":"8
+        augustus 2015"},"datumIngangGeldigheid":{"type":"Datum","datum":"2015-08-08","langFormaat":"8
+        augustus 2015"}}}]}'
+    headers:
+      Content-Length:
+      - '569'
+      Content-Type:
+      - application/json; charset=utf-8
+      Date:
+      - Tue, 01 Dec 2026 16:43:10 GMT
+      Server:
+      - Kestrel
+    status:
+      code: 200
+      message: OK
+- request:
+    body: '{"type": "ZoekMetAdresseerbaarObjectIdentificatie", "fields": ["burgerservicenummer"],
+      "adresseerbaarObjectIdentificatie": "0599010000208579"}'
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '142'
+      Content-Type:
+      - application/json
+      User-Agent:
+      - BRPClient
+    method: POST
+    uri: http://localhost:5010/haalcentraal/api/brp/personen
+  response:
+    body:
+      string: '{"type":"ZoekMetAdresseerbaarObjectIdentificatie","personen":[{"burgerservicenummer":"999993653"}]}'
+    headers:
+      Content-Length:
+      - '99'
+      Content-Type:
+      - application/json; charset=utf-8
+      Date:
+      - Tue, 01 Dec 2026 16:43:10 GMT
+      Server:
+      - Kestrel
+    status:
+      code: 200
+      message: OK
+version: 1

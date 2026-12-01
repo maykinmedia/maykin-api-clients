@@ -1,0 +1,53 @@
+interactions:
+- request:
+    body: '{"type": "RaadpleegMetBurgerservicenummer", "fields": ["aNummer", "burgerservicenummer",
+      "datumEersteInschrijvingGBA", "geslacht", "leeftijd", "naam", "geboorte", "overlijden",
+      "nationaliteiten", "verblijfplaats", "immigratie", "gemeenteVanInschrijving",
+      "datumInschrijvingInGemeente", "adressering", "indicatieCurateleRegister", "gezag",
+      "verblijfstitel", "uitsluitingKiesrecht", "europeesKiesrecht", "kinderen", "ouders",
+      "partners"], "burgerservicenummer": ["999993458"]}'
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '474'
+      Content-Type:
+      - application/json
+      User-Agent:
+      - BRPClient
+    method: POST
+    uri: http://localhost:5010/haalcentraal/api/brp/personen
+  response:
+    body:
+      string: '{"type":"RaadpleegMetBurgerservicenummer","personen":[{"aNummer":"8642674106","burgerservicenummer":"999993458","datumEersteInschrijvingGBA":{"type":"Datum","datum":"1985-01-01","langFormaat":"1
+        januari 1985"},"geheimhoudingPersoonsgegevens":true,"geslacht":{"code":"M","omschrijving":"man"},"leeftijd":46,"naam":{"aanduidingNaamgebruik":{"code":"E","omschrijving":"eigen
+        geslachtsnaam"},"voornamen":"Sander Pieter","geslachtsnaam":"Koppers","voorletters":"S.P.","volledigeNaam":"Sander
+        Pieter Koppers"},"nationaliteiten":[{"type":"Nationaliteit","nationaliteit":{"code":"0001","omschrijving":"Nederlandse"},"redenOpname":{"code":"017","omschrijving":"Rijkswet
+        op het Nederlanderschap 1984, art. 3, lid 1"},"datumIngangGeldigheid":{"type":"Datum","datum":"1980-08-28","langFormaat":"28
+        augustus 1980"}}],"geboorte":{"land":{"code":"6030","omschrijving":"Nederland"},"plaats":{"code":"0402","omschrijving":"Hilversum"},"datum":{"type":"Datum","datum":"1980-08-28","langFormaat":"28
+        augustus 1980"}},"verblijfplaats":{"type":"Adres","verblijfadres":{"korteStraatnaam":"Oosterengweg","huisnummer":378,"postcode":"1212CX","woonplaats":"Hilversum"},"functieAdres":{"code":"W","omschrijving":"woonadres"},"datumVan":{"type":"Datum","datum":"1980-08-28","langFormaat":"28
+        augustus 1980"},"datumIngangGeldigheid":{"type":"Datum","datum":"1980-08-28","langFormaat":"28
+        augustus 1980"}},"gemeenteVanInschrijving":{"code":"0402","omschrijving":"Hilversum"},"datumInschrijvingInGemeente":{"type":"Datum","datum":"1980-08-28","langFormaat":"28
+        augustus 1980"},"adressering":{"aanhef":"Geachte heer Koppers","aanschrijfwijze":{"naam":"S.P.
+        Koppers"},"gebruikInLopendeTekst":"de heer Koppers","adresregel1":"Oosterengweg
+        378","adresregel2":"1212 CX  HILVERSUM"},"gezag":[],"kinderen":[],"ouders":[{"datumIngangFamilierechtelijkeBetrekking":{"type":"Datum","datum":"1980-08-28","langFormaat":"28
+        augustus 1980"},"naam":{"voornamen":"Jenny","geslachtsnaam":"Fransen","voorletters":"J."},"geboorte":{"land":{"code":"6030","omschrijving":"Nederland"},"plaats":{"code":"0361","omschrijving":"Alkmaar"},"datum":{"type":"Datum","datum":"1953-06-01","langFormaat":"1
+        juni 1953"}},"geslacht":{"code":"V","omschrijving":"vrouw"},"ouderAanduiding":"1"},{"datumIngangFamilierechtelijkeBetrekking":{"type":"DatumOnbekend","onbekend":true,"langFormaat":"onbekend"},"naam":{"voornamen":"Klaas","geslachtsnaam":"Koppers","voorletters":"K."},"geboorte":{"land":{"code":"6030","omschrijving":"Nederland"},"plaats":{"code":"0363","omschrijving":"Amsterdam"},"datum":{"type":"Datum","datum":"1955-06-01","langFormaat":"1
+        juni 1955"}},"geslacht":{"code":"M","omschrijving":"man"},"ouderAanduiding":"2"}],"partners":[]}]}'
+    headers:
+      Content-Length:
+      - '2684'
+      Content-Type:
+      - application/json; charset=utf-8
+      Date:
+      - Tue, 01 Dec 2026 16:43:08 GMT
+      Server:
+      - Kestrel
+    status:
+      code: 200
+      message: OK
+version: 1

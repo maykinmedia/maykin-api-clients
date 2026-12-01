@@ -1,0 +1,38 @@
+interactions:
+- request:
+    body: '{"type": "RaadpleegMetBurgerservicenummer", "fields": ["bestaatNiet"],
+      "burgerservicenummer": ["999993653"]}'
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '108'
+      Content-Type:
+      - application/json
+      User-Agent:
+      - BRPClient
+    method: POST
+    uri: http://localhost:5010/haalcentraal/api/brp/personen
+  response:
+    body:
+      string: '{"type":"https://datatracker.ietf.org/doc/html/rfc7231#section-6.5.1","title":"Een
+        of meerdere parameters zijn niet correct.","status":400,"detail":"De foutieve
+        parameter(s) zijn: fields[0].","instance":"/haalcentraal/api/brp/personen","code":"paramsValidation","invalidParams":[{"name":"fields[0]","code":"fields","reason":"Parameter
+        bevat een niet bestaande veldnaam."}]}'
+    headers:
+      Content-Length:
+      - '373'
+      Content-Type:
+      - application/problem+json
+      Date:
+      - Tue, 01 Dec 2026 16:43:10 GMT
+      Server:
+      - Kestrel
+    status:
+      code: 400
+      message: Bad Request
+version: 1

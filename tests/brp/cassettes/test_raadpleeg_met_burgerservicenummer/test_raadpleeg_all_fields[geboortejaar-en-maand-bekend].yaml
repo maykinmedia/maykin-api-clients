@@ -1,0 +1,61 @@
+interactions:
+- request:
+    body: '{"type": "RaadpleegMetBurgerservicenummer", "fields": ["aNummer", "burgerservicenummer",
+      "datumEersteInschrijvingGBA", "geslacht", "leeftijd", "naam", "geboorte", "overlijden",
+      "nationaliteiten", "verblijfplaats", "immigratie", "gemeenteVanInschrijving",
+      "datumInschrijvingInGemeente", "adressering", "indicatieCurateleRegister", "gezag",
+      "verblijfstitel", "uitsluitingKiesrecht", "europeesKiesrecht", "kinderen", "ouders",
+      "partners"], "burgerservicenummer": ["999995856"]}'
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '474'
+      Content-Type:
+      - application/json
+      User-Agent:
+      - BRPClient
+    method: POST
+    uri: http://localhost:5010/haalcentraal/api/brp/personen
+  response:
+    body:
+      string: '{"type":"RaadpleegMetBurgerservicenummer","personen":[{"aNummer":"7094234861","burgerservicenummer":"999995856","datumEersteInschrijvingGBA":{"type":"Datum","datum":"1994-10-01","langFormaat":"1
+        oktober 1994"},"geslacht":{"code":"V","omschrijving":"vrouw"},"leeftijd":51,"naam":{"aanduidingNaamgebruik":{"code":"E","omschrijving":"eigen
+        geslachtsnaam"},"voornamen":"Maissa","geslachtsnaam":"Adimi","voorletters":"M.","volledigeNaam":"Maissa
+        Adimi"},"nationaliteiten":[{"type":"Nationaliteit","nationaliteit":{"code":"0100","omschrijving":"Algerijnse"},"redenOpname":{"code":"301","omschrijving":"Vaststelling
+        bezit vreemde nationaliteit"},"datumIngangGeldigheid":{"type":"DatumOnbekend","onbekend":true,"langFormaat":"onbekend"}}],"geboorte":{"land":{"code":"6047","omschrijving":"Algerije"},"plaats":{"omschrijving":"Ksar
+        Boukhari"},"datum":{"type":"JaarMaandDatum","jaar":1975,"maand":2,"langFormaat":"februari
+        1975"}},"verblijfplaats":{"type":"Adres","verblijfadres":{"officieleStraatnaam":"Frederiksplein","korteStraatnaam":"Frederiksplein","huisnummer":1,"postcode":"1017XK","woonplaats":"Amsterdam"},"functieAdres":{"code":"W","omschrijving":"woonadres"},"adresseerbaarObjectIdentificatie":"0363010000640049","nummeraanduidingIdentificatie":"0363200000102248","datumVan":{"type":"Datum","datum":"1993-09-01","langFormaat":"1
+        september 1993"},"datumIngangGeldigheid":{"type":"Datum","datum":"2011-02-05","langFormaat":"5
+        februari 2011"}},"immigratie":{"datumVestigingInNederland":{"type":"Datum","datum":"1993-09-01","langFormaat":"1
+        september 1993"},"indicatieVestigingVanuitBuitenland":true,"landVanwaarIngeschreven":{"code":"6047","omschrijving":"Algerije"}},"gemeenteVanInschrijving":{"code":"0363","omschrijving":"Amsterdam"},"datumInschrijvingInGemeente":{"type":"Datum","datum":"1993-09-01","langFormaat":"1
+        september 1993"},"adressering":{"aanhef":"Geachte mevrouw Adimi","aanschrijfwijze":{"naam":"M.
+        Adimi"},"gebruikInLopendeTekst":"mevrouw Adimi","adresregel1":"Frederiksplein
+        1","adresregel2":"1017 XK  AMSTERDAM"},"gezag":[{"type":"GezamenlijkOuderlijkGezag","ouders":[{"burgerservicenummer":"999995844","naam":{"volledigeNaam":"Farid
+        Ghezala"}},{"burgerservicenummer":"999995856","naam":{"volledigeNaam":"Maissa
+        Adimi"}}],"minderjarige":{"burgerservicenummer":"999995893","naam":{"volledigeNaam":"Rachid
+        Ghezala"},"leeftijd":16}},{"type":"GezamenlijkOuderlijkGezag","ouders":[{"burgerservicenummer":"999995856","naam":{"volledigeNaam":"Maissa
+        Adimi"}},{"burgerservicenummer":"999995844","naam":{"volledigeNaam":"Farid
+        Ghezala"}}],"minderjarige":{"burgerservicenummer":"999995881","naam":{"volledigeNaam":"Rabah
+        Ghezala"},"leeftijd":16}}],"kinderen":[{"naam":{"voornamen":"Rabah","geslachtsnaam":"Ghezala","voorletters":"R."},"geboorte":{"land":{"code":"6030","omschrijving":"Nederland"},"plaats":{"code":"0363","omschrijving":"Amsterdam"},"datum":{"type":"Datum","datum":"2010-08-24","langFormaat":"24
+        augustus 2010"}},"burgerservicenummer":"999995881"},{"naam":{"voornamen":"Rachid","geslachtsnaam":"Ghezala","voorletters":"R."},"geboorte":{"land":{"code":"6030","omschrijving":"Nederland"},"plaats":{"code":"0363","omschrijving":"Amsterdam"},"datum":{"type":"Datum","datum":"2010-08-24","langFormaat":"24
+        augustus 2010"}},"burgerservicenummer":"999995893"}],"ouders":[{"datumIngangFamilierechtelijkeBetrekking":{"type":"DatumOnbekend","onbekend":true,"langFormaat":"onbekend"},"naam":{"voornamen":"Samia","geslachtsnaam":"Daoud","voorletters":"S."},"geboorte":{"land":{"code":"6047","omschrijving":"Algerije"},"datum":{"type":"DatumOnbekend","onbekend":true,"langFormaat":"onbekend"}},"geslacht":{"code":"V","omschrijving":"vrouw"},"ouderAanduiding":"1"},{"datumIngangFamilierechtelijkeBetrekking":{"type":"DatumOnbekend","onbekend":true,"langFormaat":"onbekend"},"naam":{"voornamen":"Kamel","geslachtsnaam":"Adimi","voorletters":"K."},"geboorte":{"land":{"code":"6047","omschrijving":"Algerije"},"datum":{"type":"DatumOnbekend","onbekend":true,"langFormaat":"onbekend"}},"geslacht":{"code":"M","omschrijving":"man"},"ouderAanduiding":"2"}],"partners":[{"naam":{"voornamen":"Farid","geslachtsnaam":"Ghezala","voorletters":"F."},"geboorte":{"land":{"code":"6047","omschrijving":"Algerije"},"plaats":{"omschrijving":"Oran"},"datum":{"type":"JaarDatum","jaar":1971,"langFormaat":"1971"}},"aangaanHuwelijkPartnerschap":{"datum":{"type":"Datum","datum":"1992-05-01","langFormaat":"1
+        mei 1992"},"land":{"code":"6047","omschrijving":"Algerije"},"plaats":{"omschrijving":"Ksar
+        Boukhari"}},"burgerservicenummer":"999995844","geslacht":{"code":"M","omschrijving":"man"},"soortVerbintenis":{"code":"H","omschrijving":"huwelijk"}}]}]}'
+    headers:
+      Content-Length:
+      - '4643'
+      Content-Type:
+      - application/json; charset=utf-8
+      Date:
+      - Tue, 01 Dec 2026 16:43:08 GMT
+      Server:
+      - Kestrel
+    status:
+      code: 200
+      message: OK
+version: 1

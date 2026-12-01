@@ -1,0 +1,63 @@
+interactions:
+- request:
+    body: '{"type": "RaadpleegMetBurgerservicenummer", "fields": ["aNummer", "burgerservicenummer",
+      "datumEersteInschrijvingGBA", "geslacht", "leeftijd", "naam", "geboorte", "overlijden",
+      "nationaliteiten", "verblijfplaats", "immigratie", "gemeenteVanInschrijving",
+      "datumInschrijvingInGemeente", "adressering", "indicatieCurateleRegister", "gezag",
+      "verblijfstitel", "uitsluitingKiesrecht", "europeesKiesrecht", "kinderen", "ouders",
+      "partners"], "burgerservicenummer": ["999990081"]}'
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '474'
+      Content-Type:
+      - application/json
+      User-Agent:
+      - BRPClient
+    method: POST
+    uri: http://localhost:5010/haalcentraal/api/brp/personen
+  response:
+    body:
+      string: "{\"type\":\"RaadpleegMetBurgerservicenummer\",\"personen\":[{\"aNummer\":\"3520682052\",\"burgerservicenummer\":\"999990081\",\"datumEersteInschrijvingGBA\":{\"type\":\"Datum\",\"datum\":\"1994-08-10\",\"langFormaat\":\"10
+        augustus 1994\"},\"geslacht\":{\"code\":\"V\",\"omschrijving\":\"vrouw\"},\"europeesKiesrecht\":{\"aanduiding\":{\"code\":\"2\",\"omschrijving\":\"persoon
+        ontvangt oproep\"}},\"leeftijd\":64,\"naam\":{\"aanduidingNaamgebruik\":{\"code\":\"V\",\"omschrijving\":\"geslachtsnaam
+        echtgenoot/geregistreerd partner voor eigen geslachtsnaam\"},\"voornamen\":\"Paula\",\"geslachtsnaam\":\"Gonzalez
+        Perez\",\"voorletters\":\"P.\",\"volledigeNaam\":\"Paula Gonzalez Perez\"},\"nationaliteiten\":[{\"type\":\"Nationaliteit\",\"nationaliteit\":{\"code\":\"0077\",\"omschrijving\":\"Spaanse\"},\"redenOpname\":{\"code\":\"301\",\"omschrijving\":\"Vaststelling
+        bezit vreemde nationaliteit\"},\"datumIngangGeldigheid\":{\"type\":\"DatumOnbekend\",\"onbekend\":true,\"langFormaat\":\"onbekend\"}}],\"geboorte\":{\"land\":{\"code\":\"6037\",\"omschrijving\":\"Spanje\"},\"plaats\":{\"omschrijving\":\"Madrid\"},\"datum\":{\"type\":\"Datum\",\"datum\":\"1962-05-28\",\"langFormaat\":\"28
+        mei 1962\"}},\"verblijfplaats\":{\"type\":\"Adres\",\"verblijfadres\":{\"officieleStraatnaam\":\"Laan
+        van Meerdervoort\",\"korteStraatnaam\":\"Laan van Meerdervoort\",\"huisnummer\":1,\"postcode\":\"2517AA\",\"woonplaats\":\"'s-Gravenhage\"},\"functieAdres\":{\"code\":\"W\",\"omschrijving\":\"woonadres\"},\"adresseerbaarObjectIdentificatie\":\"0518010000735254\",\"nummeraanduidingIdentificatie\":\"0518200000735253\",\"datumVan\":{\"type\":\"Datum\",\"datum\":\"2016-08-16\",\"langFormaat\":\"16
+        augustus 2016\"},\"datumIngangGeldigheid\":{\"type\":\"Datum\",\"datum\":\"2016-08-16\",\"langFormaat\":\"16
+        augustus 2016\"}},\"immigratie\":{\"datumVestigingInNederland\":{\"type\":\"Datum\",\"datum\":\"1987-11-27\",\"langFormaat\":\"27
+        november 1987\"},\"indicatieVestigingVanuitBuitenland\":true,\"landVanwaarIngeschreven\":{\"code\":\"6037\",\"omschrijving\":\"Spanje\"}},\"gemeenteVanInschrijving\":{\"code\":\"0518\",\"omschrijving\":\"'s-Gravenhage\"},\"datumInschrijvingInGemeente\":{\"type\":\"Datum\",\"datum\":\"1987-11-27\",\"langFormaat\":\"27
+        november 1987\"},\"adressering\":{\"aanhef\":\"Geachte mevrouw Leclercq-Gonzalez
+        Perez\",\"aanschrijfwijze\":{\"naam\":\"P. Leclercq-Gonzalez Perez\"},\"gebruikInLopendeTekst\":\"mevrouw
+        Leclercq-Gonzalez Perez\",\"adresregel1\":\"Laan van Meerdervoort 1\",\"adresregel2\":\"2517
+        AA  'S-GRAVENHAGE\"},\"gezag\":[],\"verblijfstitel\":{\"datumIngang\":{\"type\":\"Datum\",\"datum\":\"2011-05-19\",\"langFormaat\":\"19
+        mei 2011\"},\"aanduiding\":{\"code\":\"40\",\"omschrijving\":\"Vw 2000 art.
+        8, onder e, gemeenschapsonderdaan duurzaam verblijf, arbeid vrij\"}},\"kinderen\":[],\"ouders\":[{\"datumIngangFamilierechtelijkeBetrekking\":{\"type\":\"Datum\",\"datum\":\"1962-05-28\",\"langFormaat\":\"28
+        mei 1962\"},\"naam\":{\"voornamen\":\"Isabella Maria\",\"geslachtsnaam\":\"Perez
+        Hierro\",\"voorletters\":\"I.M.\"},\"geboorte\":{\"land\":{\"code\":\"6037\",\"omschrijving\":\"Spanje\"},\"plaats\":{\"omschrijving\":\"Madrid\"},\"datum\":{\"type\":\"Datum\",\"datum\":\"1941-01-30\",\"langFormaat\":\"30
+        januari 1941\"}},\"geslacht\":{\"code\":\"V\",\"omschrijving\":\"vrouw\"},\"ouderAanduiding\":\"1\"},{\"datumIngangFamilierechtelijkeBetrekking\":{\"type\":\"Datum\",\"datum\":\"1962-05-28\",\"langFormaat\":\"28
+        mei 1962\"},\"naam\":{\"voornamen\":\"Luis\",\"geslachtsnaam\":\"Gonzalez
+        y Argote\",\"voorletters\":\"L.\"},\"geboorte\":{\"land\":{\"code\":\"6037\",\"omschrijving\":\"Spanje\"},\"plaats\":{\"omschrijving\":\"Madrid\"},\"datum\":{\"type\":\"Datum\",\"datum\":\"1940-11-18\",\"langFormaat\":\"18
+        november 1940\"}},\"geslacht\":{\"code\":\"M\",\"omschrijving\":\"man\"},\"ouderAanduiding\":\"2\"}],\"partners\":[{\"naam\":{\"voornamen\":\"Cees\",\"geslachtsnaam\":\"Leclercq\",\"voorletters\":\"C.\"},\"geboorte\":{\"land\":{\"code\":\"5010\",\"omschrijving\":\"Belgi\xEB\"},\"plaats\":{\"omschrijving\":\"Antwerpen\"},\"datum\":{\"type\":\"Datum\",\"datum\":\"1961-10-02\",\"langFormaat\":\"2
+        oktober 1961\"}},\"aangaanHuwelijkPartnerschap\":{\"datum\":{\"type\":\"Datum\",\"datum\":\"1985-03-28\",\"langFormaat\":\"28
+        maart 1985\"},\"land\":{\"code\":\"6037\",\"omschrijving\":\"Spanje\"},\"plaats\":{\"omschrijving\":\"Madrid\"}},\"burgerservicenummer\":\"999991395\",\"geslacht\":{\"code\":\"M\",\"omschrijving\":\"man\"},\"soortVerbintenis\":{\"code\":\"H\",\"omschrijving\":\"huwelijk\"}}]}]}"
+    headers:
+      Content-Length:
+      - '3980'
+      Content-Type:
+      - application/json; charset=utf-8
+      Date:
+      - Tue, 01 Dec 2026 16:43:09 GMT
+      Server:
+      - Kestrel
+    status:
+      code: 200
+      message: OK
+version: 1

@@ -1,0 +1,69 @@
+interactions:
+- request:
+    body: '{"type": "RaadpleegMetBurgerservicenummer", "fields": ["naam.geslachtsnaam",
+      "geboorte.datum"], "burgerservicenummer": ["999993653"]}'
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '133'
+      Content-Type:
+      - application/json
+      User-Agent:
+      - BRPClient
+    method: POST
+    uri: http://localhost:5010/haalcentraal/api/brp/personen
+  response:
+    body:
+      string: '{"type":"RaadpleegMetBurgerservicenummer","personen":[{"naam":{"geslachtsnaam":"Moulin"},"geboorte":{"datum":{"type":"Datum","datum":"1985-12-01","langFormaat":"1
+        december 1985"}}}]}'
+    headers:
+      Content-Length:
+      - '182'
+      Content-Type:
+      - application/json; charset=utf-8
+      Date:
+      - Tue, 01 Dec 2026 16:43:10 GMT
+      Server:
+      - Kestrel
+    status:
+      code: 200
+      message: OK
+- request:
+    body: '{"type": "ZoekMetGeslachtsnaamEnGeboortedatum", "fields": ["burgerservicenummer"],
+      "geslachtsnaam": "Moulin", "geboortedatum": "1985-12-01"}'
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '140'
+      Content-Type:
+      - application/json
+      User-Agent:
+      - BRPClient
+    method: POST
+    uri: http://localhost:5010/haalcentraal/api/brp/personen
+  response:
+    body:
+      string: '{"type":"ZoekMetGeslachtsnaamEnGeboortedatum","personen":[{"burgerservicenummer":"999993653"}]}'
+    headers:
+      Content-Length:
+      - '95'
+      Content-Type:
+      - application/json; charset=utf-8
+      Date:
+      - Tue, 01 Dec 2026 16:43:10 GMT
+      Server:
+      - Kestrel
+    status:
+      code: 200
+      message: OK
+version: 1

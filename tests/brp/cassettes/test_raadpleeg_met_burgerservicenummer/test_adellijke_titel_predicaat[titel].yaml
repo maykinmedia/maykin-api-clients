@@ -1,0 +1,38 @@
+interactions:
+- request:
+    body: '{"type": "RaadpleegMetBurgerservicenummer", "fields": ["naam"], "burgerservicenummer":
+      ["999994037"]}'
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '101'
+      Content-Type:
+      - application/json
+      User-Agent:
+      - BRPClient
+    method: POST
+    uri: http://localhost:5010/haalcentraal/api/brp/personen
+  response:
+    body:
+      string: '{"type":"RaadpleegMetBurgerservicenummer","personen":[{"naam":{"aanduidingNaamgebruik":{"code":"P","omschrijving":"geslachtsnaam
+        echtgenoot/geregistreerd partner"},"voornamen":"Carolina","adellijkeTitelPredicaat":{"soort":"titel","code":"BS","omschrijving":"barones"},"voorvoegsel":"van
+        der","geslachtsnaam":"Hom","voorletters":"C.","volledigeNaam":"Carolina barones
+        van der Hom"}}]}'
+    headers:
+      Content-Length:
+      - '383'
+      Content-Type:
+      - application/json; charset=utf-8
+      Date:
+      - Tue, 01 Dec 2026 16:43:10 GMT
+      Server:
+      - Kestrel
+    status:
+      code: 200
+      message: OK
+version: 1

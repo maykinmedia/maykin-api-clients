@@ -1,0 +1,51 @@
+interactions:
+- request:
+    body: '{"type": "RaadpleegMetBurgerservicenummer", "fields": ["aNummer", "burgerservicenummer",
+      "datumEersteInschrijvingGBA", "geslacht", "leeftijd", "naam", "geboorte", "overlijden",
+      "nationaliteiten", "verblijfplaats", "immigratie", "gemeenteVanInschrijving",
+      "datumInschrijvingInGemeente", "adressering", "indicatieCurateleRegister", "gezag",
+      "verblijfstitel", "uitsluitingKiesrecht", "europeesKiesrecht", "kinderen", "ouders",
+      "partners"], "burgerservicenummer": ["999994098"]}'
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '474'
+      Content-Type:
+      - application/json
+      User-Agent:
+      - BRPClient
+    method: POST
+    uri: http://localhost:5010/haalcentraal/api/brp/personen
+  response:
+    body:
+      string: "{\"type\":\"RaadpleegMetBurgerservicenummer\",\"personen\":[{\"aNummer\":\"2676732920\",\"burgerservicenummer\":\"999994098\",\"datumEersteInschrijvingGBA\":{\"type\":\"Datum\",\"datum\":\"2000-11-30\",\"langFormaat\":\"30
+        november 2000\"},\"geslacht\":{\"code\":\"V\",\"omschrijving\":\"vrouw\"},\"leeftijd\":80,\"naam\":{\"aanduidingNaamgebruik\":{\"code\":\"E\",\"omschrijving\":\"eigen
+        geslachtsnaam\"},\"voornamen\":\"Julia Christine Maria\",\"geslachtsnaam\":\"Melap\",\"voorletters\":\"J.C.M.\",\"volledigeNaam\":\"Julia
+        Christine Maria Melap\"},\"nationaliteiten\":[{\"type\":\"BehandeldAlsNederlander\",\"redenOpname\":{\"code\":\"310\",\"omschrijving\":\"Vaststelling
+        bijzonder Nederlanderschap\"},\"datumIngangGeldigheid\":{\"type\":\"Datum\",\"datum\":\"1957-01-15\",\"langFormaat\":\"15
+        januari 1957\"}}],\"geboorte\":{\"land\":{\"code\":\"9030\",\"omschrijving\":\"Nederlands-Indi\xEB\"},\"plaats\":{\"omschrijving\":\"Banda-Neira\"},\"datum\":{\"type\":\"Datum\",\"datum\":\"1946-09-12\",\"langFormaat\":\"12
+        september 1946\"}},\"verblijfplaats\":{\"type\":\"Adres\",\"verblijfadres\":{\"officieleStraatnaam\":\"Westduinweg\",\"korteStraatnaam\":\"Westduinweg\",\"huisnummer\":10,\"postcode\":\"2583AE\",\"woonplaats\":\"'s-Gravenhage\"},\"functieAdres\":{\"code\":\"W\",\"omschrijving\":\"woonadres\"},\"adresseerbaarObjectIdentificatie\":\"0518010000609988\",\"nummeraanduidingIdentificatie\":\"0518200000609987\",\"datumVan\":{\"type\":\"Datum\",\"datum\":\"2015-02-08\",\"langFormaat\":\"8
+        februari 2015\"},\"datumIngangGeldigheid\":{\"type\":\"Datum\",\"datum\":\"2016-01-02\",\"langFormaat\":\"2
+        januari 2016\"}},\"immigratie\":{\"datumVestigingInNederland\":{\"type\":\"Datum\",\"datum\":\"2000-11-30\",\"langFormaat\":\"30
+        november 2000\"},\"indicatieVestigingVanuitBuitenland\":true,\"landVanwaarIngeschreven\":{\"code\":\"6024\",\"omschrijving\":\"Indonesi\xEB\"}},\"gemeenteVanInschrijving\":{\"code\":\"0518\",\"omschrijving\":\"'s-Gravenhage\"},\"datumInschrijvingInGemeente\":{\"type\":\"Datum\",\"datum\":\"2016-01-02\",\"langFormaat\":\"2
+        januari 2016\"},\"adressering\":{\"aanhef\":\"Geachte mevrouw Melap\",\"aanschrijfwijze\":{\"naam\":\"J.C.M.
+        Melap\"},\"gebruikInLopendeTekst\":\"mevrouw Melap\",\"adresregel1\":\"Westduinweg
+        10\",\"adresregel2\":\"2583 AE  'S-GRAVENHAGE\"},\"gezag\":[],\"kinderen\":[],\"ouders\":[{\"datumIngangFamilierechtelijkeBetrekking\":{\"type\":\"DatumOnbekend\",\"onbekend\":true,\"langFormaat\":\"onbekend\"},\"naam\":{},\"geslacht\":{\"code\":\"V\",\"omschrijving\":\"vrouw\"},\"ouderAanduiding\":\"1\"},{\"datumIngangFamilierechtelijkeBetrekking\":{\"type\":\"DatumOnbekend\",\"onbekend\":true,\"langFormaat\":\"onbekend\"},\"naam\":{},\"geslacht\":{\"code\":\"M\",\"omschrijving\":\"man\"},\"ouderAanduiding\":\"2\"}],\"partners\":[]}]}"
+    headers:
+      Content-Length:
+      - '2457'
+      Content-Type:
+      - application/json; charset=utf-8
+      Date:
+      - Tue, 01 Dec 2026 16:43:08 GMT
+      Server:
+      - Kestrel
+    status:
+      code: 200
+      message: OK
+version: 1

@@ -1,0 +1,54 @@
+interactions:
+- request:
+    body: '{"type": "RaadpleegMetBurgerservicenummer", "fields": ["aNummer", "burgerservicenummer",
+      "datumEersteInschrijvingGBA", "geslacht", "leeftijd", "naam", "geboorte", "overlijden",
+      "nationaliteiten", "verblijfplaats", "immigratie", "gemeenteVanInschrijving",
+      "datumInschrijvingInGemeente", "adressering", "indicatieCurateleRegister", "gezag",
+      "verblijfstitel", "uitsluitingKiesrecht", "europeesKiesrecht", "kinderen", "ouders",
+      "partners"], "burgerservicenummer": ["999994748"]}'
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '474'
+      Content-Type:
+      - application/json
+      User-Agent:
+      - BRPClient
+    method: POST
+    uri: http://localhost:5010/haalcentraal/api/brp/personen
+  response:
+    body:
+      string: "{\"type\":\"RaadpleegMetBurgerservicenummer\",\"personen\":[{\"aNummer\":\"2859345260\",\"burgerservicenummer\":\"999994748\",\"datumEersteInschrijvingGBA\":{\"type\":\"Datum\",\"datum\":\"1994-09-30\",\"langFormaat\":\"30
+        september 1994\"},\"geslacht\":{\"code\":\"M\",\"omschrijving\":\"man\"},\"leeftijd\":78,\"naam\":{\"aanduidingNaamgebruik\":{\"code\":\"E\",\"omschrijving\":\"eigen
+        geslachtsnaam\"},\"voornamen\":\"Oeroeg\",\"geslachtsnaam\":\"Wongsodikrommo\",\"voorletters\":\"O.\",\"volledigeNaam\":\"Oeroeg
+        Wongsodikrommo\"},\"nationaliteiten\":[{\"type\":\"VastgesteldNietNederlander\",\"redenOpname\":{\"code\":\"310\",\"omschrijving\":\"Vaststelling
+        bijzonder Nederlanderschap\"},\"datumIngangGeldigheid\":{\"type\":\"Datum\",\"datum\":\"1975-06-15\",\"langFormaat\":\"15
+        juni 1975\"}}],\"geboorte\":{\"land\":{\"code\":\"9030\",\"omschrijving\":\"Nederlands-Indi\xEB\"},\"plaats\":{\"omschrijving\":\"Balikpapan\"},\"datum\":{\"type\":\"Datum\",\"datum\":\"1948-06-01\",\"langFormaat\":\"1
+        juni 1948\"}},\"verblijfplaats\":{\"type\":\"Adres\",\"verblijfadres\":{\"korteStraatnaam\":\"Stadhoudersweg\",\"huisnummer\":100,\"huisletter\":\"a\",\"postcode\":\"3039CK\"},\"functieAdres\":{\"code\":\"W\",\"omschrijving\":\"woonadres\"},\"datumVan\":{\"type\":\"Datum\",\"datum\":\"2000-01-17\",\"langFormaat\":\"17
+        januari 2000\"},\"datumIngangGeldigheid\":{\"type\":\"Datum\",\"datum\":\"2000-01-17\",\"langFormaat\":\"17
+        januari 2000\"}},\"immigratie\":{\"datumVestigingInNederland\":{\"type\":\"Datum\",\"datum\":\"1969-06-16\",\"langFormaat\":\"16
+        juni 1969\"},\"indicatieVestigingVanuitBuitenland\":true,\"landVanwaarIngeschreven\":{\"code\":\"6024\",\"omschrijving\":\"Indonesi\xEB\"}},\"gemeenteVanInschrijving\":{\"code\":\"0599\",\"omschrijving\":\"Rotterdam\"},\"datumInschrijvingInGemeente\":{\"type\":\"Datum\",\"datum\":\"1995-09-19\",\"langFormaat\":\"19
+        september 1995\"},\"adressering\":{\"aanhef\":\"Geachte heer Wongsodikrommo\",\"aanschrijfwijze\":{\"naam\":\"O.
+        Wongsodikrommo\"},\"gebruikInLopendeTekst\":\"de heer Wongsodikrommo\",\"adresregel1\":\"Stadhoudersweg
+        100 a\",\"adresregel2\":\"3039 CK  ROTTERDAM\"},\"gezag\":[],\"kinderen\":[{\"naam\":{\"voornamen\":\"Eloise\",\"geslachtsnaam\":\"Wongsodikrommo\",\"voorletters\":\"E.\"},\"geboorte\":{\"land\":{\"code\":\"6030\",\"omschrijving\":\"Nederland\"},\"plaats\":{\"code\":\"0344\",\"omschrijving\":\"Utrecht\"},\"datum\":{\"type\":\"Datum\",\"datum\":\"1985-08-17\",\"langFormaat\":\"17
+        augustus 1985\"}},\"burgerservicenummer\":\"999991140\"}],\"ouders\":[{\"datumIngangFamilierechtelijkeBetrekking\":{\"type\":\"Datum\",\"datum\":\"1948-06-01\",\"langFormaat\":\"1
+        juni 1948\"},\"naam\":{\"voornamen\":\"Soemini Esmet\",\"geslachtsnaam\":\"Wongsodikrommo\",\"voorletters\":\"S.E.\"},\"geboorte\":{\"land\":{\"code\":\"9030\",\"omschrijving\":\"Nederlands-Indi\xEB\"},\"plaats\":{\"omschrijving\":\"Balikpapan\"},\"datum\":{\"type\":\"Datum\",\"datum\":\"1928-07-09\",\"langFormaat\":\"9
+        juli 1928\"}},\"geslacht\":{\"code\":\"V\",\"omschrijving\":\"vrouw\"},\"ouderAanduiding\":\"1\"}],\"partners\":[]}]}"
+    headers:
+      Content-Length:
+      - '2689'
+      Content-Type:
+      - application/json; charset=utf-8
+      Date:
+      - Tue, 01 Dec 2026 16:43:08 GMT
+      Server:
+      - Kestrel
+    status:
+      code: 200
+      message: OK
+version: 1

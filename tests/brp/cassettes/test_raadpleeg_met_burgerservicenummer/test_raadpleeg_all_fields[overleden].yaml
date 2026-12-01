@@ -1,0 +1,56 @@
+interactions:
+- request:
+    body: '{"type": "RaadpleegMetBurgerservicenummer", "fields": ["aNummer", "burgerservicenummer",
+      "datumEersteInschrijvingGBA", "geslacht", "leeftijd", "naam", "geboorte", "overlijden",
+      "nationaliteiten", "verblijfplaats", "immigratie", "gemeenteVanInschrijving",
+      "datumInschrijvingInGemeente", "adressering", "indicatieCurateleRegister", "gezag",
+      "verblijfstitel", "uitsluitingKiesrecht", "europeesKiesrecht", "kinderen", "ouders",
+      "partners"], "burgerservicenummer": ["999998353"]}'
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '474'
+      Content-Type:
+      - application/json
+      User-Agent:
+      - BRPClient
+    method: POST
+    uri: http://localhost:5010/haalcentraal/api/brp/personen
+  response:
+    body:
+      string: '{"type":"RaadpleegMetBurgerservicenummer","personen":[{"aNummer":"6895949131","burgerservicenummer":"999998353","datumEersteInschrijvingGBA":{"type":"Datum","datum":"2015-12-01","langFormaat":"1
+        december 2015"},"geslacht":{"code":"M","omschrijving":"man"},"naam":{"aanduidingNaamgebruik":{"code":"E","omschrijving":"eigen
+        geslachtsnaam"},"voornamen":"Xander","geslachtsnaam":"Arendsen","voorletters":"X.","volledigeNaam":"Xander
+        Arendsen"},"nationaliteiten":[{"type":"Nationaliteit","nationaliteit":{"code":"0001","omschrijving":"Nederlandse"},"redenOpname":{"code":"017","omschrijving":"Rijkswet
+        op het Nederlanderschap 1984, art. 3, lid 1"},"datumIngangGeldigheid":{"type":"Datum","datum":"2015-12-01","langFormaat":"1
+        december 2015"}}],"geboorte":{"land":{"code":"6030","omschrijving":"Nederland"},"plaats":{"code":"0518","omschrijving":"''s-Gravenhage"},"datum":{"type":"Datum","datum":"2015-12-01","langFormaat":"1
+        december 2015"}},"opschortingBijhouding":{"datum":{"type":"Datum","datum":"2016-01-01","langFormaat":"1
+        januari 2016"},"reden":{"code":"O","omschrijving":"overlijden"}},"overlijden":{"datum":{"type":"Datum","datum":"2016-01-01","langFormaat":"1
+        januari 2016"},"land":{"code":"6030","omschrijving":"Nederland"},"plaats":{"code":"0518","omschrijving":"''s-Gravenhage"}},"verblijfplaats":{"type":"Adres","verblijfadres":{"officieleStraatnaam":"Turfmarkt","korteStraatnaam":"Turfmarkt","huisnummer":1,"postcode":"2511CA","woonplaats":"''s-Gravenhage"},"functieAdres":{"code":"W","omschrijving":"woonadres"},"adresseerbaarObjectIdentificatie":"0518010000583527","nummeraanduidingIdentificatie":"0518200000583526","datumVan":{"type":"Datum","datum":"2015-12-01","langFormaat":"1
+        december 2015"},"datumIngangGeldigheid":{"type":"Datum","datum":"2015-12-01","langFormaat":"1
+        december 2015"}},"gemeenteVanInschrijving":{"code":"0518","omschrijving":"''s-Gravenhage"},"datumInschrijvingInGemeente":{"type":"Datum","datum":"2015-12-01","langFormaat":"1
+        december 2015"},"adressering":{"aanhef":"Geachte heer Arendsen","aanschrijfwijze":{"naam":"X.
+        Arendsen"},"gebruikInLopendeTekst":"de heer Arendsen","adresregel1":"Turfmarkt
+        1","adresregel2":"2511 CA  ''S-GRAVENHAGE"},"gezag":[],"kinderen":[],"ouders":[{"datumIngangFamilierechtelijkeBetrekking":{"type":"Datum","datum":"2015-12-01","langFormaat":"1
+        december 2015"},"naam":{"voornamen":"Annet","geslachtsnaam":"Adema","voorletters":"A."},"geboorte":{"land":{"code":"6030","omschrijving":"Nederland"},"plaats":{"code":"0518","omschrijving":"''s-Gravenhage"},"datum":{"type":"Datum","datum":"1982-01-01","langFormaat":"1
+        januari 1982"}},"burgerservicenummer":"999998778","geslacht":{"code":"V","omschrijving":"vrouw"},"ouderAanduiding":"1"},{"datumIngangFamilierechtelijkeBetrekking":{"type":"Datum","datum":"2015-12-01","langFormaat":"1
+        december 2015"},"naam":{"voornamen":"Adam","geslachtsnaam":"Arendsen","voorletters":"A."},"geboorte":{"land":{"code":"6030","omschrijving":"Nederland"},"plaats":{"code":"0518","omschrijving":"''s-Gravenhage"},"datum":{"type":"Datum","datum":"1981-01-01","langFormaat":"1
+        januari 1981"}},"burgerservicenummer":"999998791","geslacht":{"code":"M","omschrijving":"man"},"ouderAanduiding":"2"}],"partners":[]}]}'
+    headers:
+      Content-Length:
+      - '3196'
+      Content-Type:
+      - application/json; charset=utf-8
+      Date:
+      - Tue, 01 Dec 2026 16:43:08 GMT
+      Server:
+      - Kestrel
+    status:
+      code: 200
+      message: OK
+version: 1

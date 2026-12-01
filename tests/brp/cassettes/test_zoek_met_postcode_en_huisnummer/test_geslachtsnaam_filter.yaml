@@ -1,0 +1,68 @@
+interactions:
+- request:
+    body: '{"type": "ZoekMetPostcodeEnHuisnummer", "fields": ["burgerservicenummer"],
+      "postcode": "2511CA", "huisnummer": 1}'
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '113'
+      Content-Type:
+      - application/json
+      User-Agent:
+      - BRPClient
+    method: POST
+    uri: http://localhost:5010/haalcentraal/api/brp/personen
+  response:
+    body:
+      string: '{"type":"ZoekMetPostcodeEnHuisnummer","personen":[{"burgerservicenummer":"999999631"},{"burgerservicenummer":"999998778"},{"burgerservicenummer":"999998791"},{"burgerservicenummer":"999999734"},{"burgerservicenummer":"999999746"},{"burgerservicenummer":"999999758"},{"burgerservicenummer":"999999771"},{"burgerservicenummer":"999998316"},{"burgerservicenummer":"999998341"},{"burgerservicenummer":"999998365"},{"burgerservicenummer":"999998377"},{"burgerservicenummer":"999998389"},{"burgerservicenummer":"999998328"}]}'
+    headers:
+      Content-Length:
+      - '519'
+      Content-Type:
+      - application/json; charset=utf-8
+      Date:
+      - Tue, 01 Dec 2026 16:43:12 GMT
+      Server:
+      - Kestrel
+    status:
+      code: 200
+      message: OK
+- request:
+    body: '{"type": "ZoekMetPostcodeEnHuisnummer", "fields": ["burgerservicenummer"],
+      "postcode": "2511CA", "huisnummer": 1, "geslachtsnaam": "Adema"}'
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '139'
+      Content-Type:
+      - application/json
+      User-Agent:
+      - BRPClient
+    method: POST
+    uri: http://localhost:5010/haalcentraal/api/brp/personen
+  response:
+    body:
+      string: '{"type":"ZoekMetPostcodeEnHuisnummer","personen":[{"burgerservicenummer":"999998778"}]}'
+    headers:
+      Content-Length:
+      - '87'
+      Content-Type:
+      - application/json; charset=utf-8
+      Date:
+      - Tue, 01 Dec 2026 16:43:12 GMT
+      Server:
+      - Kestrel
+    status:
+      code: 200
+      message: OK
+version: 1
