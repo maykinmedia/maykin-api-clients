@@ -1,6 +1,7 @@
 """
-Test persons from the BRP proefomgeving test set (20261101_Testset_persoonslijsten_
-proefomgeving_BRPV.ods, sheet ``inhoud_PL``). The test ids double as cassette names.
+Test persons from the BRP proefomgeving test set, see
+``specs/brp/20261101_Testset_persoonslijsten_proefomgeving_BRPV.ods`` (sheet
+``inhoud_PL``). The test ids double as cassette names.
 """
 
 from datetime import date
