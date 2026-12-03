@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=84.0.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mac-test-services"
+version = "0.0.0"
+description = "Docker compose based live-API test stacks for the maykin-api-clients tests"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.12"
+# development tool of the maykin-api-clients repository, never published
+classifiers = ["Private :: Do Not Upload"]
+# maykin-api-clients itself is deliberately not listed: it's installed from the
+# repository root, and tox installs this package before that.
+dependencies = [
+    "ape-pie>=0.3.0-beta.0",
+    "msgspec",
+    "psycopg[binary]",
+    "pyjwt",
+    "requests",
+    "typer",
+]
+
+[project.scripts]
+mac-test-services = "mac_test_services.__main__:main"
