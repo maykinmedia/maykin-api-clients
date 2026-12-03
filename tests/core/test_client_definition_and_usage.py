@@ -11,11 +11,11 @@ from typing import TYPE_CHECKING, Generic, assert_type
 from uuid import UUID
 
 import pytest
-from ape_pie import APIClient as BaseClient
 from typing_extensions import TypeVar
 
 from maykin_api_clients.core import (
     UNSET,
+    BaseClient,
     BaseResource,
     BaseSchemaStruct,
     UnsetType,
