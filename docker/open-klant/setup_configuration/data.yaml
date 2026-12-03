@@ -1,0 +1,13 @@
+# Configuration only - test data is created through the API clients (seeders and test
+# fixtures), see service-manager/.
+
+tokenauth_config_enable: true
+tokenauth:
+  items:
+    - identifier: maykin-api-clients-tests
+      token: ba9d233e95e04c4a8a661a27daffe7c9bd019067
+      contact_person: maykin-api-clients
+      email: test@example.com
+      organization: Maykin
+      application: maykin-api-clients tests
+      administration: Tests
