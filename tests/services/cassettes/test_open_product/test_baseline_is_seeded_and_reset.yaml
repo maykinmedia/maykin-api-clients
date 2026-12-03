@@ -1,0 +1,190 @@
+interactions:
+- request:
+    body: null
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      User-Agent:
+      - python-requests/2.34.2
+    method: GET
+    uri: http://localhost:8340/producttypen/api/v1/themas
+  response:
+    body:
+      string: '{"count":1,"next":null,"previous":null,"results":[{"uuid":"cd9e5d47-b65d-4e84-a419-ef23540cf513","naam":"Baseline
+        thema","beschrijving":"","gepubliceerd":false,"aanmaak_datum":"2026-12-03T10:00:34.751172+01:00","update_datum":"2026-12-03T10:00:34.751211+01:00","hoofd_thema":null,"producttypen":[]}]}'
+    headers:
+      API-version:
+      - 1.8.0
+      Allow:
+      - GET, POST, HEAD, OPTIONS
+      Content-Language:
+      - nl
+      Content-Length:
+      - '300'
+      Content-Security-Policy:
+      - 'frame-src ''self''; object-src ''none''; style-src ''self'' ''unsafe-inline''
+        fonts.googleapis.com; worker-src ''self'' blob:; form-action ''self''; base-uri
+        ''self''; img-src ''self'' data: cdn.redoc.ly; font-src ''self'' fonts.gstatic.com;
+        default-src ''self''; frame-ancestors ''none''; script-src ''self'' ''unsafe-inline'''
+      Content-Type:
+      - application/json
+      Cross-Origin-Opener-Policy:
+      - same-origin
+      Referrer-Policy:
+      - same-origin
+      Vary:
+      - Accept-Language, origin
+      X-Content-Type-Options:
+      - nosniff
+      X-Frame-Options:
+      - DENY
+    status:
+      code: 200
+      message: OK
+- request:
+    body: '{"naam": "Test thema", "hoofd_thema": null, "producttype_uuids": []}'
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '68'
+      Content-Type:
+      - application/json
+      User-Agent:
+      - python-requests/2.34.2
+    method: POST
+    uri: http://localhost:8340/producttypen/api/v1/themas
+  response:
+    body:
+      string: '{"uuid":"52b402c9-ff54-44a0-9724-32690dc96b11","naam":"Test thema","beschrijving":"","gepubliceerd":false,"aanmaak_datum":"2026-12-03T10:05:24.944994+01:00","update_datum":"2026-12-03T10:05:24.945018+01:00","hoofd_thema":null,"producttypen":[]}'
+    headers:
+      API-version:
+      - 1.8.0
+      Allow:
+      - GET, POST, HEAD, OPTIONS
+      Content-Language:
+      - nl
+      Content-Length:
+      - '244'
+      Content-Security-Policy:
+      - 'frame-src ''self''; object-src ''none''; style-src ''self'' ''unsafe-inline''
+        fonts.googleapis.com; worker-src ''self'' blob:; form-action ''self''; base-uri
+        ''self''; img-src ''self'' data: cdn.redoc.ly; font-src ''self'' fonts.gstatic.com;
+        default-src ''self''; frame-ancestors ''none''; script-src ''self'' ''unsafe-inline'''
+      Content-Type:
+      - application/json
+      Cross-Origin-Opener-Policy:
+      - same-origin
+      Referrer-Policy:
+      - same-origin
+      Vary:
+      - Accept-Language, origin
+      X-Content-Type-Options:
+      - nosniff
+      X-Frame-Options:
+      - DENY
+    status:
+      code: 201
+      message: Created
+- request:
+    body: null
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      User-Agent:
+      - python-requests/2.34.2
+    method: GET
+    uri: http://localhost:8340/producttypen/api/v1/themas
+  response:
+    body:
+      string: '{"count":2,"next":null,"previous":null,"results":[{"uuid":"52b402c9-ff54-44a0-9724-32690dc96b11","naam":"Test
+        thema","beschrijving":"","gepubliceerd":false,"aanmaak_datum":"2026-12-03T10:05:24.944994+01:00","update_datum":"2026-12-03T10:05:24.945018+01:00","hoofd_thema":null,"producttypen":[]},{"uuid":"cd9e5d47-b65d-4e84-a419-ef23540cf513","naam":"Baseline
+        thema","beschrijving":"","gepubliceerd":false,"aanmaak_datum":"2026-12-03T10:00:34.751172+01:00","update_datum":"2026-12-03T10:00:34.751211+01:00","hoofd_thema":null,"producttypen":[]}]}'
+    headers:
+      API-version:
+      - 1.8.0
+      Allow:
+      - GET, POST, HEAD, OPTIONS
+      Content-Language:
+      - nl
+      Content-Length:
+      - '545'
+      Content-Security-Policy:
+      - 'frame-src ''self''; object-src ''none''; style-src ''self'' ''unsafe-inline''
+        fonts.googleapis.com; worker-src ''self'' blob:; form-action ''self''; base-uri
+        ''self''; img-src ''self'' data: cdn.redoc.ly; font-src ''self'' fonts.gstatic.com;
+        default-src ''self''; frame-ancestors ''none''; script-src ''self'' ''unsafe-inline'''
+      Content-Type:
+      - application/json
+      Cross-Origin-Opener-Policy:
+      - same-origin
+      Referrer-Policy:
+      - same-origin
+      Vary:
+      - Accept-Language, origin
+      X-Content-Type-Options:
+      - nosniff
+      X-Frame-Options:
+      - DENY
+    status:
+      code: 200
+      message: OK
+- request:
+    body: null
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      User-Agent:
+      - python-requests/2.34.2
+    method: GET
+    uri: http://localhost:8340/producttypen/api/v1/themas
+  response:
+    body:
+      string: '{"count":1,"next":null,"previous":null,"results":[{"uuid":"cd9e5d47-b65d-4e84-a419-ef23540cf513","naam":"Baseline
+        thema","beschrijving":"","gepubliceerd":false,"aanmaak_datum":"2026-12-03T10:00:34.751172+01:00","update_datum":"2026-12-03T10:00:34.751211+01:00","hoofd_thema":null,"producttypen":[]}]}'
+    headers:
+      API-version:
+      - 1.8.0
+      Allow:
+      - GET, POST, HEAD, OPTIONS
+      Content-Language:
+      - nl
+      Content-Length:
+      - '300'
+      Content-Security-Policy:
+      - 'frame-src ''self''; object-src ''none''; style-src ''self'' ''unsafe-inline''
+        fonts.googleapis.com; worker-src ''self'' blob:; form-action ''self''; base-uri
+        ''self''; img-src ''self'' data: cdn.redoc.ly; font-src ''self'' fonts.gstatic.com;
+        default-src ''self''; frame-ancestors ''none''; script-src ''self'' ''unsafe-inline'''
+      Content-Type:
+      - application/json
+      Cross-Origin-Opener-Policy:
+      - same-origin
+      Referrer-Policy:
+      - same-origin
+      Vary:
+      - Accept-Language, origin
+      X-Content-Type-Options:
+      - nosniff
+      X-Frame-Options:
+      - DENY
+    status:
+      code: 200
+      message: OK
+version: 1

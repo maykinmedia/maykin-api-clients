@@ -1,5 +1,7 @@
 import pytest
 
+pytest_plugins = ["mac_test_services.pytest_plugin"]
+
 
 @pytest.fixture(scope="session")
 def vcr_config():
