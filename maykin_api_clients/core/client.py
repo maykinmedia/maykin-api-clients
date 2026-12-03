@@ -1,8 +1,15 @@
 from typing import ClassVar
 
+import msgspec
 from ape_pie import APIClient
 from ape_pie.typing import RequestKwargs
+from requests.models import PreparedRequest, Request
 from requests.structures import CaseInsensitiveDict
+
+JSON_ENCODER = msgspec.json.Encoder()
+"""
+Encoder instance that can be re-used multiple times for minimal overhead.
+"""
 
 
 class BaseClient(APIClient):
@@ -38,3 +45,16 @@ class BaseClient(APIClient):
 
         if not has_accept_header and self.headers["Accept"] == "*/*":
             self.headers["Accept"] = self.DEFAULT_ACCEPT_HEADER
+
+    def prepare_request(self, request: Request) -> PreparedRequest:
+        if not request.data and (json := request.json) is not None:
+            request.data = JSON_ENCODER.encode(json)
+            assert isinstance(request.data, bytes)
+            request.headers = {
+                "Content-Type": self.DEFAULT_JSON_CONTENT_TYPE_HEADER,
+                # if existin headers already define content type, the overwrite the
+                # default from above due dicts keeping their assignment order
+                **request.headers,
+            }
+            request.json = None
+        return super().prepare_request(request)

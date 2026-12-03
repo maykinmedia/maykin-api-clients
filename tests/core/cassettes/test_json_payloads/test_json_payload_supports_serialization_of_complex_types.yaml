@@ -1,0 +1,34 @@
+interactions:
+- request:
+    body: '{"uuid":"5d7476bf-f6f9-4a49-86ba-51d551665ed5","datetime":"2026-01-01T00:00:00Z","decimal":"420"}'
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '97'
+      Content-Type:
+      - application/json
+      User-Agent:
+      - python-requests/2.34.2
+    method: POST
+    uri: http://localhost:8000/irrelevant
+  response:
+    body:
+      string: '{"detail":"Not Found"}'
+    headers:
+      content-length:
+      - '22'
+      content-type:
+      - application/json
+      date:
+      - Thu, 03 Dec 2026 17:28:53 GMT
+      server:
+      - uvicorn
+    status:
+      code: 404
+      message: Not Found
+version: 1
