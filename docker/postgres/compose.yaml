@@ -1,0 +1,33 @@
+# Documented in README.md (next to this file). Any change to this compose setup must be
+# reflected in README.md in the same change, to prevent drift.
+
+name: mac-tests-postgres
+
+configs:
+  init-sql:
+    file: ./init.sql
+
+services:
+  db:
+    image: postgis/postgis:17-3.5
+    platform: linux/amd64
+    command: postgres -c fsync=off -c synchronous_commit=off -c full_page_writes=off
+    environment:
+      POSTGRES_HOST_AUTH_METHOD: trust
+    ports:
+      - 127.0.0.1:54320:5432
+    configs:
+      - source: init-sql
+        target: /docker-entrypoint-initdb.d/init.sql
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U postgres -h 127.0.0.1']
+      interval: 2s
+      timeout: 5s
+      retries: 30
+    networks:
+      maykin-api-clients-tests:
+        aliases: [postgres]
+
+networks:
+  maykin-api-clients-tests:
+    external: true
