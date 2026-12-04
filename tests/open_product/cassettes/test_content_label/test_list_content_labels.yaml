@@ -1,0 +1,995 @@
+interactions:
+- request:
+    body: null
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Accept-Language:
+      - nl
+      Connection:
+      - keep-alive
+      User-Agent:
+      - OpenProductClient/0.1.0
+    method: GET
+    uri: http://localhost:8340/admin/login/
+  response:
+    body:
+      string: "<!DOCTYPE html>\n\n<html lang=\"nl\" dir=\"ltr\">\n<head>\n<title>\nAanmelden
+        | Open Product admin\n</title>\n<link rel=\"stylesheet\" href=\"/static/admin/css/base.css\">\n\n
+        \ <link rel=\"stylesheet\" href=\"/static/admin/css/dark_mode.css\">\n  <script
+        src=\"/static/admin/js/theme.js\"></script>\n\n\n\n    \n    \n    \n\n    <link
+        rel=\"stylesheet\" type=\"text/css\" href=\"/static/bundles/admin_overrides.css\">\n
+        \   <link rel=\"stylesheet\" type=\"text/css\" href=\"/static/maykin_common/css/env-info.css\">\n\n
+        \   <link href=\"/static/maykin_common/ico/favicon.svg\" sizes=\"any\" rel=\"icon\"
+        type=\"image/svg+xml\" />\n    <link href=\"/static/maykin_common/ico/favicon-96x96.png\"
+        sizes=\"96x96\" rel=\"icon\" type=\"image/png\" />\n    <link href=\"/static/maykin_common/ico/favicon-32x32.png\"
+        sizes=\"32x32\" rel=\"icon\" type=\"image/png\" />\n    <link href=\"/static/maykin_common/ico/favicon.png\"
+        sizes=\"16x16\" rel=\"icon\" type=\"image/png\" />\n    <link href=\"/static/maykin_common/ico/favicon.png\"
+        rel=\"shortcut icon\">\n<link rel=\"stylesheet\" href=\"/static/admin/css/login.css\">\n\n\n
+        \   <link rel=\"stylesheet\" href=\"/static/maykin_2fa/css/fixes.css\">\n\n\n\n\n
+        \   <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n
+        \   <link rel=\"stylesheet\" href=\"/static/admin/css/responsive.css\">\n
+        \   \n\n<meta name=\"robots\" content=\"NONE,NOARCHIVE\">\n</head>\n\n<body
+        class=\" login\"\n  data-admin-utc-offset=\"3600\">\n<a href=\"#content-start\"
+        class=\"skip-to-content-link\">Naar hoofdinhoud</a>\n<!-- Container -->\n<div
+        id=\"container\">\n\n    \n    <!-- Header -->\n    \n      <header id=\"header\">\n
+        \       <div id=\"branding\">\n        \n    <h1 id=\"site-name\">\n        <a
+        href=\"/admin/\">\n            Open Product admin\n        </a>\n    </h1>\n
+        \   \n    \n      \n<button class=\"theme-toggle\">\n  <span class=\"visually-hidden
+        theme-label-when-auto\">Thema wisselen (huidige thema: auto)</span>\n  <span
+        class=\"visually-hidden theme-label-when-light\">Thema wisselen (huidige thema:
+        licht)</span>\n  <span class=\"visually-hidden theme-label-when-dark\">Thema
+        wisselen (huidige thema: donker)</span>\n  <svg aria-hidden=\"true\" class=\"theme-icon-when-auto\">\n
+        \   <use xlink:href=\"#icon-auto\" />\n  </svg>\n  <svg aria-hidden=\"true\"
+        class=\"theme-icon-when-dark\">\n    <use xlink:href=\"#icon-moon\" />\n  </svg>\n
+        \ <svg aria-hidden=\"true\" class=\"theme-icon-when-light\">\n    <use xlink:href=\"#icon-sun\"
+        />\n  </svg>\n</button>\n\n    \n\n        </div>\n        \n        \n      </header>\n
+        \   \n    <!-- END Header -->\n    \n    \n\n    <div class=\"main\" id=\"main\">\n
+        \     \n      <main id=\"content-start\" class=\"content\" tabindex=\"-1\">\n
+        \       \n          \n        \n        <!-- Content -->\n        <div id=\"content\"
+        class=\"colM\">\n          \n          \n          \n          \n\n    \n\n
+        \   \n\n    <div id=\"content-main\">\n\n        \n\n        \n\n        <form
+        action=\"/admin/login/\" method=\"post\" id=\"login-form\" novalidate>\n            <input
+        type=\"hidden\" name=\"csrfmiddlewaretoken\" value=\"LEN0N2KyeQCOtIbe4KkO10M43JDO1KuiKEyqNmXEfQQJR2nYA3FmpzAPrVwCL0xU\">\n\n
+        \           \n                <input type=\"hidden\" name=\"admin_login_view-current_step\"
+        value=\"auth\" id=\"id_admin_login_view-current_step\">\n\n                <div
+        class=\"form-row\">\n                    \n                    <label for=\"id_auth-username\">Gebruikersnaam:</label>\n
+        \                   <input type=\"text\" name=\"auth-username\" autofocus
+        autocapitalize=\"none\" autocomplete=\"username\" maxlength=\"150\" required
+        id=\"id_auth-username\">\n                </div>\n\n                <div class=\"form-row\">\n
+        \                   \n                    <label for=\"id_auth-password\">Wachtwoord:</label>\n
+        \                   <input type=\"password\" name=\"auth-password\" autocomplete=\"current-password\"
+        required id=\"id_auth-password\">\n                    <input type=\"hidden\"
+        name=\"next\" value=\"\">\n                </div>\n\n            \n\n            \n
+        \           \n                <div class=\"password-reset-link\">\n                    <a
+        href=\"/admin/password_reset/\">Wachtwoord of gebruikersnaam vergeten?</a>\n
+        \               </div>\n            \n\n            \n            <input type=\"submit\"
+        value=\"\" hidden />\n\n            <div class=\"submit-row\">\n                \n<div
+        class=\"actions-buttons\">\n    \n    \n\n    \n    \n\n    \n    \n        <input
+        type=\"submit\" value=\"Aanmelden\">\n    \n\n</div>\n\n            </div>\n\n
+        \       </form>\n\n        \n        \n    \n    \n\n\n        \n            \n
+        \       \n    </div>\n\n\n          \n          <br class=\"clear\">\n        </div>\n
+        \       <!-- END Content -->\n      </main>\n    </div>\n    <footer id=\"footer\">\n
+        \   <div id=\"footer\"></div>\n</footer>\n</div>\n<!-- END Container -->\n\n<!--
+        SVGs -->\n<svg xmlns=\"http://www.w3.org/2000/svg\" class=\"base-svgs\">\n
+        \ <symbol viewBox=\"0 0 24 24\" width=\"1.5rem\" height=\"1.5rem\" id=\"icon-auto\"><path
+        d=\"M0 0h24v24H0z\" fill=\"currentColor\"/><path d=\"M12 22C6.477 22 2 17.523
+        2 12S6.477 2 12 2s10 4.477 10 10-4.477 10-10 10zm0-2V4a8 8 0 1 0 0 16z\"/></symbol>\n
+        \ <symbol viewBox=\"0 0 24 24\" width=\"1.5rem\" height=\"1.5rem\" id=\"icon-moon\"><path
+        d=\"M0 0h24v24H0z\" fill=\"currentColor\"/><path d=\"M10 7a7 7 0 0 0 12 4.9v.1c0
+        5.523-4.477 10-10 10S2 17.523 2 12 6.477 2 12 2h.1A6.979 6.979 0 0 0 10 7zm-6
+        5a8 8 0 0 0 15.062 3.762A9 9 0 0 1 8.238 4.938 7.999 7.999 0 0 0 4 12z\"/></symbol>\n
+        \ <symbol viewBox=\"0 0 24 24\" width=\"1.5rem\" height=\"1.5rem\" id=\"icon-sun\"><path
+        d=\"M0 0h24v24H0z\" fill=\"currentColor\"/><path d=\"M12 18a6 6 0 1 1 0-12
+        6 6 0 0 1 0 12zm0-2a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM11 1h2v3h-2V1zm0 19h2v3h-2v-3zM3.515
+        4.929l1.414-1.414L7.05 5.636 5.636 7.05 3.515 4.93zM16.95 18.364l1.414-1.414
+        2.121 2.121-1.414 1.414-2.121-2.121zm2.121-14.85l1.414 1.415-2.121 2.121-1.414-1.414
+        2.121-2.121zM5.636 16.95l1.414 1.414-2.121 2.121-1.414-1.414 2.121-2.121zM23
+        11v2h-3v-2h3zM4 11v2H1v-2h3z\"/></symbol>\n</svg>\n<!-- END SVGs -->\n\n</body>\n</html>\n"
+    headers:
+      Cache-Control:
+      - max-age=0, no-cache, no-store, must-revalidate, private
+      Content-Length:
+      - '5714'
+      Content-Security-Policy:
+      - 'base-uri ''self''; style-src ''self'' ''unsafe-inline'' fonts.googleapis.com;
+        worker-src ''self'' blob:; script-src ''self'' ''unsafe-inline''; frame-ancestors
+        ''none''; default-src ''self''; frame-src ''self''; img-src ''self'' data:
+        cdn.redoc.ly; form-action ''self''; object-src ''none''; font-src ''self''
+        fonts.gstatic.com'
+      Content-Type:
+      - text/html; charset=utf-8
+      Cross-Origin-Opener-Policy:
+      - same-origin
+      Expires:
+      - Fri, 04 Dec 2026 17:25:01 GMT
+      Referrer-Policy:
+      - same-origin
+      Set-Cookie:
+      - csrftoken=9aVAaungbao5yumUGtvIyJYVym3YUqdM; expires=Fri, 03 Dec 2027 17:25:01
+        GMT; HttpOnly; Max-Age=31449600; Path=/; SameSite=Strict
+      - openproduct_sessionid=3u1qc6fdh8hhrm7sg24uw6vde6ty77mu; expires=Sat, 05 Dec
+        2026 01:25:01 GMT; HttpOnly; Max-Age=28800; Path=/; SameSite=Lax
+      Vary:
+      - Cookie, origin
+      X-Content-Type-Options:
+      - nosniff
+      X-Frame-Options:
+      - DENY
+    status:
+      code: 200
+      message: OK
+- request:
+    body: csrfmiddlewaretoken=LEN0N2KyeQCOtIbe4KkO10M43JDO1KuiKEyqNmXEfQQJR2nYA3FmpzAPrVwCL0xU&admin_login_view-current_step=auth&auth-username=admin&auth-password=admin
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Accept-Language:
+      - nl
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '159'
+      Content-Type:
+      - application/x-www-form-urlencoded
+      Cookie:
+      - csrftoken=9aVAaungbao5yumUGtvIyJYVym3YUqdM; openproduct_sessionid=3u1qc6fdh8hhrm7sg24uw6vde6ty77mu
+      Referer:
+      - http://localhost:8340/admin/login/
+      User-Agent:
+      - OpenProductClient/0.1.0
+    method: POST
+    uri: http://localhost:8340/admin/login/
+  response:
+    body:
+      string: ''
+    headers:
+      Cache-Control:
+      - max-age=0, no-cache, no-store, must-revalidate, private
+      Content-Length:
+      - '0'
+      Content-Security-Policy:
+      - 'base-uri ''self''; style-src ''self'' ''unsafe-inline'' fonts.googleapis.com;
+        worker-src ''self'' blob:; script-src ''self'' ''unsafe-inline''; frame-ancestors
+        ''none''; default-src ''self''; frame-src ''self''; img-src ''self'' data:
+        cdn.redoc.ly; form-action ''self''; object-src ''none''; font-src ''self''
+        fonts.gstatic.com'
+      Content-Type:
+      - text/html; charset=utf-8
+      Cross-Origin-Opener-Policy:
+      - same-origin
+      Expires:
+      - Fri, 04 Dec 2026 17:25:01 GMT
+      Location:
+      - /admin/
+      Referrer-Policy:
+      - same-origin
+      Set-Cookie:
+      - csrftoken=bovgaWNbByw5LmSK2Ih4WtRLY0ZBbRr6; expires=Fri, 03 Dec 2027 17:25:01
+        GMT; HttpOnly; Max-Age=31449600; Path=/; SameSite=Strict
+      - openproduct_sessionid=mt0m7rx7jgpelhfriu9fb72ldx6zbfae; expires=Sat, 05 Dec
+        2026 01:25:01 GMT; HttpOnly; Max-Age=28800; Path=/; SameSite=Lax
+      Vary:
+      - Cookie, origin
+      X-Content-Type-Options:
+      - nosniff
+      X-Frame-Options:
+      - DENY
+    status:
+      code: 302
+      message: Found
+- request:
+    body: null
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Accept-Language:
+      - nl
+      Connection:
+      - keep-alive
+      Cookie:
+      - csrftoken=bovgaWNbByw5LmSK2Ih4WtRLY0ZBbRr6; openproduct_sessionid=mt0m7rx7jgpelhfriu9fb72ldx6zbfae
+      User-Agent:
+      - OpenProductClient/0.1.0
+    method: GET
+    uri: http://localhost:8340/admin/producttypen/contentlabel/add/
+  response:
+    body:
+      string: "<!DOCTYPE html>\n\n<html lang=\"nl\" dir=\"ltr\">\n<head>\n<title>\nLabel
+        toevoegen | Open Product admin\n</title>\n<link rel=\"stylesheet\" href=\"/static/admin/css/base.css\">\n\n
+        \ <link rel=\"stylesheet\" href=\"/static/admin/css/dark_mode.css\">\n  <script
+        src=\"/static/admin/js/theme.js\"></script>\n\n\n\n    \n\n    <link rel=\"stylesheet\"
+        type=\"text/css\" href=\"/static/bundles/admin_overrides.css\">\n    <link
+        rel=\"stylesheet\" type=\"text/css\" href=\"/static/maykin_common/css/env-info.css\">\n\n
+        \   <link href=\"/static/maykin_common/ico/favicon.svg\" sizes=\"any\" rel=\"icon\"
+        type=\"image/svg+xml\" />\n    <link href=\"/static/maykin_common/ico/favicon-96x96.png\"
+        sizes=\"96x96\" rel=\"icon\" type=\"image/png\" />\n    <link href=\"/static/maykin_common/ico/favicon-32x32.png\"
+        sizes=\"32x32\" rel=\"icon\" type=\"image/png\" />\n    <link href=\"/static/maykin_common/ico/favicon.png\"
+        sizes=\"16x16\" rel=\"icon\" type=\"image/png\" />\n    <link href=\"/static/maykin_common/ico/favicon.png\"
+        rel=\"shortcut icon\">\n<link rel=\"stylesheet\" href=\"/static/admin/css/forms.css\">\n<link
+        rel=\"stylesheet\" href=\"/static/admin/css/admin-index.css\">\n\n\n<script
+        src=\"/admin/jsi18n/\"></script>\n<script src=\"/static/admin/js/vendor/jquery/jquery.min.js\"></script>\n<script
+        src=\"/static/admin/js/jquery.init.js\"></script>\n<script src=\"/static/admin/js/core.js\"></script>\n<script
+        src=\"/static/admin/js/admin/RelatedObjectLookups.js\"></script>\n<script
+        src=\"/static/admin/js/actions.js\"></script>\n<script src=\"/static/admin/js/urlify.js\"></script>\n<script
+        src=\"/static/admin/js/prepopulate.js\"></script>\n<script src=\"/static/admin/js/vendor/xregexp/xregexp.min.js\"></script>\n\n\n
+        \   <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n
+        \   <link rel=\"stylesheet\" href=\"/static/admin/css/responsive.css\">\n
+        \   \n\n<meta name=\"robots\" content=\"NONE,NOARCHIVE\">\n</head>\n\n<body
+        class=\" app-producttypen model-contentlabel change-form\"\n  data-admin-utc-offset=\"3600\">\n<a
+        href=\"#content-start\" class=\"skip-to-content-link\">Naar hoofdinhoud</a>\n<!--
+        Container -->\n<div id=\"container\">\n\n    \n    <!-- Header -->\n    \n
+        \     <header id=\"header\">\n        <div id=\"branding\">\n        \n    <h1
+        id=\"site-name\">\n        <a href=\"/admin/\">\n            Open Product
+        admin\n        </a>\n    </h1>\n    \n    \n\n        </div>\n        \n        \n
+        \       <div id=\"user-tools\">\n            \n                Welkom,\n                <strong>admin</strong>.\n
+        \           \n            \n    \n    <a href=\"/\">\n      \n        API
+        dashboard\n      \n    </a> /\n    \n    \n    \n        <a href=\"/admin/mfa/\">Account
+        beveiliging</a> /\n    \n    \n        <a href=\"/admin/password_change/\">Verander
+        wachtwoord</a> /\n    \n\n    <form id=\"logout-form\" method=\"post\" action=\"/admin/logout/\">\n
+        \       <input type=\"hidden\" name=\"csrfmiddlewaretoken\" value=\"QwAhdPqfMV8EGlWkrasNgTl32uy6Q975RKVndB3gdjuzhxEUjIzH2c2EQknxRQo1\">\n
+        \       <button type=\"submit\">log uit</button>\n    </form>\n\n    \n<button
+        class=\"theme-toggle\">\n  <span class=\"visually-hidden theme-label-when-auto\">Thema
+        wisselen (huidige thema: auto)</span>\n  <span class=\"visually-hidden theme-label-when-light\">Thema
+        wisselen (huidige thema: licht)</span>\n  <span class=\"visually-hidden theme-label-when-dark\">Thema
+        wisselen (huidige thema: donker)</span>\n  <svg aria-hidden=\"true\" class=\"theme-icon-when-auto\">\n
+        \   <use xlink:href=\"#icon-auto\" />\n  </svg>\n  <svg aria-hidden=\"true\"
+        class=\"theme-icon-when-dark\">\n    <use xlink:href=\"#icon-moon\" />\n  </svg>\n
+        \ <svg aria-hidden=\"true\" class=\"theme-icon-when-light\">\n    <use xlink:href=\"#icon-sun\"
+        />\n  </svg>\n</button>\n\n\n\n        </div>\n        \n        \n        \n\n\n\n\n<div
+        class=\"djai-dropdown-menu\">\n    \n        \n        <a href=\"/admin/\"\n
+        \          class=\"djai-dropdown-menu__item \">\n            Dashboard\n        </a>\n
+        \       \n            <div class=\"djai-dropdown-menu__item \" tabindex=\"0\">\n
+        \               <span>Gebruikers</span>\n                <span class=\"djai-dropdown-menu__drop\">\n
+        \                   \n                        \n                            <div
+        class=\"djai-dropdown-menu__drop-item \">\n                                <a
+        href=\"/admin/accounts/user/\"\n                                   class=\"djai-dropdown-menu__link\">Gebruikers</a>\n
+        \                           </div>\n                        \n                    \n
+        \                       \n                            <div class=\"djai-dropdown-menu__drop-item
+        \">\n                                <a href=\"/admin/auth/group/\"\n                                   class=\"djai-dropdown-menu__link\">Groepen</a>\n
+        \                           </div>\n                        \n                    \n
+        \                       \n                            <div class=\"djai-dropdown-menu__drop-item
+        \">\n                                <a href=\"/admin/otp_static/staticdevice/\"\n
+        \                                  class=\"djai-dropdown-menu__link\">Static
+        devices</a>\n                            </div>\n                        \n
+        \                   \n                        \n                            <div
+        class=\"djai-dropdown-menu__drop-item \">\n                                <a
+        href=\"/admin/otp_totp/totpdevice/\"\n                                   class=\"djai-dropdown-menu__link\">TOTP
+        devices</a>\n                            </div>\n                        \n
+        \                   \n                        \n                            <div
+        class=\"djai-dropdown-menu__drop-item \">\n                                <a
+        href=\"/admin/two_factor_webauthn/webauthndevice/\"\n                                   class=\"djai-dropdown-menu__link\">Webauthn
+        devices</a>\n                            </div>\n                        \n
+        \                   \n                </span>\n            </div>\n        \n
+        \           <div class=\"djai-dropdown-menu__item \" tabindex=\"0\">\n                <span>API
+        Autorisaties</span>\n                <span class=\"djai-dropdown-menu__drop\">\n
+        \                   \n                        \n                            <div
+        class=\"djai-dropdown-menu__drop-item \">\n                                <a
+        href=\"/admin/zgw_consumers/service/\"\n                                   class=\"djai-dropdown-menu__link\">Services</a>\n
+        \                           </div>\n                        \n                    \n
+        \                       \n                            <div class=\"djai-dropdown-menu__drop-item
+        \">\n                                <a href=\"/admin/authtoken/tokenproxy/\"\n
+        \                                  class=\"djai-dropdown-menu__link\">Tokens</a>\n
+        \                           </div>\n                        \n                    \n
+        \               </span>\n            </div>\n        \n            <div class=\"djai-dropdown-menu__item
+        \" tabindex=\"0\">\n                <span>Producten</span>\n                <span
+        class=\"djai-dropdown-menu__drop\">\n                    \n                        \n
+        \                           <div class=\"djai-dropdown-menu__drop-item \">\n
+        \                               <a href=\"/admin/producten/product/\"\n                                   class=\"djai-dropdown-menu__link\">Producten</a>\n
+        \                           </div>\n                        \n                    \n
+        \               </span>\n            </div>\n        \n            <div class=\"djai-dropdown-menu__item
+        djai-dropdown-menu__item--active\" tabindex=\"0\">\n                <span>Producttypen</span>\n
+        \               <span class=\"djai-dropdown-menu__drop\">\n                    \n
+        \                       \n                            <div class=\"djai-dropdown-menu__drop-item
+        \">\n                                <a href=\"/admin/producttypen/actie/\"\n
+        \                                  class=\"djai-dropdown-menu__link\">Acties</a>\n
+        \                           </div>\n                        \n                    \n
+        \                       \n                            <div class=\"djai-dropdown-menu__drop-item
+        \">\n                                <a href=\"/admin/producttypen/contentelementtranslation/\"\n
+        \                                  class=\"djai-dropdown-menu__link\">Content
+        element vertalingen</a>\n                            </div>\n                        \n
+        \                   \n                        \n                            <div
+        class=\"djai-dropdown-menu__drop-item \">\n                                <a
+        href=\"/admin/producttypen/facettype/\"\n                                   class=\"djai-dropdown-menu__link\">Facettypen</a>\n
+        \                           </div>\n                        \n                    \n
+        \                       \n                            <div class=\"djai-dropdown-menu__drop-item
+        \">\n                                <a href=\"/admin/producttypen/jsonschema/\"\n
+        \                                  class=\"djai-dropdown-menu__link\">Json
+        Schemas</a>\n                            </div>\n                        \n
+        \                   \n                        \n                            <div
+        class=\"djai-dropdown-menu__drop-item djai-dropdown-menu__drop-item--active\">\n
+        \                               <a href=\"/admin/producttypen/contentlabel/\"\n
+        \                                  class=\"djai-dropdown-menu__link\">Labels</a>\n
+        \                           </div>\n                        \n                    \n
+        \                       \n                            <div class=\"djai-dropdown-menu__drop-item
+        \">\n                                <a href=\"/admin/producttypen/prijs/\"\n
+        \                                  class=\"djai-dropdown-menu__link\">Prijzen</a>\n
+        \                           </div>\n                        \n                    \n
+        \                       \n                            <div class=\"djai-dropdown-menu__drop-item
+        \">\n                                <a href=\"/admin/producttypen/bestand/\"\n
+        \                                  class=\"djai-dropdown-menu__link\">Producttype
+        bestanden</a>\n                            </div>\n                        \n
+        \                   \n                        \n                            <div
+        class=\"djai-dropdown-menu__drop-item \">\n                                <a
+        href=\"/admin/producttypen/link/\"\n                                   class=\"djai-dropdown-menu__link\">Producttype
+        links</a>\n                            </div>\n                        \n
+        \                   \n                        \n                            <div
+        class=\"djai-dropdown-menu__drop-item \">\n                                <a
+        href=\"/admin/producttypen/producttypetranslation/\"\n                                   class=\"djai-dropdown-menu__link\">Producttype
+        vertalingen</a>\n                            </div>\n                        \n
+        \                   \n                        \n                            <div
+        class=\"djai-dropdown-menu__drop-item \">\n                                <a
+        href=\"/admin/producttypen/producttype/\"\n                                   class=\"djai-dropdown-menu__link\">Producttypen</a>\n
+        \                           </div>\n                        \n                    \n
+        \                       \n                            <div class=\"djai-dropdown-menu__drop-item
+        \">\n                                <a href=\"/admin/producttypen/thema/\"\n
+        \                                  class=\"djai-dropdown-menu__link\">Thema&#x27;s</a>\n
+        \                           </div>\n                        \n                    \n
+        \                       \n                            <div class=\"djai-dropdown-menu__drop-item
+        \">\n                                <a href=\"/admin/producttypen/uniformeproductnaam/\"\n
+        \                                  class=\"djai-dropdown-menu__link\">Uniforme
+        product namen</a>\n                            </div>\n                        \n
+        \                   \n                </span>\n            </div>\n        \n
+        \           <div class=\"djai-dropdown-menu__item \" tabindex=\"0\">\n                <span>Locaties
+        &amp; Organisaties</span>\n                <span class=\"djai-dropdown-menu__drop\">\n
+        \                   \n                        \n                            <div
+        class=\"djai-dropdown-menu__drop-item \">\n                                <a
+        href=\"/admin/locaties/contact/\"\n                                   class=\"djai-dropdown-menu__link\">Contacten</a>\n
+        \                           </div>\n                        \n                    \n
+        \                       \n                            <div class=\"djai-dropdown-menu__drop-item
+        \">\n                                <a href=\"/admin/locaties/locatie/\"\n
+        \                                  class=\"djai-dropdown-menu__link\">Locaties</a>\n
+        \                           </div>\n                        \n                    \n
+        \                       \n                            <div class=\"djai-dropdown-menu__drop-item
+        \">\n                                <a href=\"/admin/locaties/organisatie/\"\n
+        \                                  class=\"djai-dropdown-menu__link\">Organisaties</a>\n
+        \                           </div>\n                        \n                    \n
+        \               </span>\n            </div>\n        \n            <div class=\"djai-dropdown-menu__item
+        \" tabindex=\"0\">\n                <span>Configuratie</span>\n                <span
+        class=\"djai-dropdown-menu__drop\">\n                    \n                        \n
+        \                           <div class=\"djai-dropdown-menu__drop-item \">\n
+        \                               <a href=\"/admin/admin_index/appgroup/\"\n
+        \                                  class=\"djai-dropdown-menu__link\">Applicatiegroepen</a>\n
+        \                           </div>\n                        \n                    \n
+        \                       \n                            <div class=\"djai-dropdown-menu__drop-item
+        \">\n                                <a href=\"/admin/producttypen/dmnconfig/\"\n
+        \                                  class=\"djai-dropdown-menu__link\">DMN
+        configuraties</a>\n                            </div>\n                        \n
+        \                   \n                        \n                            <div
+        class=\"djai-dropdown-menu__drop-item \">\n                                <a
+        href=\"/admin/notifications_api_common/notificationsconfig/\"\n                                   class=\"djai-dropdown-menu__link\">Notificatiescomponentconfiguratie</a>\n
+        \                           </div>\n                        \n                    \n
+        \                       \n                            <div class=\"djai-dropdown-menu__drop-item
+        \">\n                                <a href=\"/admin/mozilla_django_oidc_db/oidcprovider/\"\n
+        \                                  class=\"djai-dropdown-menu__link\">OIDC
+        Providers</a>\n                            </div>\n                        \n
+        \                   \n                        \n                            <div
+        class=\"djai-dropdown-menu__drop-item \">\n                                <a
+        href=\"/admin/mozilla_django_oidc_db/oidcclient/\"\n                                   class=\"djai-dropdown-menu__link\">OIDC
+        clients</a>\n                            </div>\n                        \n
+        \                   \n                        \n                            <div
+        class=\"djai-dropdown-menu__drop-item \">\n                                <a
+        href=\"/admin/django_celery_beat/periodictask/\"\n                                   class=\"djai-dropdown-menu__link\">Periodic
+        tasks</a>\n                            </div>\n                        \n
+        \                   \n                        \n                            <div
+        class=\"djai-dropdown-menu__drop-item \">\n                                <a
+        href=\"/admin/log_outgoing_requests/outgoingrequestslogconfig/\"\n                                   class=\"djai-dropdown-menu__link\">Uitgaande
+        request-logging configuratie</a>\n                            </div>\n                        \n
+        \                   \n                        \n                            <div
+        class=\"djai-dropdown-menu__drop-item \">\n                                <a
+        href=\"/admin/urn/urnmappingconfig/\"\n                                   class=\"djai-dropdown-menu__link\">Urn
+        Mappings</a>\n                            </div>\n                        \n
+        \                   \n                </span>\n            </div>\n        \n
+        \           <div class=\"djai-dropdown-menu__item \" tabindex=\"0\">\n                <span>logs</span>\n
+        \               <span class=\"djai-dropdown-menu__drop\">\n                    \n
+        \                       \n                            <div class=\"djai-dropdown-menu__drop-item
+        \">\n                                <a href=\"/admin/logging/timelinelogproxy/\"\n
+        \                                  class=\"djai-dropdown-menu__link\">(audit)
+        logitems</a>\n                            </div>\n                        \n
+        \                   \n                        \n                            <div
+        class=\"djai-dropdown-menu__drop-item \">\n                                <a
+        href=\"/admin/axes/accessattempt/\"\n                                   class=\"djai-dropdown-menu__link\">Access
+        attempts</a>\n                            </div>\n                        \n
+        \                   \n                        \n                            <div
+        class=\"djai-dropdown-menu__drop-item \">\n                                <a
+        href=\"/admin/axes/accessfailurelog/\"\n                                   class=\"djai-dropdown-menu__link\">Access
+        failures</a>\n                            </div>\n                        \n
+        \                   \n                        \n                            <div
+        class=\"djai-dropdown-menu__drop-item \">\n                                <a
+        href=\"/admin/axes/accesslog/\"\n                                   class=\"djai-dropdown-menu__link\">Access
+        logs</a>\n                            </div>\n                        \n                    \n
+        \                       \n                            <div class=\"djai-dropdown-menu__drop-item
+        \">\n                                <a href=\"/admin/notifications_api_common/failednotification/\"\n
+        \                                  class=\"djai-dropdown-menu__link\">Failed
+        notifications</a>\n                            </div>\n                        \n
+        \                   \n                        \n                            <div
+        class=\"djai-dropdown-menu__drop-item \">\n                                <a
+        href=\"/admin/log_outgoing_requests/outgoingrequestslog/\"\n                                   class=\"djai-dropdown-menu__link\">Uitgaande
+        request-logs</a>\n                            </div>\n                        \n
+        \                   \n                </span>\n            </div>\n        \n
+        \   \n</div>\n\n      </header>\n    \n    <!-- END Header -->\n    \n      <nav
+        aria-label=\"Broodkruimels\">\n        \n\n<div class=\"breadcrumbs\">\n<a
+        href=\"/admin/\">Voorpagina</a>\n\n\n\n&rsaquo; <a href=\"/admin/producttypen/contentlabel/\">Labels</a>\n&rsaquo;
+        Label toevoegen\n</div>\n\n      </nav>\n    \n    \n\n    <div class=\"main\"
+        id=\"main\">\n      \n      <main id=\"content-start\" class=\"content\" tabindex=\"-1\">\n
+        \       \n          \n        \n        <!-- Content -->\n        <div id=\"content\"
+        class=\"colM\">\n          \n          <h1>Label toevoegen</h1>\n          \n
+        \         <div id=\"content-main\">\n\n\n\n<form method=\"post\" id=\"contentlabel_form\"
+        novalidate><input type=\"hidden\" name=\"csrfmiddlewaretoken\" value=\"QwAhdPqfMV8EGlWkrasNgTl32uy6Q975RKVndB3gdjuzhxEUjIzH2c2EQknxRQo1\">\n<div>\n\n\n\n\n\n\n\n
+        \ <fieldset class=\"module aligned \">\n    \n    \n    \n        <div class=\"form-row
+        field-naam\">\n            \n            \n                <div>\n                    \n
+        \                       <div class=\"flex-container\">\n                            \n
+        \                               <label class=\"required\" for=\"id_naam\">Naam:</label>\n
+        \                               \n                                    <input
+        type=\"text\" name=\"naam\" class=\"vTextField\" maxlength=\"255\" required
+        id=\"id_naam\">\n                                \n                            \n
+        \                       </div>\n                    \n                </div>\n
+        \           \n            \n        </div>\n    \n    \n</fieldset>\n\n\n\n\n\n\n\n\n\n\n\n\n\n<div
+        class=\"submit-row\">\n\n<input type=\"submit\" value=\"Opslaan\" class=\"default\"
+        name=\"_save\">\n\n<input type=\"submit\" value=\"Opslaan en nieuwe toevoegen\"
+        name=\"_addanother\">\n<input type=\"submit\" value=\"Opslaan en opnieuw bewerken\"
+        name=\"_continue\">\n\n\n\n</div>\n\n\n\n    <script id=\"django-admin-form-add-constants\"\n
+        \           src=\"/static/admin/js/change_form.js\"\n            \n                data-model-name=\"contentlabel\"\n
+        \           \n            async>\n    </script>\n\n\n\n\n<script id=\"django-admin-prepopulated-fields-constants\"\n
+        \       src=\"/static/admin/js/prepopulate_init.js\"\n        data-prepopulated-fields=\"[]\">\n</script>\n\n\n</div>\n</form></div>\n\n
+        \         \n          <br class=\"clear\">\n        </div>\n        <!-- END
+        Content -->\n      </main>\n    </div>\n    <footer id=\"footer\">\n\n    \n
+        \   <script src=\"/static/bundles/index.js\"></script>\n\n    \n\n\n\n\n    <link
+        rel=\"stylesheet\" href=\"/static/maykin_common/css/maykin_footer.css\">\n
+        \   <div class=\"maykin_footer\">\n        <div>\n            <div class=\"product-branding\">\n
+        \       <img\n            src=\"/static/ico/open-product-icon.svg\"\n            alt=\"Favicon
+        van het product Open Product\"\n            class=\"product-branding__logo
+        product-branding__logo--favicon\"\n        > <span><a href=\"https://github.com/maykinmedia/open-product\"
+        target=\"_blank\" rel=\"noopener nofollow\">Open Product</a>, ontwikkeld door</span>
+        \n<a\n    href=\"https://maykin.nl/\"\n    target=\"_blank\"\n    rel=\"noopener
+        nofollow\"\n    class=\"product-branding__logo-link\"\n>\n    <img\n        src=\"/static/maykin_common/logo-wide.svg\"\n
+        \       alt=\"Maykin\"\n        class=\"product-branding__logo product-branding__logo--maykin\">\n</a>\n</div>\n
+        \       </div>\n        <div>\n            \n\n<div class=\"version\" title=\"Git
+        SHA: 783c32a153e3082f02f9cb536f341d018d197ff9\">\n    <span class=\"version__release\">\n
+        \       versie 1.10.0\n    </span>\n    \n        <code class=\"version__git-hash\">\n
+        \           GIT SHA: 783c32a153e3082f02f9cb536f341d018d197ff9\n        </code>\n
+        \   \n</div>\n\n        </div>\n    </div>\n\n\n\n</footer>\n</div>\n<!--
+        END Container -->\n\n<!-- SVGs -->\n<svg xmlns=\"http://www.w3.org/2000/svg\"
+        class=\"base-svgs\">\n  <symbol viewBox=\"0 0 24 24\" width=\"1.5rem\" height=\"1.5rem\"
+        id=\"icon-auto\"><path d=\"M0 0h24v24H0z\" fill=\"currentColor\"/><path d=\"M12
+        22C6.477 22 2 17.523 2 12S6.477 2 12 2s10 4.477 10 10-4.477 10-10 10zm0-2V4a8
+        8 0 1 0 0 16z\"/></symbol>\n  <symbol viewBox=\"0 0 24 24\" width=\"1.5rem\"
+        height=\"1.5rem\" id=\"icon-moon\"><path d=\"M0 0h24v24H0z\" fill=\"currentColor\"/><path
+        d=\"M10 7a7 7 0 0 0 12 4.9v.1c0 5.523-4.477 10-10 10S2 17.523 2 12 6.477 2
+        12 2h.1A6.979 6.979 0 0 0 10 7zm-6 5a8 8 0 0 0 15.062 3.762A9 9 0 0 1 8.238
+        4.938 7.999 7.999 0 0 0 4 12z\"/></symbol>\n  <symbol viewBox=\"0 0 24 24\"
+        width=\"1.5rem\" height=\"1.5rem\" id=\"icon-sun\"><path d=\"M0 0h24v24H0z\"
+        fill=\"currentColor\"/><path d=\"M12 18a6 6 0 1 1 0-12 6 6 0 0 1 0 12zm0-2a4
+        4 0 1 0 0-8 4 4 0 0 0 0 8zM11 1h2v3h-2V1zm0 19h2v3h-2v-3zM3.515 4.929l1.414-1.414L7.05
+        5.636 5.636 7.05 3.515 4.93zM16.95 18.364l1.414-1.414 2.121 2.121-1.414 1.414-2.121-2.121zm2.121-14.85l1.414
+        1.415-2.121 2.121-1.414-1.414 2.121-2.121zM5.636 16.95l1.414 1.414-2.121 2.121-1.414-1.414
+        2.121-2.121zM23 11v2h-3v-2h3zM4 11v2H1v-2h3z\"/></symbol>\n</svg>\n<!-- END
+        SVGs -->\n\n</body>\n</html>\n"
+    headers:
+      Cache-Control:
+      - max-age=0, no-cache, no-store, must-revalidate, private
+      Content-Length:
+      - '22836'
+      Content-Security-Policy:
+      - 'base-uri ''self''; style-src ''self'' ''unsafe-inline'' fonts.googleapis.com;
+        worker-src ''self'' blob:; script-src ''self'' ''unsafe-inline''; frame-ancestors
+        ''none''; default-src ''self''; frame-src ''self''; img-src ''self'' data:
+        cdn.redoc.ly; form-action ''self''; object-src ''none''; font-src ''self''
+        fonts.gstatic.com'
+      Content-Type:
+      - text/html; charset=utf-8
+      Cross-Origin-Opener-Policy:
+      - same-origin
+      Expires:
+      - Fri, 04 Dec 2026 17:25:01 GMT
+      Referrer-Policy:
+      - same-origin
+      Set-Cookie:
+      - csrftoken=bovgaWNbByw5LmSK2Ih4WtRLY0ZBbRr6; expires=Fri, 03 Dec 2027 17:25:01
+        GMT; HttpOnly; Max-Age=31449600; Path=/; SameSite=Strict
+      Vary:
+      - Cookie, origin
+      X-Content-Type-Options:
+      - nosniff
+      X-Frame-Options:
+      - DENY
+    status:
+      code: 200
+      message: OK
+- request:
+    body: csrfmiddlewaretoken=QwAhdPqfMV8EGlWkrasNgTl32uy6Q975RKVndB3gdjuzhxEUjIzH2c2EQknxRQo1&naam=Voorwaarden
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Accept-Language:
+      - nl
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '101'
+      Content-Type:
+      - application/x-www-form-urlencoded
+      Cookie:
+      - csrftoken=bovgaWNbByw5LmSK2Ih4WtRLY0ZBbRr6; openproduct_sessionid=mt0m7rx7jgpelhfriu9fb72ldx6zbfae
+      User-Agent:
+      - OpenProductClient/0.1.0
+    method: POST
+    uri: http://localhost:8340/admin/producttypen/contentlabel/add/
+  response:
+    body:
+      string: ''
+    headers:
+      Cache-Control:
+      - max-age=0, no-cache, no-store, must-revalidate, private
+      Content-Length:
+      - '0'
+      Content-Security-Policy:
+      - 'base-uri ''self''; style-src ''self'' ''unsafe-inline'' fonts.googleapis.com;
+        worker-src ''self'' blob:; script-src ''self'' ''unsafe-inline''; frame-ancestors
+        ''none''; default-src ''self''; frame-src ''self''; img-src ''self'' data:
+        cdn.redoc.ly; form-action ''self''; object-src ''none''; font-src ''self''
+        fonts.gstatic.com'
+      Content-Type:
+      - text/html; charset=utf-8
+      Cross-Origin-Opener-Policy:
+      - same-origin
+      Expires:
+      - Fri, 04 Dec 2026 17:25:02 GMT
+      Location:
+      - /admin/producttypen/contentlabel/
+      Referrer-Policy:
+      - same-origin
+      Set-Cookie:
+      - messages=.eJwdzD0PgjAQgOG_crm58YTERBNkcmR2AULO9gQMvZK2aPz3fizv9rxti8PwSEEHLynxKGgKUx4MXgQavskC3Vbui2PFMEW5nzskdn5WWmNwm835vYqSDZpF8_IDVJCdWEehDutrCPHFHJ1oRVz_XyeYE3jJkDZrJUEOMsrzG7dDg9j3H3-xMhM:1xZX1q:VS-yIfou5IuKfNFLnvKpMz1bcm3Cxd7UnKyHcg8PZso;
+        HttpOnly; Path=/; SameSite=Lax
+      Vary:
+      - origin, Cookie
+      X-Content-Type-Options:
+      - nosniff
+      X-Frame-Options:
+      - DENY
+    status:
+      code: 302
+      message: Found
+- request:
+    body: null
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Accept-Language:
+      - nl
+      Connection:
+      - keep-alive
+      Cookie:
+      - csrftoken=bovgaWNbByw5LmSK2Ih4WtRLY0ZBbRr6; openproduct_sessionid=mt0m7rx7jgpelhfriu9fb72ldx6zbfae;
+        messages=.eJwdzD0PgjAQgOG_crm58YTERBNkcmR2AULO9gQMvZK2aPz3fizv9rxti8PwSEEHLynxKGgKUx4MXgQavskC3Vbui2PFMEW5nzskdn5WWmNwm835vYqSDZpF8_IDVJCdWEehDutrCPHFHJ1oRVz_XyeYE3jJkDZrJUEOMsrzG7dDg9j3H3-xMhM:1xZX1q:VS-yIfou5IuKfNFLnvKpMz1bcm3Cxd7UnKyHcg8PZso
+      User-Agent:
+      - OpenProductClient/0.1.0
+    method: GET
+    uri: http://localhost:8340/admin/producttypen/contentlabel/add/
+  response:
+    body:
+      string: "<!DOCTYPE html>\n\n<html lang=\"nl\" dir=\"ltr\">\n<head>\n<title>\nLabel
+        toevoegen | Open Product admin\n</title>\n<link rel=\"stylesheet\" href=\"/static/admin/css/base.css\">\n\n
+        \ <link rel=\"stylesheet\" href=\"/static/admin/css/dark_mode.css\">\n  <script
+        src=\"/static/admin/js/theme.js\"></script>\n\n\n\n    \n\n    <link rel=\"stylesheet\"
+        type=\"text/css\" href=\"/static/bundles/admin_overrides.css\">\n    <link
+        rel=\"stylesheet\" type=\"text/css\" href=\"/static/maykin_common/css/env-info.css\">\n\n
+        \   <link href=\"/static/maykin_common/ico/favicon.svg\" sizes=\"any\" rel=\"icon\"
+        type=\"image/svg+xml\" />\n    <link href=\"/static/maykin_common/ico/favicon-96x96.png\"
+        sizes=\"96x96\" rel=\"icon\" type=\"image/png\" />\n    <link href=\"/static/maykin_common/ico/favicon-32x32.png\"
+        sizes=\"32x32\" rel=\"icon\" type=\"image/png\" />\n    <link href=\"/static/maykin_common/ico/favicon.png\"
+        sizes=\"16x16\" rel=\"icon\" type=\"image/png\" />\n    <link href=\"/static/maykin_common/ico/favicon.png\"
+        rel=\"shortcut icon\">\n<link rel=\"stylesheet\" href=\"/static/admin/css/forms.css\">\n<link
+        rel=\"stylesheet\" href=\"/static/admin/css/admin-index.css\">\n\n\n<script
+        src=\"/admin/jsi18n/\"></script>\n<script src=\"/static/admin/js/vendor/jquery/jquery.min.js\"></script>\n<script
+        src=\"/static/admin/js/jquery.init.js\"></script>\n<script src=\"/static/admin/js/core.js\"></script>\n<script
+        src=\"/static/admin/js/admin/RelatedObjectLookups.js\"></script>\n<script
+        src=\"/static/admin/js/actions.js\"></script>\n<script src=\"/static/admin/js/urlify.js\"></script>\n<script
+        src=\"/static/admin/js/prepopulate.js\"></script>\n<script src=\"/static/admin/js/vendor/xregexp/xregexp.min.js\"></script>\n\n\n
+        \   <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n
+        \   <link rel=\"stylesheet\" href=\"/static/admin/css/responsive.css\">\n
+        \   \n\n<meta name=\"robots\" content=\"NONE,NOARCHIVE\">\n</head>\n\n<body
+        class=\" app-producttypen model-contentlabel change-form\"\n  data-admin-utc-offset=\"3600\">\n<a
+        href=\"#content-start\" class=\"skip-to-content-link\">Naar hoofdinhoud</a>\n<!--
+        Container -->\n<div id=\"container\">\n\n    \n    <!-- Header -->\n    \n
+        \     <header id=\"header\">\n        <div id=\"branding\">\n        \n    <h1
+        id=\"site-name\">\n        <a href=\"/admin/\">\n            Open Product
+        admin\n        </a>\n    </h1>\n    \n    \n\n        </div>\n        \n        \n
+        \       <div id=\"user-tools\">\n            \n                Welkom,\n                <strong>admin</strong>.\n
+        \           \n            \n    \n    <a href=\"/\">\n      \n        API
+        dashboard\n      \n    </a> /\n    \n    \n    \n        <a href=\"/admin/mfa/\">Account
+        beveiliging</a> /\n    \n    \n        <a href=\"/admin/password_change/\">Verander
+        wachtwoord</a> /\n    \n\n    <form id=\"logout-form\" method=\"post\" action=\"/admin/logout/\">\n
+        \       <input type=\"hidden\" name=\"csrfmiddlewaretoken\" value=\"gbcNdLmJiixqWj7CnS4sbLwbEnKXTkVkhpxTdxZKJGTlxvPcfqbmX4dMsdzoU1cg\">\n
+        \       <button type=\"submit\">log uit</button>\n    </form>\n\n    \n<button
+        class=\"theme-toggle\">\n  <span class=\"visually-hidden theme-label-when-auto\">Thema
+        wisselen (huidige thema: auto)</span>\n  <span class=\"visually-hidden theme-label-when-light\">Thema
+        wisselen (huidige thema: licht)</span>\n  <span class=\"visually-hidden theme-label-when-dark\">Thema
+        wisselen (huidige thema: donker)</span>\n  <svg aria-hidden=\"true\" class=\"theme-icon-when-auto\">\n
+        \   <use xlink:href=\"#icon-auto\" />\n  </svg>\n  <svg aria-hidden=\"true\"
+        class=\"theme-icon-when-dark\">\n    <use xlink:href=\"#icon-moon\" />\n  </svg>\n
+        \ <svg aria-hidden=\"true\" class=\"theme-icon-when-light\">\n    <use xlink:href=\"#icon-sun\"
+        />\n  </svg>\n</button>\n\n\n\n        </div>\n        \n        \n        \n\n\n\n\n<div
+        class=\"djai-dropdown-menu\">\n    \n        \n        <a href=\"/admin/\"\n
+        \          class=\"djai-dropdown-menu__item \">\n            Dashboard\n        </a>\n
+        \       \n            <div class=\"djai-dropdown-menu__item \" tabindex=\"0\">\n
+        \               <span>Gebruikers</span>\n                <span class=\"djai-dropdown-menu__drop\">\n
+        \                   \n                        \n                            <div
+        class=\"djai-dropdown-menu__drop-item \">\n                                <a
+        href=\"/admin/accounts/user/\"\n                                   class=\"djai-dropdown-menu__link\">Gebruikers</a>\n
+        \                           </div>\n                        \n                    \n
+        \                       \n                            <div class=\"djai-dropdown-menu__drop-item
+        \">\n                                <a href=\"/admin/auth/group/\"\n                                   class=\"djai-dropdown-menu__link\">Groepen</a>\n
+        \                           </div>\n                        \n                    \n
+        \                       \n                            <div class=\"djai-dropdown-menu__drop-item
+        \">\n                                <a href=\"/admin/otp_static/staticdevice/\"\n
+        \                                  class=\"djai-dropdown-menu__link\">Static
+        devices</a>\n                            </div>\n                        \n
+        \                   \n                        \n                            <div
+        class=\"djai-dropdown-menu__drop-item \">\n                                <a
+        href=\"/admin/otp_totp/totpdevice/\"\n                                   class=\"djai-dropdown-menu__link\">TOTP
+        devices</a>\n                            </div>\n                        \n
+        \                   \n                        \n                            <div
+        class=\"djai-dropdown-menu__drop-item \">\n                                <a
+        href=\"/admin/two_factor_webauthn/webauthndevice/\"\n                                   class=\"djai-dropdown-menu__link\">Webauthn
+        devices</a>\n                            </div>\n                        \n
+        \                   \n                </span>\n            </div>\n        \n
+        \           <div class=\"djai-dropdown-menu__item \" tabindex=\"0\">\n                <span>API
+        Autorisaties</span>\n                <span class=\"djai-dropdown-menu__drop\">\n
+        \                   \n                        \n                            <div
+        class=\"djai-dropdown-menu__drop-item \">\n                                <a
+        href=\"/admin/zgw_consumers/service/\"\n                                   class=\"djai-dropdown-menu__link\">Services</a>\n
+        \                           </div>\n                        \n                    \n
+        \                       \n                            <div class=\"djai-dropdown-menu__drop-item
+        \">\n                                <a href=\"/admin/authtoken/tokenproxy/\"\n
+        \                                  class=\"djai-dropdown-menu__link\">Tokens</a>\n
+        \                           </div>\n                        \n                    \n
+        \               </span>\n            </div>\n        \n            <div class=\"djai-dropdown-menu__item
+        \" tabindex=\"0\">\n                <span>Producten</span>\n                <span
+        class=\"djai-dropdown-menu__drop\">\n                    \n                        \n
+        \                           <div class=\"djai-dropdown-menu__drop-item \">\n
+        \                               <a href=\"/admin/producten/product/\"\n                                   class=\"djai-dropdown-menu__link\">Producten</a>\n
+        \                           </div>\n                        \n                    \n
+        \               </span>\n            </div>\n        \n            <div class=\"djai-dropdown-menu__item
+        djai-dropdown-menu__item--active\" tabindex=\"0\">\n                <span>Producttypen</span>\n
+        \               <span class=\"djai-dropdown-menu__drop\">\n                    \n
+        \                       \n                            <div class=\"djai-dropdown-menu__drop-item
+        \">\n                                <a href=\"/admin/producttypen/actie/\"\n
+        \                                  class=\"djai-dropdown-menu__link\">Acties</a>\n
+        \                           </div>\n                        \n                    \n
+        \                       \n                            <div class=\"djai-dropdown-menu__drop-item
+        \">\n                                <a href=\"/admin/producttypen/contentelementtranslation/\"\n
+        \                                  class=\"djai-dropdown-menu__link\">Content
+        element vertalingen</a>\n                            </div>\n                        \n
+        \                   \n                        \n                            <div
+        class=\"djai-dropdown-menu__drop-item \">\n                                <a
+        href=\"/admin/producttypen/facettype/\"\n                                   class=\"djai-dropdown-menu__link\">Facettypen</a>\n
+        \                           </div>\n                        \n                    \n
+        \                       \n                            <div class=\"djai-dropdown-menu__drop-item
+        \">\n                                <a href=\"/admin/producttypen/jsonschema/\"\n
+        \                                  class=\"djai-dropdown-menu__link\">Json
+        Schemas</a>\n                            </div>\n                        \n
+        \                   \n                        \n                            <div
+        class=\"djai-dropdown-menu__drop-item djai-dropdown-menu__drop-item--active\">\n
+        \                               <a href=\"/admin/producttypen/contentlabel/\"\n
+        \                                  class=\"djai-dropdown-menu__link\">Labels</a>\n
+        \                           </div>\n                        \n                    \n
+        \                       \n                            <div class=\"djai-dropdown-menu__drop-item
+        \">\n                                <a href=\"/admin/producttypen/prijs/\"\n
+        \                                  class=\"djai-dropdown-menu__link\">Prijzen</a>\n
+        \                           </div>\n                        \n                    \n
+        \                       \n                            <div class=\"djai-dropdown-menu__drop-item
+        \">\n                                <a href=\"/admin/producttypen/bestand/\"\n
+        \                                  class=\"djai-dropdown-menu__link\">Producttype
+        bestanden</a>\n                            </div>\n                        \n
+        \                   \n                        \n                            <div
+        class=\"djai-dropdown-menu__drop-item \">\n                                <a
+        href=\"/admin/producttypen/link/\"\n                                   class=\"djai-dropdown-menu__link\">Producttype
+        links</a>\n                            </div>\n                        \n
+        \                   \n                        \n                            <div
+        class=\"djai-dropdown-menu__drop-item \">\n                                <a
+        href=\"/admin/producttypen/producttypetranslation/\"\n                                   class=\"djai-dropdown-menu__link\">Producttype
+        vertalingen</a>\n                            </div>\n                        \n
+        \                   \n                        \n                            <div
+        class=\"djai-dropdown-menu__drop-item \">\n                                <a
+        href=\"/admin/producttypen/producttype/\"\n                                   class=\"djai-dropdown-menu__link\">Producttypen</a>\n
+        \                           </div>\n                        \n                    \n
+        \                       \n                            <div class=\"djai-dropdown-menu__drop-item
+        \">\n                                <a href=\"/admin/producttypen/thema/\"\n
+        \                                  class=\"djai-dropdown-menu__link\">Thema&#x27;s</a>\n
+        \                           </div>\n                        \n                    \n
+        \                       \n                            <div class=\"djai-dropdown-menu__drop-item
+        \">\n                                <a href=\"/admin/producttypen/uniformeproductnaam/\"\n
+        \                                  class=\"djai-dropdown-menu__link\">Uniforme
+        product namen</a>\n                            </div>\n                        \n
+        \                   \n                </span>\n            </div>\n        \n
+        \           <div class=\"djai-dropdown-menu__item \" tabindex=\"0\">\n                <span>Locaties
+        &amp; Organisaties</span>\n                <span class=\"djai-dropdown-menu__drop\">\n
+        \                   \n                        \n                            <div
+        class=\"djai-dropdown-menu__drop-item \">\n                                <a
+        href=\"/admin/locaties/contact/\"\n                                   class=\"djai-dropdown-menu__link\">Contacten</a>\n
+        \                           </div>\n                        \n                    \n
+        \                       \n                            <div class=\"djai-dropdown-menu__drop-item
+        \">\n                                <a href=\"/admin/locaties/locatie/\"\n
+        \                                  class=\"djai-dropdown-menu__link\">Locaties</a>\n
+        \                           </div>\n                        \n                    \n
+        \                       \n                            <div class=\"djai-dropdown-menu__drop-item
+        \">\n                                <a href=\"/admin/locaties/organisatie/\"\n
+        \                                  class=\"djai-dropdown-menu__link\">Organisaties</a>\n
+        \                           </div>\n                        \n                    \n
+        \               </span>\n            </div>\n        \n            <div class=\"djai-dropdown-menu__item
+        \" tabindex=\"0\">\n                <span>Configuratie</span>\n                <span
+        class=\"djai-dropdown-menu__drop\">\n                    \n                        \n
+        \                           <div class=\"djai-dropdown-menu__drop-item \">\n
+        \                               <a href=\"/admin/admin_index/appgroup/\"\n
+        \                                  class=\"djai-dropdown-menu__link\">Applicatiegroepen</a>\n
+        \                           </div>\n                        \n                    \n
+        \                       \n                            <div class=\"djai-dropdown-menu__drop-item
+        \">\n                                <a href=\"/admin/producttypen/dmnconfig/\"\n
+        \                                  class=\"djai-dropdown-menu__link\">DMN
+        configuraties</a>\n                            </div>\n                        \n
+        \                   \n                        \n                            <div
+        class=\"djai-dropdown-menu__drop-item \">\n                                <a
+        href=\"/admin/notifications_api_common/notificationsconfig/\"\n                                   class=\"djai-dropdown-menu__link\">Notificatiescomponentconfiguratie</a>\n
+        \                           </div>\n                        \n                    \n
+        \                       \n                            <div class=\"djai-dropdown-menu__drop-item
+        \">\n                                <a href=\"/admin/mozilla_django_oidc_db/oidcprovider/\"\n
+        \                                  class=\"djai-dropdown-menu__link\">OIDC
+        Providers</a>\n                            </div>\n                        \n
+        \                   \n                        \n                            <div
+        class=\"djai-dropdown-menu__drop-item \">\n                                <a
+        href=\"/admin/mozilla_django_oidc_db/oidcclient/\"\n                                   class=\"djai-dropdown-menu__link\">OIDC
+        clients</a>\n                            </div>\n                        \n
+        \                   \n                        \n                            <div
+        class=\"djai-dropdown-menu__drop-item \">\n                                <a
+        href=\"/admin/django_celery_beat/periodictask/\"\n                                   class=\"djai-dropdown-menu__link\">Periodic
+        tasks</a>\n                            </div>\n                        \n
+        \                   \n                        \n                            <div
+        class=\"djai-dropdown-menu__drop-item \">\n                                <a
+        href=\"/admin/log_outgoing_requests/outgoingrequestslogconfig/\"\n                                   class=\"djai-dropdown-menu__link\">Uitgaande
+        request-logging configuratie</a>\n                            </div>\n                        \n
+        \                   \n                        \n                            <div
+        class=\"djai-dropdown-menu__drop-item \">\n                                <a
+        href=\"/admin/urn/urnmappingconfig/\"\n                                   class=\"djai-dropdown-menu__link\">Urn
+        Mappings</a>\n                            </div>\n                        \n
+        \                   \n                </span>\n            </div>\n        \n
+        \           <div class=\"djai-dropdown-menu__item \" tabindex=\"0\">\n                <span>logs</span>\n
+        \               <span class=\"djai-dropdown-menu__drop\">\n                    \n
+        \                       \n                            <div class=\"djai-dropdown-menu__drop-item
+        \">\n                                <a href=\"/admin/logging/timelinelogproxy/\"\n
+        \                                  class=\"djai-dropdown-menu__link\">(audit)
+        logitems</a>\n                            </div>\n                        \n
+        \                   \n                        \n                            <div
+        class=\"djai-dropdown-menu__drop-item \">\n                                <a
+        href=\"/admin/axes/accessattempt/\"\n                                   class=\"djai-dropdown-menu__link\">Access
+        attempts</a>\n                            </div>\n                        \n
+        \                   \n                        \n                            <div
+        class=\"djai-dropdown-menu__drop-item \">\n                                <a
+        href=\"/admin/axes/accessfailurelog/\"\n                                   class=\"djai-dropdown-menu__link\">Access
+        failures</a>\n                            </div>\n                        \n
+        \                   \n                        \n                            <div
+        class=\"djai-dropdown-menu__drop-item \">\n                                <a
+        href=\"/admin/axes/accesslog/\"\n                                   class=\"djai-dropdown-menu__link\">Access
+        logs</a>\n                            </div>\n                        \n                    \n
+        \                       \n                            <div class=\"djai-dropdown-menu__drop-item
+        \">\n                                <a href=\"/admin/notifications_api_common/failednotification/\"\n
+        \                                  class=\"djai-dropdown-menu__link\">Failed
+        notifications</a>\n                            </div>\n                        \n
+        \                   \n                        \n                            <div
+        class=\"djai-dropdown-menu__drop-item \">\n                                <a
+        href=\"/admin/log_outgoing_requests/outgoingrequestslog/\"\n                                   class=\"djai-dropdown-menu__link\">Uitgaande
+        request-logs</a>\n                            </div>\n                        \n
+        \                   \n                </span>\n            </div>\n        \n
+        \   \n</div>\n\n      </header>\n    \n    <!-- END Header -->\n    \n      <nav
+        aria-label=\"Broodkruimels\">\n        \n\n<div class=\"breadcrumbs\">\n<a
+        href=\"/admin/\">Voorpagina</a>\n\n\n\n&rsaquo; <a href=\"/admin/producttypen/contentlabel/\">Labels</a>\n&rsaquo;
+        Label toevoegen\n</div>\n\n      </nav>\n    \n    \n\n    <div class=\"main\"
+        id=\"main\">\n      \n      <main id=\"content-start\" class=\"content\" tabindex=\"-1\">\n
+        \       \n          \n            <ul class=\"messagelist\">\n              <li
+        class=\"success\">De Label \u2018<a href=\"/admin/producttypen/contentlabel/1/change/\">Voorwaarden</a>\u2019
+        is met succes toegevoegd.</li>\n            </ul>\n          \n        \n
+        \       <!-- Content -->\n        <div id=\"content\" class=\"colM\">\n          \n
+        \         <h1>Label toevoegen</h1>\n          \n          <div id=\"content-main\">\n\n\n\n<form
+        method=\"post\" id=\"contentlabel_form\" novalidate><input type=\"hidden\"
+        name=\"csrfmiddlewaretoken\" value=\"gbcNdLmJiixqWj7CnS4sbLwbEnKXTkVkhpxTdxZKJGTlxvPcfqbmX4dMsdzoU1cg\">\n<div>\n\n\n\n\n\n\n\n
+        \ <fieldset class=\"module aligned \">\n    \n    \n    \n        <div class=\"form-row
+        field-naam\">\n            \n            \n                <div>\n                    \n
+        \                       <div class=\"flex-container\">\n                            \n
+        \                               <label class=\"required\" for=\"id_naam\">Naam:</label>\n
+        \                               \n                                    <input
+        type=\"text\" name=\"naam\" class=\"vTextField\" maxlength=\"255\" required
+        id=\"id_naam\">\n                                \n                            \n
+        \                       </div>\n                    \n                </div>\n
+        \           \n            \n        </div>\n    \n    \n</fieldset>\n\n\n\n\n\n\n\n\n\n\n\n\n\n<div
+        class=\"submit-row\">\n\n<input type=\"submit\" value=\"Opslaan\" class=\"default\"
+        name=\"_save\">\n\n<input type=\"submit\" value=\"Opslaan en nieuwe toevoegen\"
+        name=\"_addanother\">\n<input type=\"submit\" value=\"Opslaan en opnieuw bewerken\"
+        name=\"_continue\">\n\n\n\n</div>\n\n\n\n    <script id=\"django-admin-form-add-constants\"\n
+        \           src=\"/static/admin/js/change_form.js\"\n            \n                data-model-name=\"contentlabel\"\n
+        \           \n            async>\n    </script>\n\n\n\n\n<script id=\"django-admin-prepopulated-fields-constants\"\n
+        \       src=\"/static/admin/js/prepopulate_init.js\"\n        data-prepopulated-fields=\"[]\">\n</script>\n\n\n</div>\n</form></div>\n\n
+        \         \n          <br class=\"clear\">\n        </div>\n        <!-- END
+        Content -->\n      </main>\n    </div>\n    <footer id=\"footer\">\n\n    \n
+        \   <script src=\"/static/bundles/index.js\"></script>\n\n    \n\n\n\n\n    <link
+        rel=\"stylesheet\" href=\"/static/maykin_common/css/maykin_footer.css\">\n
+        \   <div class=\"maykin_footer\">\n        <div>\n            <div class=\"product-branding\">\n
+        \       <img\n            src=\"/static/ico/open-product-icon.svg\"\n            alt=\"Favicon
+        van het product Open Product\"\n            class=\"product-branding__logo
+        product-branding__logo--favicon\"\n        > <span><a href=\"https://github.com/maykinmedia/open-product\"
+        target=\"_blank\" rel=\"noopener nofollow\">Open Product</a>, ontwikkeld door</span>
+        \n<a\n    href=\"https://maykin.nl/\"\n    target=\"_blank\"\n    rel=\"noopener
+        nofollow\"\n    class=\"product-branding__logo-link\"\n>\n    <img\n        src=\"/static/maykin_common/logo-wide.svg\"\n
+        \       alt=\"Maykin\"\n        class=\"product-branding__logo product-branding__logo--maykin\">\n</a>\n</div>\n
+        \       </div>\n        <div>\n            \n\n<div class=\"version\" title=\"Git
+        SHA: 783c32a153e3082f02f9cb536f341d018d197ff9\">\n    <span class=\"version__release\">\n
+        \       versie 1.10.0\n    </span>\n    \n        <code class=\"version__git-hash\">\n
+        \           GIT SHA: 783c32a153e3082f02f9cb536f341d018d197ff9\n        </code>\n
+        \   \n</div>\n\n        </div>\n    </div>\n\n\n\n</footer>\n</div>\n<!--
+        END Container -->\n\n<!-- SVGs -->\n<svg xmlns=\"http://www.w3.org/2000/svg\"
+        class=\"base-svgs\">\n  <symbol viewBox=\"0 0 24 24\" width=\"1.5rem\" height=\"1.5rem\"
+        id=\"icon-auto\"><path d=\"M0 0h24v24H0z\" fill=\"currentColor\"/><path d=\"M12
+        22C6.477 22 2 17.523 2 12S6.477 2 12 2s10 4.477 10 10-4.477 10-10 10zm0-2V4a8
+        8 0 1 0 0 16z\"/></symbol>\n  <symbol viewBox=\"0 0 24 24\" width=\"1.5rem\"
+        height=\"1.5rem\" id=\"icon-moon\"><path d=\"M0 0h24v24H0z\" fill=\"currentColor\"/><path
+        d=\"M10 7a7 7 0 0 0 12 4.9v.1c0 5.523-4.477 10-10 10S2 17.523 2 12 6.477 2
+        12 2h.1A6.979 6.979 0 0 0 10 7zm-6 5a8 8 0 0 0 15.062 3.762A9 9 0 0 1 8.238
+        4.938 7.999 7.999 0 0 0 4 12z\"/></symbol>\n  <symbol viewBox=\"0 0 24 24\"
+        width=\"1.5rem\" height=\"1.5rem\" id=\"icon-sun\"><path d=\"M0 0h24v24H0z\"
+        fill=\"currentColor\"/><path d=\"M12 18a6 6 0 1 1 0-12 6 6 0 0 1 0 12zm0-2a4
+        4 0 1 0 0-8 4 4 0 0 0 0 8zM11 1h2v3h-2V1zm0 19h2v3h-2v-3zM3.515 4.929l1.414-1.414L7.05
+        5.636 5.636 7.05 3.515 4.93zM16.95 18.364l1.414-1.414 2.121 2.121-1.414 1.414-2.121-2.121zm2.121-14.85l1.414
+        1.415-2.121 2.121-1.414-1.414 2.121-2.121zM5.636 16.95l1.414 1.414-2.121 2.121-1.414-1.414
+        2.121-2.121zM23 11v2h-3v-2h3zM4 11v2H1v-2h3z\"/></symbol>\n</svg>\n<!-- END
+        SVGs -->\n\n</body>\n</html>\n"
+    headers:
+      Cache-Control:
+      - max-age=0, no-cache, no-store, must-revalidate, private
+      Content-Length:
+      - '23051'
+      Content-Security-Policy:
+      - 'base-uri ''self''; style-src ''self'' ''unsafe-inline'' fonts.googleapis.com;
+        worker-src ''self'' blob:; script-src ''self'' ''unsafe-inline''; frame-ancestors
+        ''none''; default-src ''self''; frame-src ''self''; img-src ''self'' data:
+        cdn.redoc.ly; form-action ''self''; object-src ''none''; font-src ''self''
+        fonts.gstatic.com'
+      Content-Type:
+      - text/html; charset=utf-8
+      Cross-Origin-Opener-Policy:
+      - same-origin
+      Expires:
+      - Fri, 04 Dec 2026 17:25:02 GMT
+      Referrer-Policy:
+      - same-origin
+      Set-Cookie:
+      - csrftoken=bovgaWNbByw5LmSK2Ih4WtRLY0ZBbRr6; expires=Fri, 03 Dec 2027 17:25:02
+        GMT; HttpOnly; Max-Age=31449600; Path=/; SameSite=Strict
+      - messages=""; expires=Thu, 01 Jan 1970 00:00:00 GMT; Max-Age=0; Path=/; SameSite=Lax
+      Vary:
+      - Cookie, origin
+      X-Content-Type-Options:
+      - nosniff
+      X-Frame-Options:
+      - DENY
+    status:
+      code: 200
+      message: OK
+- request:
+    body: csrfmiddlewaretoken=gbcNdLmJiixqWj7CnS4sbLwbEnKXTkVkhpxTdxZKJGTlxvPcfqbmX4dMsdzoU1cg&naam=Eisen
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Accept-Language:
+      - nl
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '95'
+      Content-Type:
+      - application/x-www-form-urlencoded
+      Cookie:
+      - csrftoken=bovgaWNbByw5LmSK2Ih4WtRLY0ZBbRr6; openproduct_sessionid=mt0m7rx7jgpelhfriu9fb72ldx6zbfae
+      User-Agent:
+      - OpenProductClient/0.1.0
+    method: POST
+    uri: http://localhost:8340/admin/producttypen/contentlabel/add/
+  response:
+    body:
+      string: ''
+    headers:
+      Cache-Control:
+      - max-age=0, no-cache, no-store, must-revalidate, private
+      Content-Length:
+      - '0'
+      Content-Security-Policy:
+      - 'base-uri ''self''; style-src ''self'' ''unsafe-inline'' fonts.googleapis.com;
+        worker-src ''self'' blob:; script-src ''self'' ''unsafe-inline''; frame-ancestors
+        ''none''; default-src ''self''; frame-src ''self''; img-src ''self'' data:
+        cdn.redoc.ly; form-action ''self''; object-src ''none''; font-src ''self''
+        fonts.gstatic.com'
+      Content-Type:
+      - text/html; charset=utf-8
+      Cross-Origin-Opener-Policy:
+      - same-origin
+      Expires:
+      - Fri, 04 Dec 2026 17:25:02 GMT
+      Location:
+      - /admin/producttypen/contentlabel/
+      Referrer-Policy:
+      - same-origin
+      Set-Cookie:
+      - messages=.eJwdzN0KgkAQhuFbGeZ4aVIICsyjOusOVGRbv9TQWXHWoLvv5-Q9e96q4rZ9WtR2hpnvwS5z-cHxBXTzd0xUb_k-OxaehhWPc83iu3lUWdbYbSGl9wKVEDVB0_QDkksYvPaQmsvraNBCfPm_nGg0mpHIthBglCJ6vL7pduyYm-YDPXYvgA:1xZX1q:7ROP2_hE9SlQEHUdHhEQaesjmHepLiKUBr0AJFRJM2Y;
+        HttpOnly; Path=/; SameSite=Lax
+      Vary:
+      - origin, Cookie
+      X-Content-Type-Options:
+      - nosniff
+      X-Frame-Options:
+      - DENY
+    status:
+      code: 302
+      message: Found
+- request:
+    body: null
+    headers:
+      Accept:
+      - application/json
+      Accept-Encoding:
+      - gzip, deflate
+      Accept-Language:
+      - nl
+      Connection:
+      - keep-alive
+      Cookie:
+      - csrftoken=bovgaWNbByw5LmSK2Ih4WtRLY0ZBbRr6; openproduct_sessionid=mt0m7rx7jgpelhfriu9fb72ldx6zbfae;
+        messages=.eJwdzN0KgkAQhuFbGeZ4aVIICsyjOusOVGRbv9TQWXHWoLvv5-Q9e96q4rZ9WtR2hpnvwS5z-cHxBXTzd0xUb_k-OxaehhWPc83iu3lUWdbYbSGl9wKVEDVB0_QDkksYvPaQmsvraNBCfPm_nGg0mpHIthBglCJ6vL7pduyYm-YDPXYvgA:1xZX1q:7ROP2_hE9SlQEHUdHhEQaesjmHepLiKUBr0AJFRJM2Y
+      User-Agent:
+      - OpenProductClient/0.1.0
+    method: GET
+    uri: http://localhost:8340/producttypen/api/v1/contentlabels
+  response:
+    body:
+      string: '{"count":2,"next":null,"previous":null,"results":[{"naam":"Eisen"},{"naam":"Voorwaarden"}]}'
+    headers:
+      API-version:
+      - 1.8.0
+      Allow:
+      - GET, HEAD, OPTIONS
+      Content-Language:
+      - nl
+      Content-Length:
+      - '91'
+      Content-Security-Policy:
+      - 'base-uri ''self''; style-src ''self'' ''unsafe-inline'' fonts.googleapis.com;
+        worker-src ''self'' blob:; script-src ''self'' ''unsafe-inline''; frame-ancestors
+        ''none''; default-src ''self''; frame-src ''self''; img-src ''self'' data:
+        cdn.redoc.ly; form-action ''self''; object-src ''none''; font-src ''self''
+        fonts.gstatic.com'
+      Content-Type:
+      - application/json
+      Cross-Origin-Opener-Policy:
+      - same-origin
+      Referrer-Policy:
+      - same-origin
+      Vary:
+      - Accept-Language, origin
+      X-Content-Type-Options:
+      - nosniff
+      X-Frame-Options:
+      - DENY
+    status:
+      code: 200
+      message: OK
+version: 1
