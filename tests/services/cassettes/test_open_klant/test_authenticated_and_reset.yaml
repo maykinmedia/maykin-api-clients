@@ -1,0 +1,190 @@
+interactions:
+- request:
+    body: null
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      User-Agent:
+      - python-requests/2.34.2
+    method: GET
+    uri: http://localhost:8338/klantinteracties/api/v1/partijen
+  response:
+    body:
+      string: '{"count":0,"next":null,"previous":null,"results":[]}'
+    headers:
+      API-version:
+      - 0.9.2
+      Allow:
+      - GET, POST, HEAD, OPTIONS
+      Content-Length:
+      - '52'
+      Content-Security-Policy:
+      - 'frame-src ''self''; script-src ''self'' ''unsafe-inline''; font-src ''self''
+        fonts.gstatic.com; base-uri ''self''; object-src ''none''; style-src ''self''
+        ''unsafe-inline'' fonts.googleapis.com; default-src ''self''; worker-src ''self''
+        blob:; img-src ''self'' data: cdn.redoc.ly; form-action ''self''; frame-ancestors
+        ''none'''
+      Content-Type:
+      - application/json
+      Cross-Origin-Opener-Policy:
+      - same-origin
+      Referrer-Policy:
+      - same-origin
+      Vary:
+      - origin
+      X-Content-Type-Options:
+      - nosniff
+      X-Frame-Options:
+      - DENY
+    status:
+      code: 200
+      message: OK
+- request:
+    body: '{"soortPartij": "persoon", "indicatieActief": true, "indicatieGeheimhouding":
+      false, "voorkeurstaal": "nld", "partijIdentificatie": {"contactnaam": {"voorletters":
+      "J", "voornaam": "Jan", "voorvoegselAchternaam": "", "achternaam": "Jansen"}},
+      "digitaleAdressen": [], "rekeningnummers": [], "voorkeursDigitaalAdres": null,
+      "voorkeursRekeningnummer": null}'
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '354'
+      Content-Type:
+      - application/json
+      User-Agent:
+      - python-requests/2.34.2
+    method: POST
+    uri: http://localhost:8338/klantinteracties/api/v1/partijen
+  response:
+    body:
+      string: '{"uuid":"7a3e1aee-f57e-4d4e-a87f-1f10a566dc20","url":"http://localhost:8338/klantinteracties/api/v1/partijen/7a3e1aee-f57e-4d4e-a87f-1f10a566dc20","nummer":"000000000001","interneNotitie":"","betrokkenen":[],"categorieRelaties":[],"digitaleAdressen":[],"voorkeursDigitaalAdres":null,"vertegenwoordigden":[],"rekeningnummers":[],"voorkeursRekeningnummer":null,"partijIdentificatoren":[],"soortPartij":"persoon","indicatieGeheimhouding":false,"voorkeurstaal":"nld","indicatieActief":true,"bezoekadres":{"nummeraanduidingId":"","straatnaam":"","huisnummer":null,"huisnummertoevoeging":"","postcode":"","stad":"","adresregel1":"","adresregel2":"","adresregel3":"","land":""},"correspondentieadres":{"nummeraanduidingId":"","straatnaam":"","huisnummer":null,"huisnummertoevoeging":"","postcode":"","stad":"","adresregel1":"","adresregel2":"","adresregel3":"","land":""},"partijIdentificatie":{"contactnaam":{"voorletters":"J","voornaam":"Jan","voorvoegselAchternaam":"","achternaam":"Jansen"},"volledigeNaam":"Jan
+        Jansen"}}'
+    headers:
+      API-version:
+      - 0.9.2
+      Allow:
+      - GET, POST, HEAD, OPTIONS
+      Content-Length:
+      - '1018'
+      Content-Security-Policy:
+      - 'frame-src ''self''; script-src ''self'' ''unsafe-inline''; font-src ''self''
+        fonts.gstatic.com; base-uri ''self''; object-src ''none''; style-src ''self''
+        ''unsafe-inline'' fonts.googleapis.com; default-src ''self''; worker-src ''self''
+        blob:; img-src ''self'' data: cdn.redoc.ly; form-action ''self''; frame-ancestors
+        ''none'''
+      Content-Type:
+      - application/json
+      Cross-Origin-Opener-Policy:
+      - same-origin
+      Location:
+      - http://localhost:8338/klantinteracties/api/v1/partijen/7a3e1aee-f57e-4d4e-a87f-1f10a566dc20
+      Referrer-Policy:
+      - same-origin
+      Vary:
+      - origin
+      X-Content-Type-Options:
+      - nosniff
+      X-Frame-Options:
+      - DENY
+    status:
+      code: 201
+      message: Created
+- request:
+    body: null
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      User-Agent:
+      - python-requests/2.34.2
+    method: GET
+    uri: http://localhost:8338/klantinteracties/api/v1/partijen
+  response:
+    body:
+      string: '{"count":1,"next":null,"previous":null,"results":[{"uuid":"7a3e1aee-f57e-4d4e-a87f-1f10a566dc20","url":"http://localhost:8338/klantinteracties/api/v1/partijen/7a3e1aee-f57e-4d4e-a87f-1f10a566dc20","nummer":"000000000001","interneNotitie":"","betrokkenen":[],"categorieRelaties":[],"digitaleAdressen":[],"voorkeursDigitaalAdres":null,"vertegenwoordigden":[],"rekeningnummers":[],"voorkeursRekeningnummer":null,"partijIdentificatoren":[],"soortPartij":"persoon","indicatieGeheimhouding":false,"voorkeurstaal":"nld","indicatieActief":true,"bezoekadres":{"nummeraanduidingId":"","straatnaam":"","huisnummer":null,"huisnummertoevoeging":"","postcode":"","stad":"","adresregel1":"","adresregel2":"","adresregel3":"","land":""},"correspondentieadres":{"nummeraanduidingId":"","straatnaam":"","huisnummer":null,"huisnummertoevoeging":"","postcode":"","stad":"","adresregel1":"","adresregel2":"","adresregel3":"","land":""},"partijIdentificatie":{"contactnaam":{"voorletters":"J","voornaam":"Jan","voorvoegselAchternaam":"","achternaam":"Jansen"},"volledigeNaam":"Jan
+        Jansen"},"_expand":{}}]}'
+    headers:
+      API-version:
+      - 0.9.2
+      Allow:
+      - GET, POST, HEAD, OPTIONS
+      Content-Length:
+      - '1083'
+      Content-Security-Policy:
+      - 'frame-src ''self''; script-src ''self'' ''unsafe-inline''; font-src ''self''
+        fonts.gstatic.com; base-uri ''self''; object-src ''none''; style-src ''self''
+        ''unsafe-inline'' fonts.googleapis.com; default-src ''self''; worker-src ''self''
+        blob:; img-src ''self'' data: cdn.redoc.ly; form-action ''self''; frame-ancestors
+        ''none'''
+      Content-Type:
+      - application/json
+      Cross-Origin-Opener-Policy:
+      - same-origin
+      Referrer-Policy:
+      - same-origin
+      Vary:
+      - origin
+      X-Content-Type-Options:
+      - nosniff
+      X-Frame-Options:
+      - DENY
+    status:
+      code: 200
+      message: OK
+- request:
+    body: null
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      User-Agent:
+      - python-requests/2.34.2
+    method: GET
+    uri: http://localhost:8338/klantinteracties/api/v1/partijen
+  response:
+    body:
+      string: '{"count":0,"next":null,"previous":null,"results":[]}'
+    headers:
+      API-version:
+      - 0.9.2
+      Allow:
+      - GET, POST, HEAD, OPTIONS
+      Content-Length:
+      - '52'
+      Content-Security-Policy:
+      - 'frame-src ''self''; script-src ''self'' ''unsafe-inline''; font-src ''self''
+        fonts.gstatic.com; base-uri ''self''; object-src ''none''; style-src ''self''
+        ''unsafe-inline'' fonts.googleapis.com; default-src ''self''; worker-src ''self''
+        blob:; img-src ''self'' data: cdn.redoc.ly; form-action ''self''; frame-ancestors
+        ''none'''
+      Content-Type:
+      - application/json
+      Cross-Origin-Opener-Policy:
+      - same-origin
+      Referrer-Policy:
+      - same-origin
+      Vary:
+      - origin
+      X-Content-Type-Options:
+      - nosniff
+      X-Frame-Options:
+      - DENY
+    status:
+      code: 200
+      message: OK
+version: 1

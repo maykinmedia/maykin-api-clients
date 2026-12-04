@@ -26,6 +26,7 @@ Features
    quickstart
    reference/index
    philosophy
+   testing
    changelog
 
 .. |build-status| image:: https://github.com/maykinmedia/maykin-api-clients/actions/workflows/ci.yml/badge.svg

@@ -98,6 +98,7 @@ exclude_also = [
 [tool.pyright]
 include = [
     "maykin_api_clients",
+    "service-manager/src",
     "tests",
 ]
 ignore = []
@@ -121,6 +122,7 @@ extend-select = [
 
 [tool.ruff.lint.isort]
 combine-as-imports = true
+known-first-party = ["maykin_api_clients", "mac_test_services"]
 section-order = [
     "future",
     "standard-library",

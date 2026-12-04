@@ -238,3 +238,18 @@ help prevent accidents for fast-moving package releases.
 Existing standalone packages will be merged into this library and deprecated. Existing
 clients implemented directly in project code will also flow back into this package and
 be replaced.
+
+Test data is created through the API
+====================================
+
+Status: realized in the test service stacks, see :ref:`testing`.
+
+The tests run against real instances of the APIs, recorded as VCR cassettes. All the
+data they need, both the shared baseline and the data of a single test, is created
+through the API: preferably with the clients of this library, otherwise with plain
+requests.
+
+Never with Django fixtures, database dumps or other knowledge of the product's internals.
+Those depend on the product's internal models and break whenever those change, while the
+API is the contract that the clients are built against. Creating the data through the
+clients exercises them as a bonus.

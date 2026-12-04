@@ -1,0 +1,80 @@
+# Documented in README.md (next to this file). Any change to this compose setup must be
+# reflected in README.md in the same change, to prevent drift.
+
+name: mac-tests-open-klant
+
+x-image: &image
+  image: maykinmedia/open-klant:2.19.2
+
+x-env: &env
+  DJANGO_SETTINGS_MODULE: openklant.conf.docker
+  SECRET_KEY: insecure-open-klant-test-secret-key
+  ALLOWED_HOSTS: '*'
+  IS_HTTPS: 'no'
+  DB_HOST: postgres
+  DB_NAME: openklant
+  DB_USER: postgres
+  DB_CONN_MAX_AGE: '0'
+  DB_POOL_ENABLED: 'false'
+  CACHE_DEFAULT: redis:6379/0
+  CACHE_AXES: redis:6379/0
+  CELERY_BROKER_URL: redis://redis:6379/1
+  CELERY_RESULT_BACKEND: redis://redis:6379/1
+  NOTIFICATIONS_DISABLED: 'true'
+  DISABLE_2FA: 'true'
+  OTEL_SDK_DISABLED: 'true'
+  UWSGI_PROCESSES: '1'
+  UWSGI_THREADS: '4'
+
+x-networks: &networks
+  default:
+  maykin-api-clients-tests:
+    aliases: [open-klant]
+
+services:
+  redis:
+    image: redis:8
+    healthcheck:
+      test: ['CMD', 'redis-cli', 'ping']
+      interval: 2s
+      timeout: 5s
+      retries: 30
+
+  init:
+    <<: *image
+    environment:
+      <<: *env
+      RUN_SETUP_CONFIG: 'true'
+      BOOTSTRAP_USERNAME: admin
+      BOOTSTRAP_PASSWORD: admin
+    command: >-
+      sh -c "/setup_configuration.sh
+      && python src/manage.py shell < /bootstrap/bootstrap_user.py"
+    volumes:
+      - ./setup_configuration:/app/setup_configuration:ro
+      - ../_shared/bootstrap_user.py:/bootstrap/bootstrap_user.py:ro
+    depends_on:
+      redis:
+        condition: service_healthy
+    networks: *networks
+
+  web:
+    <<: *image
+    environment: *env
+    ports:
+      - 8338:8000
+    healthcheck:
+      test: ['CMD', 'maykin-common', 'health-check']
+      interval: 2s
+      timeout: 5s
+      retries: 60
+    depends_on:
+      redis:
+        condition: service_healthy
+      init:
+        condition: service_completed_successfully
+    networks: *networks
+
+networks:
+  maykin-api-clients-tests:
+    external: true
