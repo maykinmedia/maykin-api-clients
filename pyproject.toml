@@ -29,6 +29,7 @@ requires-python = ">=3.12"
 dependencies = [
     "ape-pie>=0.3.0",
     "msgspec>=0.22.0",
+    "pyjwt",
     "typing-extensions",
 ]
 
@@ -47,6 +48,7 @@ tests = [
     "vcrpy",
     "pytest-recording",
     "pytest-cov",
+    "beautifulsoup4",  # HTML form processing for admin interactions
     "fastapi",  # for the dummy API service
     "fastapi-cli",
 ]
