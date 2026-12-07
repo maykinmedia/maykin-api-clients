@@ -27,8 +27,9 @@ classifiers = [
 ]
 requires-python = ">=3.12"
 dependencies = [
-    "ape-pie>=0.3.0-beta.0",
+    "ape-pie>=0.3.0",
     "msgspec>=0.22.0",
+    "pyjwt",
     "typing-extensions",
 ]
 
@@ -46,8 +47,8 @@ tests = [
     "pyright",
     "vcrpy",
     "pytest-recording",
-    "types-requests",
     "pytest-cov",
+    "beautifulsoup4",  # HTML form processing for admin interactions
     "fastapi",  # for the dummy API service
     "fastapi-cli",
 ]
