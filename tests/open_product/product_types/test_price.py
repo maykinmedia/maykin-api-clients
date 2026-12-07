@@ -5,7 +5,7 @@ import pytest
 
 from maykin_api_clients.contrib.open_product import OpenProductClient, PrijsParams
 
-from .helpers import _create_producttype
+from ..helpers import _create_producttype
 
 
 def _create_price(client: OpenProductClient, producttype_uuid: UUID) -> UUID:

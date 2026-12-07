@@ -2,7 +2,7 @@ import pytest
 
 from maykin_api_clients.contrib.open_product import OpenProductClient
 
-from .helpers import _create_content_label_in_admin
+from ..helpers import _create_content_label_in_admin
 
 
 @pytest.mark.vcr

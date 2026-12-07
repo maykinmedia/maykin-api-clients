@@ -1,7 +1,7 @@
 from .__version__ import __version__
 from .client import OpenProductClient
 from .common import PaginationParams
-from .resources import (
+from .product_types import (
     ContentLabel,
     ContentParams,
     Prijs,

@@ -1,3 +1,7 @@
+"""
+Resources and structs for the "producttypen" API of Open Product.
+"""
+
 from .content_labels import ContentLabel, ContentLabelResource
 from .prices import Prijs, PrijsParams, PrijsResource
 from .product_types import (

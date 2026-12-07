@@ -10,7 +10,7 @@ from maykin_api_clients.contrib.open_product import (
     ProductTypeUpdate,
 )
 
-from .helpers import _create_content_label_in_admin, _create_producttype
+from ..helpers import _create_content_label_in_admin, _create_producttype
 
 
 @pytest.fixture

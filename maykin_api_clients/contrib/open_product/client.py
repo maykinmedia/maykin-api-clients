@@ -5,7 +5,7 @@ from requests.utils import default_user_agent
 
 from ...core import BaseClient, TokenAuth
 from .__version__ import __version__
-from .resources import (
+from .product_types import (
     ContentLabelResource,
     PrijsResource,
     ProductTypeResource,

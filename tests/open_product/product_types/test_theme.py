@@ -4,7 +4,7 @@ import pytest
 
 from maykin_api_clients.contrib.open_product import OpenProductClient, ThemaParams
 
-from .helpers import _create_producttype
+from ..helpers import _create_producttype
 
 
 @pytest.mark.vcr
