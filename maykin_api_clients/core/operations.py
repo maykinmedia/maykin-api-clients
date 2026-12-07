@@ -36,6 +36,7 @@ def process_response[T](response: Response, into: type[T]) -> T:
     .. todo:: Implement default error handling here & discern between IO and semantic
       errors.
     """
+
     # TODO - error handling. Inspect status code & compose with error handler callback,
     # since different APIs will have different error response shapes.
     # TODO: - error handling: best-effort parse into documented shapes, but fall back
@@ -45,11 +46,19 @@ def process_response[T](response: Response, into: type[T]) -> T:
     # for now: assume no errors :)
     # response.raise_for_status()
 
+    # response does not have content
+    if response.status_code in (204, 205, 304):
+        response_data = None
+    else:
+        try:
+            response_data = response.json()
+        except requests.JSONDecodeError as exc:
+            raise ClientResponseError("Response JSON could not be decoded") from exc
+
     try:
-        response_data = response.json()
-    except requests.JSONDecodeError as exc:
+        return msgspec.convert(response_data, type=into)
+    except msgspec.ValidationError as exc:
         raise ClientResponseError("Response JSON could not be decoded") from exc
-    return msgspec.convert(response_data, type=into)
 
 
 type HttpCallFunc[T, **P] = Callable[P, tuple[Response, type[T]]]

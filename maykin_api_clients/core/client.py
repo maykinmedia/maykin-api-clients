@@ -52,7 +52,7 @@ class BaseClient(APIClient):
             assert isinstance(request.data, bytes)
             request.headers = {
                 "Content-Type": self.DEFAULT_JSON_CONTENT_TYPE_HEADER,
-                # if existin headers already define content type, the overwrite the
+                # if existing headers already define content type, then overwrite the
                 # default from above due dicts keeping their assignment order
                 **request.headers,
             }

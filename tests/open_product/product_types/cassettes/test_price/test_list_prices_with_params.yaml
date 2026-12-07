@@ -1,0 +1,362 @@
+interactions:
+- request:
+    body: null
+    headers:
+      Accept:
+      - application/json
+      Accept-Encoding:
+      - gzip, deflate
+      Accept-Language:
+      - nl
+      Connection:
+      - keep-alive
+      User-Agent:
+      - OpenProductClient/0.1.0
+    method: GET
+    uri: http://localhost:8340/producttypen/api/v1/themas
+  response:
+    body:
+      string: '{"count":1,"next":null,"previous":null,"results":[{"uuid":"72da5b74-def9-40c7-a34a-b7c42152b15f","naam":"Baseline
+        thema","beschrijving":"","gepubliceerd":false,"aanmaak_datum":"2026-12-04T14:11:38.488868+01:00","update_datum":"2026-12-04T14:11:38.488901+01:00","hoofd_thema":null,"producttypen":[]}]}'
+    headers:
+      API-version:
+      - 1.8.0
+      Allow:
+      - GET, POST, HEAD, OPTIONS
+      Content-Language:
+      - nl
+      Content-Length:
+      - '300'
+      Content-Security-Policy:
+      - 'base-uri ''self''; style-src ''self'' ''unsafe-inline'' fonts.googleapis.com;
+        worker-src ''self'' blob:; script-src ''self'' ''unsafe-inline''; frame-ancestors
+        ''none''; default-src ''self''; frame-src ''self''; img-src ''self'' data:
+        cdn.redoc.ly; form-action ''self''; object-src ''none''; font-src ''self''
+        fonts.gstatic.com'
+      Content-Type:
+      - application/json
+      Cross-Origin-Opener-Policy:
+      - same-origin
+      Referrer-Policy:
+      - same-origin
+      Vary:
+      - Accept-Language, origin
+      X-Content-Type-Options:
+      - nosniff
+      X-Frame-Options:
+      - DENY
+    status:
+      code: 200
+      message: OK
+- request:
+    body: '{"naam":"Test producttype","code":"TEST-PRODUCT-TYPE","uniforme_product_naam":null,"doelgroep":"interne_organisatie","eigenaar":null,"samenvatting":"Short
+      summary with <script>alert(''XSS'');</script>","publicatie_start_datum":null,"publicatie_eind_datum":null,"thema_uuids":["72da5b74-def9-40c7-a34a-b7c42152b15f"]}'
+    headers:
+      Accept:
+      - application/json
+      Accept-Encoding:
+      - gzip, deflate
+      Accept-Language:
+      - nl
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '314'
+      Content-Type:
+      - application/json
+      User-Agent:
+      - OpenProductClient/0.1.0
+    method: POST
+    uri: http://localhost:8340/producttypen/api/v1/producttypen
+  response:
+    body:
+      string: '{"uuid":"8e853c8c-c64b-48d7-9321-5fe2d4633bed","uniforme_product_naam":null,"doelgroep":"interne_organisatie","themas":[{"uuid":"72da5b74-def9-40c7-a34a-b7c42152b15f","naam":"Baseline
+        thema","beschrijving":"","gepubliceerd":false,"aanmaak_datum":"2026-12-04T14:11:38.488868+01:00","update_datum":"2026-12-04T14:11:38.488901+01:00","hoofd_thema":null}],"locaties":[],"organisaties":[],"facetwaarden":[],"eigenaar":null,"contacten":[],"prijzen":[],"links":[],"acties":[],"bestanden":[],"naam":"Test
+        producttype","samenvatting":"Short summary with <script>alert(''XSS'');</script>","taal":"nl","externe_codes":[],"parameters":[],"verbruiksobject_schema":null,"dataobject_schema":null,"gepubliceerd":false,"publicatie_start_datum":null,"publicatie_eind_datum":null,"aanmaak_datum":"2026-12-04T18:25:03.187774+01:00","update_datum":"2026-12-04T18:25:03.187787+01:00","code":"TEST-PRODUCT-TYPE","toegestane_statussen":[],"subtypen":[],"keywords":[],"interne_opmerkingen":"","zaaktypen":[],"verzoektypen":[],"processen":[]}'
+    headers:
+      API-version:
+      - 1.8.0
+      Allow:
+      - GET, POST, HEAD, OPTIONS
+      Content-Language:
+      - nl
+      Content-Length:
+      - '1014'
+      Content-Security-Policy:
+      - 'base-uri ''self''; style-src ''self'' ''unsafe-inline'' fonts.googleapis.com;
+        worker-src ''self'' blob:; script-src ''self'' ''unsafe-inline''; frame-ancestors
+        ''none''; default-src ''self''; frame-src ''self''; img-src ''self'' data:
+        cdn.redoc.ly; form-action ''self''; object-src ''none''; font-src ''self''
+        fonts.gstatic.com'
+      Content-Type:
+      - application/json
+      Cross-Origin-Opener-Policy:
+      - same-origin
+      Referrer-Policy:
+      - same-origin
+      Vary:
+      - Accept-Language, origin
+      X-Content-Type-Options:
+      - nosniff
+      X-Frame-Options:
+      - DENY
+    status:
+      code: 201
+      message: Created
+- request:
+    body: '{"producttype_uuid":"8e853c8c-c64b-48d7-9321-5fe2d4633bed","actief_vanaf":"2026-12-04","prijsopties":[{"bedrag":"5.00","beschrijving":"Description
+      with <script>alert(''XSS'');</script>"}]}'
+    headers:
+      Accept:
+      - application/json
+      Accept-Encoding:
+      - gzip, deflate
+      Accept-Language:
+      - nl
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '186'
+      Content-Type:
+      - application/json
+      User-Agent:
+      - OpenProductClient/0.1.0
+    method: POST
+    uri: http://localhost:8340/producttypen/api/v1/prijzen
+  response:
+    body:
+      string: '{"uuid":"c61e4d87-f910-48aa-9ddb-d8e259b49d99","producttype_uuid":"8e853c8c-c64b-48d7-9321-5fe2d4633bed","prijsopties":[{"uuid":"5f4cf5c2-93f4-4e81-8025-1dc175b1e4f4","bedrag":"5.00","beschrijving":"Description
+        with <script>alert(''XSS'');</script>"}],"prijsregels":[],"actief_vanaf":"2026-12-04"}'
+    headers:
+      API-version:
+      - 1.8.0
+      Allow:
+      - GET, POST, HEAD, OPTIONS
+      Content-Language:
+      - nl
+      Content-Length:
+      - '295'
+      Content-Security-Policy:
+      - 'base-uri ''self''; style-src ''self'' ''unsafe-inline'' fonts.googleapis.com;
+        worker-src ''self'' blob:; script-src ''self'' ''unsafe-inline''; frame-ancestors
+        ''none''; default-src ''self''; frame-src ''self''; img-src ''self'' data:
+        cdn.redoc.ly; form-action ''self''; object-src ''none''; font-src ''self''
+        fonts.gstatic.com'
+      Content-Type:
+      - application/json
+      Cross-Origin-Opener-Policy:
+      - same-origin
+      Referrer-Policy:
+      - same-origin
+      Vary:
+      - Accept-Language, origin
+      X-Content-Type-Options:
+      - nosniff
+      X-Frame-Options:
+      - DENY
+    status:
+      code: 201
+      message: Created
+- request:
+    body: null
+    headers:
+      Accept:
+      - application/json
+      Accept-Encoding:
+      - gzip, deflate
+      Accept-Language:
+      - nl
+      Connection:
+      - keep-alive
+      User-Agent:
+      - OpenProductClient/0.1.0
+    method: GET
+    uri: http://localhost:8340/producttypen/api/v1/themas
+  response:
+    body:
+      string: '{"count":1,"next":null,"previous":null,"results":[{"uuid":"72da5b74-def9-40c7-a34a-b7c42152b15f","naam":"Baseline
+        thema","beschrijving":"","gepubliceerd":false,"aanmaak_datum":"2026-12-04T14:11:38.488868+01:00","update_datum":"2026-12-04T14:11:38.488901+01:00","hoofd_thema":null,"producttypen":[{"uuid":"8e853c8c-c64b-48d7-9321-5fe2d4633bed","code":"TEST-PRODUCT-TYPE","naam":"Test
+        producttype","keywords":[],"uniforme_product_naam":null,"toegestane_statussen":[],"gepubliceerd":false,"publicatie_start_datum":null,"publicatie_eind_datum":null,"aanmaak_datum":"2026-12-04T18:25:03.187774+01:00","update_datum":"2026-12-04T18:25:03.187787+01:00","taal":"nl"}]}]}'
+    headers:
+      API-version:
+      - 1.8.0
+      Allow:
+      - GET, POST, HEAD, OPTIONS
+      Content-Language:
+      - nl
+      Content-Length:
+      - '662'
+      Content-Security-Policy:
+      - 'base-uri ''self''; style-src ''self'' ''unsafe-inline'' fonts.googleapis.com;
+        worker-src ''self'' blob:; script-src ''self'' ''unsafe-inline''; frame-ancestors
+        ''none''; default-src ''self''; frame-src ''self''; img-src ''self'' data:
+        cdn.redoc.ly; form-action ''self''; object-src ''none''; font-src ''self''
+        fonts.gstatic.com'
+      Content-Type:
+      - application/json
+      Cross-Origin-Opener-Policy:
+      - same-origin
+      Referrer-Policy:
+      - same-origin
+      Vary:
+      - Accept-Language, origin
+      X-Content-Type-Options:
+      - nosniff
+      X-Frame-Options:
+      - DENY
+    status:
+      code: 200
+      message: OK
+- request:
+    body: '{"naam":"Test producttype","code":"TEST-PRODUCT-TYPE2","uniforme_product_naam":null,"doelgroep":"interne_organisatie","eigenaar":null,"samenvatting":"Short
+      summary with <script>alert(''XSS'');</script>","publicatie_start_datum":null,"publicatie_eind_datum":null,"thema_uuids":["72da5b74-def9-40c7-a34a-b7c42152b15f"]}'
+    headers:
+      Accept:
+      - application/json
+      Accept-Encoding:
+      - gzip, deflate
+      Accept-Language:
+      - nl
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '315'
+      Content-Type:
+      - application/json
+      User-Agent:
+      - OpenProductClient/0.1.0
+    method: POST
+    uri: http://localhost:8340/producttypen/api/v1/producttypen
+  response:
+    body:
+      string: '{"uuid":"751a7742-4571-4b0e-8906-327c6d193259","uniforme_product_naam":null,"doelgroep":"interne_organisatie","themas":[{"uuid":"72da5b74-def9-40c7-a34a-b7c42152b15f","naam":"Baseline
+        thema","beschrijving":"","gepubliceerd":false,"aanmaak_datum":"2026-12-04T14:11:38.488868+01:00","update_datum":"2026-12-04T14:11:38.488901+01:00","hoofd_thema":null}],"locaties":[],"organisaties":[],"facetwaarden":[],"eigenaar":null,"contacten":[],"prijzen":[],"links":[],"acties":[],"bestanden":[],"naam":"Test
+        producttype","samenvatting":"Short summary with <script>alert(''XSS'');</script>","taal":"nl","externe_codes":[],"parameters":[],"verbruiksobject_schema":null,"dataobject_schema":null,"gepubliceerd":false,"publicatie_start_datum":null,"publicatie_eind_datum":null,"aanmaak_datum":"2026-12-04T18:25:03.463211+01:00","update_datum":"2026-12-04T18:25:03.463238+01:00","code":"TEST-PRODUCT-TYPE2","toegestane_statussen":[],"subtypen":[],"keywords":[],"interne_opmerkingen":"","zaaktypen":[],"verzoektypen":[],"processen":[]}'
+    headers:
+      API-version:
+      - 1.8.0
+      Allow:
+      - GET, POST, HEAD, OPTIONS
+      Content-Language:
+      - nl
+      Content-Length:
+      - '1015'
+      Content-Security-Policy:
+      - 'base-uri ''self''; style-src ''self'' ''unsafe-inline'' fonts.googleapis.com;
+        worker-src ''self'' blob:; script-src ''self'' ''unsafe-inline''; frame-ancestors
+        ''none''; default-src ''self''; frame-src ''self''; img-src ''self'' data:
+        cdn.redoc.ly; form-action ''self''; object-src ''none''; font-src ''self''
+        fonts.gstatic.com'
+      Content-Type:
+      - application/json
+      Cross-Origin-Opener-Policy:
+      - same-origin
+      Referrer-Policy:
+      - same-origin
+      Vary:
+      - Accept-Language, origin
+      X-Content-Type-Options:
+      - nosniff
+      X-Frame-Options:
+      - DENY
+    status:
+      code: 201
+      message: Created
+- request:
+    body: null
+    headers:
+      Accept:
+      - application/json
+      Accept-Encoding:
+      - gzip, deflate
+      Accept-Language:
+      - nl
+      Connection:
+      - keep-alive
+      User-Agent:
+      - OpenProductClient/0.1.0
+    method: GET
+    uri: http://localhost:8340/producttypen/api/v1/prijzen?producttype__uuid=8e853c8c-c64b-48d7-9321-5fe2d4633bed
+  response:
+    body:
+      string: '{"count":1,"next":null,"previous":null,"results":[{"uuid":"c61e4d87-f910-48aa-9ddb-d8e259b49d99","producttype_uuid":"8e853c8c-c64b-48d7-9321-5fe2d4633bed","prijsopties":[{"uuid":"5f4cf5c2-93f4-4e81-8025-1dc175b1e4f4","bedrag":"5.00","beschrijving":"Description
+        with <script>alert(''XSS'');</script>"}],"prijsregels":[],"actief_vanaf":"2026-12-04"}]}'
+    headers:
+      API-version:
+      - 1.8.0
+      Allow:
+      - GET, POST, HEAD, OPTIONS
+      Content-Language:
+      - nl
+      Content-Length:
+      - '347'
+      Content-Security-Policy:
+      - 'base-uri ''self''; style-src ''self'' ''unsafe-inline'' fonts.googleapis.com;
+        worker-src ''self'' blob:; script-src ''self'' ''unsafe-inline''; frame-ancestors
+        ''none''; default-src ''self''; frame-src ''self''; img-src ''self'' data:
+        cdn.redoc.ly; form-action ''self''; object-src ''none''; font-src ''self''
+        fonts.gstatic.com'
+      Content-Type:
+      - application/json
+      Cross-Origin-Opener-Policy:
+      - same-origin
+      Referrer-Policy:
+      - same-origin
+      Vary:
+      - Accept-Language, origin
+      X-Content-Type-Options:
+      - nosniff
+      X-Frame-Options:
+      - DENY
+    status:
+      code: 200
+      message: OK
+- request:
+    body: null
+    headers:
+      Accept:
+      - application/json
+      Accept-Encoding:
+      - gzip, deflate
+      Accept-Language:
+      - nl
+      Connection:
+      - keep-alive
+      User-Agent:
+      - OpenProductClient/0.1.0
+    method: GET
+    uri: http://localhost:8340/producttypen/api/v1/prijzen?producttype__uuid=751a7742-4571-4b0e-8906-327c6d193259
+  response:
+    body:
+      string: '{"count":0,"next":null,"previous":null,"results":[]}'
+    headers:
+      API-version:
+      - 1.8.0
+      Allow:
+      - GET, POST, HEAD, OPTIONS
+      Content-Language:
+      - nl
+      Content-Length:
+      - '52'
+      Content-Security-Policy:
+      - 'base-uri ''self''; style-src ''self'' ''unsafe-inline'' fonts.googleapis.com;
+        worker-src ''self'' blob:; script-src ''self'' ''unsafe-inline''; frame-ancestors
+        ''none''; default-src ''self''; frame-src ''self''; img-src ''self'' data:
+        cdn.redoc.ly; form-action ''self''; object-src ''none''; font-src ''self''
+        fonts.gstatic.com'
+      Content-Type:
+      - application/json
+      Cross-Origin-Opener-Policy:
+      - same-origin
+      Referrer-Policy:
+      - same-origin
+      Vary:
+      - Accept-Language, origin
+      X-Content-Type-Options:
+      - nosniff
+      X-Frame-Options:
+      - DENY
+    status:
+      code: 200
+      message: OK
+version: 1

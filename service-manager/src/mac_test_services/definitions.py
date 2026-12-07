@@ -12,7 +12,7 @@ from typing import TYPE_CHECKING
 
 from requests.auth import AuthBase
 
-from .auth import TokenAuth, ZGWAuth
+from maykin_api_clients.core import TokenAuth, ZGWAuth
 
 if TYPE_CHECKING:
     from .handle import ServiceHandle
