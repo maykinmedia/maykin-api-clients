@@ -24,7 +24,7 @@ class BaseActie(BaseSchemaStruct):
     url: str
     # should be DMNMapping | ApiOrFormMapping | None = None, but msgspec does not
     # support TypedDict unions
-    mapping: msgspec.Raw
+    mapping: msgspec.Raw | None
     method: Literal["", "post", "get"] | UnsetType = UNSET
 
 

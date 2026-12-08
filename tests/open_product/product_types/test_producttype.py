@@ -9,6 +9,7 @@ from maykin_api_clients.contrib.open_product import (
     ProductTypeParams,
     ProductTypeUpdate,
 )
+from maykin_api_clients.core.exceptions import ClientResourceNotFoundError
 
 from ..helpers import _create_content_label_in_admin, _create_producttype
 
@@ -51,6 +52,14 @@ def test_retrieve_product_type(
     product_type = op_client.ProductType.retrieve(uuid=producttype_uuids[0])
 
     assert product_type.code == "PARKVER"
+
+
+@pytest.mark.vcr
+def test_missing_product_type(op_client: OpenProductClient):
+    with pytest.raises(ClientResourceNotFoundError):
+        op_client.ProductType.retrieve(
+            uuid=UUID("cbbae448-42fb-4046-bd38-465563b6527d")
+        )
 
 
 @pytest.mark.vcr
