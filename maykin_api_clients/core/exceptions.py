@@ -29,3 +29,13 @@ class ClientResponseError(ClientError):
     These are semantic errors that should usually be handled by the projects using the
     clients, different from the IO-errors that are HTTP-transport related.
     """
+
+
+# TODO
+# remove/refactor this when all the exceptions are properly handled/implemented
+class ClientResourceNotFoundError(ClientError):
+    """
+    Error encountered produced by the API server.
+
+    This is a simple error for missing resources.
+    """

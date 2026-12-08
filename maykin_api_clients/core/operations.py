@@ -22,7 +22,7 @@ import requests
 from ape_pie import EndpointMethod, URLPath, endpoint
 from requests import Response
 
-from .exceptions import ClientResponseError
+from .exceptions import ClientResourceNotFoundError, ClientResponseError
 from .resources import BaseResource
 
 if TYPE_CHECKING:
@@ -45,6 +45,10 @@ def process_response[T](response: Response, into: type[T]) -> T:
 
     # for now: assume no errors :)
     # response.raise_for_status()
+
+    # resource is missing
+    if response.status_code == 404:
+        raise ClientResourceNotFoundError("Resource not found")
 
     # response does not have content
     if response.status_code in (204, 205, 304):
