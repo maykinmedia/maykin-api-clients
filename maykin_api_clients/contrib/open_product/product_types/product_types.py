@@ -18,7 +18,6 @@ from maykin_api_clients.core import (
 
 from ..common import PaginatedResponseBody, PaginationParams
 from ..typing import URN, ProductTypeAllowedStates
-from .actions import BaseActie
 from .attachments import BaseBestand
 from .contacts import Contact
 from .links import BaseLink
@@ -55,10 +54,6 @@ class NestedPrijs(BasePrijs):
 
 
 class NestedLink(BaseLink):
-    pass
-
-
-class NestedActie(BaseActie):
     pass
 
 
@@ -138,7 +133,6 @@ class ProductType(ProductTypeBase):
     contacten: Sequence[NestedContact]
     prijzen: Sequence[NestedPrijs]
     links: Sequence[NestedLink]
-    acties: Sequence[NestedActie]
     bestanden: Sequence[NestedBestand]
     taal: str
     verbruiksobject_schema: ObjectSchema | None
