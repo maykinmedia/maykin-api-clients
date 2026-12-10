@@ -1,7 +1,7 @@
 from collections.abc import Mapping, Sequence
 from datetime import UTC, date, datetime, timedelta, timezone
 from decimal import Decimal
-from enum import StrEnum
+from enum import Enum, IntEnum, StrEnum
 from typing import Annotated, Literal
 from uuid import UUID
 
@@ -26,6 +26,17 @@ class Colour(StrEnum):
     GREEN = "green"
 
 
+class Mode(IntEnum):
+    ON = 1
+    OFF = 0
+
+
+class MixedEnum(Enum):
+    BOOL = True
+    NUMBER = 4
+    STRING = "sixseven"
+
+
 class ScalarParams(BaseQueryParams):
     text: str | UnsetType = UNSET
     number: int | UnsetType = UNSET
@@ -36,6 +47,8 @@ class ScalarParams(BaseQueryParams):
     moment: datetime | UnsetType = UNSET
     uuid: UUID | UnsetType = UNSET
     colour: Colour | UnsetType = UNSET
+    mode: Mode | UnsetType = UNSET
+    mixed: MixedEnum | UnsetType = UNSET
     choice: Literal["a", "b"] | UnsetType = UNSET
 
 
@@ -81,6 +94,8 @@ def test_scalars_serialize_to_strings():
         moment=datetime(2026, 12, 7, 10, 30, tzinfo=CET),
         uuid=UUID("05442685-15d4-49a6-abd9-2ed0a4bbe73e"),
         colour=Colour.GREEN,
+        mode=Mode.ON,
+        mixed=MixedEnum.BOOL,
         choice="b",
     )
 
@@ -94,8 +109,50 @@ def test_scalars_serialize_to_strings():
         ("moment", "2026-12-07T10:30:00+01:00"),
         ("uuid", "05442685-15d4-49a6-abd9-2ed0a4bbe73e"),
         ("colour", "green"),
+        ("mode", "1"),
+        ("mixed", "true"),
         ("choice", "b"),
     ]
+
+
+@pytest.mark.parametrize(
+    "value, expected",
+    [
+        (Decimal("Inf"), "Infinity"),
+        (Decimal("1e25"), "1E+25"),
+        (Decimal("NaN"), "NaN"),
+    ],
+)
+def test_decimal_with_odd_values_serializes_to_string(value: Decimal, expected: str):
+    params = ScalarParams(amount=value)
+
+    serialized_value = as_params(params)[0][1]
+
+    assert serialized_value == expected
+
+
+def test_small_floats_serialize_to_string():
+    params = ScalarParams(fraction=0.0000000000000000000000001)
+
+    serialized_value = as_params(params)[0][1]
+
+    assert serialized_value == "1e-25"
+
+
+@pytest.mark.parametrize(
+    "value, expected",
+    [
+        (MixedEnum.BOOL, "true"),
+        (MixedEnum.NUMBER, "4"),
+        (MixedEnum.STRING, "sixseven"),
+    ],
+)
+def test_mixed_enum_types_serialize_to_string(value: MixedEnum, expected: str):
+    params = ScalarParams(mixed=value)
+
+    serialized_value = as_params(params)[0][1]
+
+    assert serialized_value == expected
 
 
 def test_true_serializes_lowercase():

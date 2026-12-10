@@ -23,6 +23,7 @@ from typing import (
     Union,
     get_args,
     get_origin,
+    overload,
 )
 from uuid import UUID
 
@@ -315,12 +316,38 @@ def _check_query_param_value_constraints(
                 continue
 
 
-def _encode_scalar(value: ScalarQueryParamValue) -> str:
+type BuiltinValueType = str | int | bool | float | Sequence
+"""
+The subset of types expected to come out of ``msgpsec.to_builtins``.
+
+``to_builtins`` is typed as returning ``Any``, but in practice with our subset of value
+types for query parameters, we expect the output to be restricted to this type union.
+
+Note that the ``Sequence`` type should contain only scalar elements itself, but at
+runtime ``isinstance`` does not support subscripted generic types.
+"""
+
+
+def _assert_builtin_value_type(value: object) -> None:
+    """
+    Assert the
+    """
+    assert isinstance(value, BuiltinValueType.__value__)
+
+
+def _encode_scalar(value: BuiltinValueType) -> str:
+    _assert_builtin_value_type(value)
     match value:
         case bool():
             return "true" if value else "false"
         case _:
             return str(value)
+
+
+@overload
+def as_params(params: None) -> None: ...
+@overload
+def as_params(params: BaseQueryParams) -> QueryParams: ...
 
 
 def as_params(params: BaseQueryParams | None) -> QueryParams | None:
@@ -351,6 +378,7 @@ def as_params(params: BaseQueryParams | None) -> QueryParams | None:
         # is nothing to serialize
         if (value := builtins.get(field.encode_name)) is None:
             continue
+        _assert_builtin_value_type(value)
 
         # enforce constraints on the values of query params
         source_value: ScalarQueryParamValue | Collection[ScalarQueryParamValue] = (
