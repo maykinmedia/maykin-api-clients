@@ -1,0 +1,45 @@
+from maykin_api_clients.core import (
+    UNSET,
+    BaseResource,
+    UnsetType,
+    as_json,
+    operation,
+)
+
+from ..common import ZGWSchemaStruct
+from ..typing import URL
+from .typing import Richting
+
+
+class ZaakTypeInformatieObjectType(ZGWSchemaStruct):
+    url: str
+    zaaktype: str
+    zaaktype_identificatie: str
+    informatieobjecttype: str
+    volgnummer: int
+    richting: Richting
+    statustype: str | None = None
+    catalogus: str
+
+
+class ZaakTypeInformatieObjectTypeCreate(ZGWSchemaStruct):
+    zaaktype: URL
+    informatieobjecttype: URL
+    volgnummer: int
+    richting: Richting
+    statustype: URL | None | UnsetType = UNSET
+
+
+ZAAKTYPE_INFORMATIEOBJECTTYPE_LIST = "zaaktype-informatieobjecttypen"
+
+
+class ZaakTypeInformatieObjectTypeResource(BaseResource):
+    @operation(ZAAKTYPE_INFORMATIEOBJECTTYPE_LIST)
+    def create(self, _url_path: str, *, payload: ZaakTypeInformatieObjectTypeCreate):
+        """
+        Both the case type and the document type must be in the same catalogus.
+        """
+        return (
+            self.http_client.post(_url_path, json=as_json(payload)),
+            ZaakTypeInformatieObjectType,
+        )
