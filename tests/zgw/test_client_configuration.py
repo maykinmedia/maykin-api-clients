@@ -1,7 +1,11 @@
+import jwt
+
 from maykin_api_clients.contrib.zgw.client import ZGWClient
 from maykin_api_clients.core import TokenAuth, ZGWAuth
 
 BASE_URL = "http://example.com/zaken/api/v1/"
+# long enough for HS256, see RFC 7518 section 3.2
+SECRET = "a-secret-of-at-least-32-bytes-long"
 
 
 def test_default_user_agent():
@@ -36,6 +40,30 @@ def test_client_id_and_secret_set_zgw_auth():
 
     assert isinstance(client.auth, ZGWAuth)
     assert client.auth.client_id == "client-id"
+
+
+def test_user_goes_into_the_jwt():
+    client = ZGWClient(
+        BASE_URL,
+        client_id="client-id",
+        secret=SECRET,
+        user_id="employee-1",
+        user_representation="Jane Doe",
+    )
+
+    assert isinstance(client.auth, ZGWAuth)
+    claims = jwt.decode(client.auth.generate_jwt(), SECRET, algorithms=["HS256"])
+    assert claims["user_id"] == "employee-1"
+    assert claims["user_representation"] == "Jane Doe"
+
+
+def test_jwt_is_not_attributed_to_the_tests_by_default():
+    client = ZGWClient(BASE_URL, client_id="client-id", secret=SECRET)
+
+    assert isinstance(client.auth, ZGWAuth)
+    claims = jwt.decode(client.auth.generate_jwt(), SECRET, algorithms=["HS256"])
+    assert claims["user_id"] == ""
+    assert claims["user_representation"] == ""
 
 
 def test_explicit_auth_wins():
