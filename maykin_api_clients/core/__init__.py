@@ -8,18 +8,22 @@ Keep API-specific code out of this package - instead create a subpackage in
 from .auth import TokenAuth, ZGWAuth
 from .client import BaseClient
 from .exceptions import ClientError, ClientIOError, ClientResponseError
-from .operations import as_json, as_params, operation
+from .operations import as_json, operation
+from .query_params import ArrayStyle, BaseQueryParams, QueryParams, as_params
 from .resources import BaseResource
 from .structs import UNSET, BaseSchemaStruct, UnsetType
 
 __all__ = [
     "UNSET",
+    "ArrayStyle",
     "BaseClient",
+    "BaseQueryParams",
     "BaseResource",
     "BaseSchemaStruct",
     "ClientError",
     "ClientIOError",
     "ClientResponseError",
+    "QueryParams",
     "TokenAuth",
     "UnsetType",
     "ZGWAuth",
