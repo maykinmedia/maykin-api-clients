@@ -16,7 +16,11 @@ from maykin_api_clients.core import (
     operation,
 )
 
-from ..common import PaginatedResponseBody, PaginationParams
+from ..common import (
+    OpenProductQueryParams,
+    PaginatedResponseBody,
+    PaginationParams,
+)
 from ..typing import URN, ProductTypeAllowedStates
 from .attachments import BaseBestand
 from .contacts import Contact
@@ -195,7 +199,7 @@ class ProductTypeParams(PaginationParams):
     toegestane_statussen: Sequence[ProductTypeAllowedStates] | UnsetType = UNSET
 
 
-class ContentParams(BaseSchemaStruct):
+class ContentParams(OpenProductQueryParams):
     exclude_labels: Sequence[str] | UnsetType = UNSET
     labels: Sequence[str] | UnsetType = UNSET
 
