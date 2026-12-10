@@ -92,9 +92,9 @@ This works well for (optional) query parameters, for example:
 
 .. code-block:: python
 
-    class QueryParams(BaseSchema):
+    class QueryParams(BaseQueryParams, rename="camel"):
         optional_param_1: str | UnsetType = UNSET
-        page_number: int | UnsetStype = UNSET
+        page_number: int | UnsetType = UNSET
 
 
     my_params = QueryParams(page_number=3)
@@ -103,13 +103,10 @@ will serialize to:
 
 .. code-block:: python
 
-    {
-        "pageNumber": 3,
-    }
+    [("pageNumber", "3")]
 
-As you can see, because the params definition inherits from the camel-case rename
-base schema, the keys are converted as well, and the ``optionalParam1`` is not present
-at all.
+As you can see, the keys are converted to camel case, and the ``optionalParam1`` is not
+present at all.
 
 The other way around will of course work too:
 
@@ -151,12 +148,77 @@ Defining query parameter types
 Usage
 -----
 
-For query parameters, use :func:`maykin_api_clients.core.as_params` to serialize the
-data into something that can be passed to requests' ``params`` argument. Note that query
-parameter values should be strings, integers, floats or iterables thereof.
+Query parameters are modelled as structs inheriting from
+:class:`maykin_api_clients.core.BaseQueryParams`. Use
+:func:`maykin_api_clients.core.as_params` to serialize them into the ``(name, value)``
+pairs that requests' ``params`` argument accepts:
 
-.. todo:: figure out if we should support non-primitives and make ``as_params`` encode
-   these to strings. Check what requests does with a datetime, for example.
+.. code-block:: python
+
+    class TodoParams(BaseQueryParams):
+        done: bool | UnsetType = UNSET
+        created__gte: datetime | UnsetType = UNSET
+        tags: Sequence[str] | UnsetType = UNSET
+
+
+    class TodoResource(BaseResource):
+        @operation("todos")
+        def list(self, _url_path: str, *, params: TodoParams | None = None):
+            return (
+                self.http_client.get(_url_path, params=as_params(params)),
+                Sequence[ToDo],
+            )
+
+Values are serialized as follows:
+
+* ``UNSET`` values and empty sequences are omitted.
+* booleans become ``true`` and ``false``.
+* dates and datetimes are formatted according to RFC 3339. Datetimes must be
+  timezone-aware - naive datetimes raise a ``ValueError``.
+* UUIDs, decimals, enums and literals become their string value.
+
+Query parameters must be flat. Fields may only be scalars (``str``, ``int``, ``float``,
+``bool``, ``date``, ``datetime``, ``UUID``, ``Decimal``, enums and literals), unions of
+those, or sequences of scalars. Anything else, like nested structs, mappings, nested
+sequences or ``None``, raises a ``TypeError`` when the class is defined.
+
+Sequence values
+---------------
+
+How sequences are put in the query string differs between APIs. It's the counterpart
+of the ``style`` and ``explode`` properties of query parameters in OpenAPI 3.x,
+expressed with :class:`maykin_api_clients.core.ArrayStyle`:
+
+=========================  ===================  ===============================
+``ArrayStyle``             Query string         OpenAPI
+=========================  ===================  ===============================
+``REPEAT`` (default)       ``?tags=a&tags=b``   ``form``, ``explode: true``
+``COMMA``                  ``?tags=a,b``        ``form``, ``explode: false``
+``SPACE``                  ``?tags=a%20b``      ``spaceDelimited``
+``PIPE``                   ``?tags=a|b``        ``pipeDelimited``
+=========================  ===================  ===============================
+
+Set the style once for an API in a base class with the ``array_style`` class keyword
+argument, it's inherited by subclasses. Override it for a single field with an
+annotation:
+
+.. code-block:: python
+
+    from typing import Annotated
+
+    from maykin_api_clients.core import ArrayStyle
+
+
+    class ApiQueryParams(BaseQueryParams, array_style=ArrayStyle.COMMA):
+        pass
+
+
+    class TodoParams(ApiQueryParams):
+        uuid__in: Sequence[UUID] | UnsetType = UNSET  # ?uuid__in=a,b
+        tags: Annotated[Sequence[str], ArrayStyle.REPEAT] | UnsetType = UNSET
+
+With a delimited style, a value containing the delimiter raises a ``ValueError``, since
+it can't be serialized unambiguously.
 
 Mutually exclusive parameter combinations
 -----------------------------------------
@@ -171,7 +233,7 @@ parameters optional:
 
 .. code-block:: python
 
-    class QueryParams(BaseSchemaStruct):
+    class QueryParams(BaseQueryParams):
         identifier: str | UnsetType = UNSET
         slug: str | UnsetType = UNSET
         version: int | UnsetType = UNSET
@@ -184,11 +246,11 @@ In this case, it would be better to explicitly model the valid combinations:
 
 .. code-block:: python
 
-    class QueryParamsOption1(BaseSchemaStruct):
+    class QueryParamsOption1(BaseQueryParams):
         identifier: str
 
 
-    class QueryParamsOption2(BaseSchemaStruct):
+    class QueryParamsOption2(BaseQueryParams):
         slug: str
         version: int
 
