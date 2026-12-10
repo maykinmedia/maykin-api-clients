@@ -4,6 +4,15 @@ from requests.utils import default_user_agent
 from maykin_api_clients.core import BaseClient, ZGWAuth
 
 from .__version__ import __version__
+from .catalogi import (
+    CatalogusResource,
+    InformatieObjectTypeResource,
+    ResultaatTypeResource,
+    RolTypeResource,
+    StatusTypeResource,
+    ZaakTypeInformatieObjectTypeResource,
+    ZaakTypeResource,
+)
 
 _requests_default_user_agent = default_user_agent()
 
@@ -34,3 +43,13 @@ class ZGWClient(BaseClient):
             self.headers["User-Agent"] = f"{type(self).__name__}/{__version__}"
         if client_id and secret and not self.auth:
             self.auth = ZGWAuth(client_id=client_id, secret=secret)
+
+
+class CatalogiClient(ZGWClient):
+    Catalogus = CatalogusResource()
+    ZaakType = ZaakTypeResource()
+    InformatieObjectType = InformatieObjectTypeResource()
+    StatusType = StatusTypeResource()
+    RolType = RolTypeResource()
+    ResultaatType = ResultaatTypeResource()
+    ZaakTypeInformatieObjectType = ZaakTypeInformatieObjectTypeResource()
