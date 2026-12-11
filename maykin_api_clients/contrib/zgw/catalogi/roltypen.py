@@ -20,12 +20,12 @@ from .typing import ConceptStatus
 
 
 class RolType(ZGWSchemaStruct):
-    url: str
-    zaaktype: str
+    url: URL
+    zaaktype: URL
     zaaktype_identificatie: str
     omschrijving: str
     omschrijving_generiek: RolOmschrijvingGeneriek
-    catalogus: str
+    catalogus: URL
     begin_geldigheid: date | None = None
     einde_geldigheid: date | None = None
     begin_object: date | None

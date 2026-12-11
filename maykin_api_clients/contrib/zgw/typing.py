@@ -7,7 +7,7 @@ from typing import Annotated, Literal
 
 import msgspec
 
-type URL = Annotated[str, msgspec.Meta(pattern=r"^https?://")]
+type URL = Annotated[str, msgspec.Meta(min_length=1, max_length=1000)]
 
 type Vertrouwelijkheidaanduiding = Literal[
     "openbaar",

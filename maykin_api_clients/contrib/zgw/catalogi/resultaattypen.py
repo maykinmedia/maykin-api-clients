@@ -46,13 +46,13 @@ class BrondatumArchiefprocedure(ZGWSchemaStruct):
 
 
 class ResultaatType(ZGWSchemaStruct):
-    url: str
-    zaaktype: str
+    url: URL
+    zaaktype: URL
     zaaktype_identificatie: str
     omschrijving: str
-    resultaattypeomschrijving: str
+    resultaattypeomschrijving: URL
     omschrijving_generiek: str
-    selectielijstklasse: str
+    selectielijstklasse: URL
     toelichting: str = ""
     archiefnominatie: Archiefnominatie | Literal[""] = ""
     archiefactietermijn: str | None = None  # ISO 8601 duration, see #35
@@ -60,10 +60,10 @@ class ResultaatType(ZGWSchemaStruct):
     procesobjectaard: str = ""
     indicatie_specifiek: bool | None = None
     procestermijn: str | None = None  # ISO 8601 duration, see #35
-    catalogus: str
-    besluittypen: Sequence[str] = ()
+    catalogus: URL
+    besluittypen: Sequence[URL] = ()
     besluittype_omschrijving: Sequence[str]
-    informatieobjecttypen: Sequence[str] = ()
+    informatieobjecttypen: Sequence[URL] = ()
     informatieobjecttype_omschrijving: Sequence[str]
     begin_geldigheid: date | None = None
     einde_geldigheid: date | None = None

@@ -33,11 +33,11 @@ class CheckListItem(ZGWSchemaStruct):
 
 
 class StatusType(ZGWSchemaStruct):
-    url: str
+    url: URL
     omschrijving: str
     omschrijving_generiek: str = ""
     statustekst: str = ""
-    zaaktype: str
+    zaaktype: URL
     zaaktype_identificatie: str
     volgnummer: int
     is_eindstatus: bool
@@ -45,9 +45,9 @@ class StatusType(ZGWSchemaStruct):
     doorlooptijd: str | None = None  # ISO 8601 duration, see #35
     toelichting: str | None = None
     checklistitem_statustype: Sequence[CheckListItem] = ()
-    catalogus: str
-    eigenschappen: Sequence[str]
-    zaakobjecttypen: Sequence[str]
+    catalogus: URL
+    eigenschappen: Sequence[URL]
+    zaakobjecttypen: Sequence[URL]
     begin_geldigheid: date | None = None
     einde_geldigheid: date | None = None
     begin_object: date | None

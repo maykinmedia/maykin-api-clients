@@ -31,19 +31,19 @@ class ReferentieProces(ZGWSchemaStruct):
 
 
 class ZaakTypenRelatie(ZGWSchemaStruct):
-    zaaktype: str
+    zaaktype: URL
     aard_relatie: Literal["vervolg", "bijdrage", "onderwerp"]
     toelichting: str = ""
 
 
 class BronCatalogus(ZGWSchemaStruct):
-    url: str
+    url: str  # "" when not imported from another catalogue
     domein: str
     rsin: str
 
 
 class BronZaakType(ZGWSchemaStruct):
-    url: str
+    url: str  # "" when not imported from another catalogue
     identificatie: str
     omschrijving: str
 
@@ -54,7 +54,7 @@ class BronZaakType(ZGWSchemaStruct):
 
 
 class ZaakType(ZGWSchemaStruct):
-    url: str
+    url: URL
     identificatie: str = ""
     omschrijving: str
     omschrijving_generiek: str = ""
@@ -75,7 +75,7 @@ class ZaakType(ZGWSchemaStruct):
     publicatie_indicatie: bool
     publicatietekst: str = ""
     verantwoordingsrelatie: Sequence[str] = ()
-    producten_of_diensten: Sequence[str]
+    producten_of_diensten: Sequence[URL]
     selectielijst_procestype: str = ""
     referentieproces: ReferentieProces
     concept: bool
@@ -87,16 +87,16 @@ class ZaakType(ZGWSchemaStruct):
     versiedatum: date
     begin_object: date | None
     einde_object: date | None
-    catalogus: str
-    statustypen: Sequence[str]
-    resultaattypen: Sequence[str]
-    eigenschappen: Sequence[str]
-    informatieobjecttypen: Sequence[str]
-    roltypen: Sequence[str]
-    besluittypen: Sequence[str]
-    deelzaaktypen: Sequence[str] = ()
+    catalogus: URL
+    statustypen: Sequence[URL]
+    resultaattypen: Sequence[URL]
+    eigenschappen: Sequence[URL]
+    informatieobjecttypen: Sequence[URL]
+    roltypen: Sequence[URL]
+    besluittypen: Sequence[URL]
+    deelzaaktypen: Sequence[URL] = ()
     gerelateerde_zaaktypen: Sequence[ZaakTypenRelatie]
-    zaakobjecttypen: Sequence[str]
+    zaakobjecttypen: Sequence[URL]
 
 
 class ZaakTypeCreate(ZGWSchemaStruct):
@@ -118,7 +118,7 @@ class ZaakTypeCreate(ZGWSchemaStruct):
     begin_geldigheid: date
     versiedatum: date
     producten_of_diensten: Sequence[URL] = msgspec.field(default_factory=list)
-    besluittypen: Sequence[str] = msgspec.field(default_factory=list)
+    besluittypen: Sequence[URL] = msgspec.field(default_factory=list)
     gerelateerde_zaaktypen: Sequence[ZaakTypenRelatie] = msgspec.field(
         default_factory=list
     )

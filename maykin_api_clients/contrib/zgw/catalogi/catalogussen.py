@@ -12,6 +12,7 @@ from maykin_api_clients.core import (
 )
 
 from ..common import PaginatedResponseBody, PaginationParams, ZGWSchemaStruct
+from ..typing import URL
 
 #
 # Structs
@@ -19,15 +20,15 @@ from ..common import PaginatedResponseBody, PaginationParams, ZGWSchemaStruct
 
 
 class Catalogus(ZGWSchemaStruct):
-    url: str
+    url: URL
     domein: str
     rsin: str
     contactpersoon_beheer_naam: str
     contactpersoon_beheer_telefoonnummer: str = ""
     contactpersoon_beheer_emailadres: str = ""
-    zaaktypen: Sequence[str]
-    besluittypen: Sequence[str]
-    informatieobjecttypen: Sequence[str]
+    zaaktypen: Sequence[URL]
+    besluittypen: Sequence[URL]
+    informatieobjecttypen: Sequence[URL]
     naam: str = ""
     versie: str = ""
     begindatum_versie: date | None = None

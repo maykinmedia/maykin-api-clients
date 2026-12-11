@@ -34,18 +34,18 @@ class InformatieObjectTypeOmschrijvingGeneriek(ZGWSchemaStruct):
 
 
 class InformatieObjectType(ZGWSchemaStruct):
-    url: str
-    catalogus: str
+    url: URL
+    catalogus: URL
     omschrijving: str
     vertrouwelijkheidaanduiding: Vertrouwelijkheidaanduiding
     begin_geldigheid: date
     einde_geldigheid: date | None = None
     concept: bool
-    besluittypen: Sequence[str]
+    besluittypen: Sequence[URL]
     informatieobjectcategorie: str
     trefwoord: Sequence[str] = ()
     omschrijving_generiek: InformatieObjectTypeOmschrijvingGeneriek | None = None
-    zaaktypen: Sequence[str]
+    zaaktypen: Sequence[URL]
     begin_object: date | None
     einde_object: date | None
 

@@ -19,14 +19,14 @@ type Richting = Literal["inkomend", "intern", "uitgaand"]
 
 
 class ZaakTypeInformatieObjectType(ZGWSchemaStruct):
-    url: str
-    zaaktype: str
+    url: URL
+    zaaktype: URL
     zaaktype_identificatie: str
-    informatieobjecttype: str
+    informatieobjecttype: URL
     volgnummer: int
     richting: Richting
-    statustype: str | None = None
-    catalogus: str
+    statustype: URL | None = None
+    catalogus: URL
 
 
 class ZaakTypeInformatieObjectTypeCreate(ZGWSchemaStruct):
