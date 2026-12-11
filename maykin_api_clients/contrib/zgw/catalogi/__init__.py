@@ -42,7 +42,7 @@ from .zaaktype_informatieobjecttypen import (
 )
 from .zaaktypen import (
     BronCatalogus,
-    BronZaaktype,
+    BronZaakType,
     ReferentieProces,
     ZaakType,
     ZaakTypeCreate,
@@ -53,7 +53,7 @@ from .zaaktypen import (
 
 __all__ = [
     "BronCatalogus",
-    "BronZaaktype",
+    "BronZaakType",
     "BrondatumArchiefprocedure",
     "Catalogus",
     "CatalogusCreate",

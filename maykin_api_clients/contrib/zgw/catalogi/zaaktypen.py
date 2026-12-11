@@ -44,7 +44,7 @@ class BronCatalogus(ZGWSchemaStruct):
     rsin: str
 
 
-class BronZaaktype(ZGWSchemaStruct):
+class BronZaakType(ZGWSchemaStruct):
     url: str
     identificatie: str
     omschrijving: str
@@ -83,7 +83,7 @@ class ZaakType(ZGWSchemaStruct):
     concept: bool
     verantwoordelijke: str
     broncatalogus: BronCatalogus | None = None
-    bronzaaktype: BronZaaktype | None = None
+    bronzaaktype: BronZaakType | None = None
     begin_geldigheid: date
     einde_geldigheid: date | None = None
     versiedatum: date
