@@ -15,7 +15,7 @@ from maykin_api_clients.core import (
 )
 
 from ..common import PaginatedResponseBody, PaginationParams, ZGWSchemaStruct
-from ..typing import URL, Vertrouwelijkheidaanduiding
+from ..typing import URL, URLOrEmpty, Vertrouwelijkheidaanduiding
 from .typing import ConceptStatus
 
 type IndicatieInternOfExtern = Literal["intern", "extern"]
@@ -27,20 +27,17 @@ type IndicatieInternOfExtern = Literal["intern", "extern"]
 
 class ReferentieProces(ZGWSchemaStruct):
     naam: Annotated[str, msgspec.Meta(max_length=80)]
-    link: Annotated[str, msgspec.Meta(max_length=200)] = ""
+    link: URLOrEmpty = ""
 
 
 class ZaakTypenRelatie(ZGWSchemaStruct):
-    zaaktype: Annotated[str, msgspec.Meta(max_length=200)]
+    zaaktype: URLOrEmpty
     aard_relatie: Literal["vervolg", "bijdrage", "onderwerp"]
     toelichting: Annotated[str, msgspec.Meta(max_length=255)] = ""
 
 
 class BronCatalogus(ZGWSchemaStruct):
-    url: Annotated[str, msgspec.Meta(max_length=200)]
-    """
-    ``""`` when the case type was not imported from another catalogue.
-    """
+    url: URLOrEmpty
     domein: Annotated[str, msgspec.Meta(max_length=5)]
     rsin: Annotated[str, msgspec.Meta(max_length=9)]
     """
@@ -50,10 +47,7 @@ class BronCatalogus(ZGWSchemaStruct):
 
 
 class BronZaakType(ZGWSchemaStruct):
-    url: Annotated[str, msgspec.Meta(max_length=200)]
-    """
-    ``""`` when the case type was not imported from another catalogue.
-    """
+    url: URLOrEmpty
     identificatie: Annotated[str, msgspec.Meta(max_length=50)]
     omschrijving: Annotated[str, msgspec.Meta(max_length=80)]
 
@@ -86,7 +80,7 @@ class ZaakType(ZGWSchemaStruct):
     publicatietekst: str = ""
     verantwoordingsrelatie: Sequence[Annotated[str, msgspec.Meta(max_length=40)]] = ()
     producten_of_diensten: Sequence[URL]
-    selectielijst_procestype: Annotated[str, msgspec.Meta(max_length=200)] = ""
+    selectielijst_procestype: URLOrEmpty = ""
     referentieproces: ReferentieProces
     concept: bool
     verantwoordelijke: Annotated[str, msgspec.Meta(max_length=50)]
@@ -146,9 +140,7 @@ class ZaakTypeCreate(ZGWSchemaStruct):
     verantwoordingsrelatie: (
         Sequence[Annotated[str, msgspec.Meta(max_length=40)]] | UnsetType
     ) = UNSET
-    selectielijst_procestype: (
-        Annotated[str, msgspec.Meta(max_length=200)] | UnsetType
-    ) = UNSET
+    selectielijst_procestype: URLOrEmpty | UnsetType = UNSET
     einde_geldigheid: date | None | UnsetType = UNSET
     deelzaaktypen: Sequence[URL] | UnsetType = UNSET
 
