@@ -57,7 +57,7 @@ class InformatieObjectType(ZGWSchemaStruct):
     besluittypen: Sequence[URL]
     informatieobjectcategorie: Annotated[str, msgspec.Meta(max_length=80)]
     trefwoord: Sequence[Annotated[str, msgspec.Meta(max_length=30)]] = ()
-    omschrijving_generiek: InformatieObjectTypeOmschrijvingGeneriek | None = None
+    omschrijving_generiek: InformatieObjectTypeOmschrijvingGeneriek
     zaaktypen: Sequence[URL]
     begin_object: date | None
     einde_object: date | None
