@@ -8,10 +8,12 @@ from dataclasses import dataclass
 from datetime import date
 
 from maykin_api_clients.contrib.zgw.catalogi import (
+    BrondatumArchiefprocedure,
     Catalogus,
     CatalogusParams,
     InformatieObjectType,
     InformatieObjectTypeCreate,
+    ReferentieProces,
     ResultaatType,
     ResultaatTypeCreate,
     RolType,
@@ -21,10 +23,6 @@ from maykin_api_clients.contrib.zgw.catalogi import (
     ZaakType,
     ZaakTypeCreate,
     ZaakTypeInformatieObjectTypeCreate,
-)
-from maykin_api_clients.contrib.zgw.catalogi.common import (
-    BrondatumArchiefprocedure,
-    ReferentieProces,
 )
 from maykin_api_clients.contrib.zgw.client import CatalogiClient
 from maykin_api_clients.contrib.zgw.common import uuid_from_url

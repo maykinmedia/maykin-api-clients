@@ -1,5 +1,6 @@
 from collections.abc import Sequence
 from datetime import date
+from typing import Literal
 from uuid import UUID
 
 import msgspec
@@ -15,8 +16,43 @@ from maykin_api_clients.core import (
 
 from ..common import PaginatedResponseBody, PaginationParams, ZGWSchemaStruct
 from ..typing import URL, Vertrouwelijkheidaanduiding
-from .common import BronCatalogus, BronZaaktype, ReferentieProces, ZaakTypenRelatie
-from .typing import ConceptStatus, IndicatieInternOfExtern
+from .typing import ConceptStatus
+
+type IndicatieInternOfExtern = Literal["intern", "extern"]
+
+type AardRelatie = Literal["vervolg", "bijdrage", "onderwerp"]
+
+#
+# Nested resource structs
+#
+
+
+class ReferentieProces(ZGWSchemaStruct):
+    naam: str
+    link: str = ""
+
+
+class ZaakTypenRelatie(ZGWSchemaStruct):
+    zaaktype: str
+    aard_relatie: AardRelatie
+    toelichting: str = ""
+
+
+class BronCatalogus(ZGWSchemaStruct):
+    url: str
+    domein: str
+    rsin: str
+
+
+class BronZaaktype(ZGWSchemaStruct):
+    url: str
+    identificatie: str
+    omschrijving: str
+
+
+#
+# Structs
+#
 
 
 class ZaakType(ZGWSchemaStruct):
@@ -99,6 +135,11 @@ class ZaakTypeCreate(ZGWSchemaStruct):
     selectielijst_procestype: str | UnsetType = UNSET
     einde_geldigheid: date | None | UnsetType = UNSET
     deelzaaktypen: Sequence[URL] | UnsetType = UNSET
+
+
+#
+# Resource
+#
 
 
 class ZaakTypeParams(PaginationParams):

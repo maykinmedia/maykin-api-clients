@@ -13,8 +13,23 @@ from maykin_api_clients.core import (
 
 from ..common import PaginatedResponseBody, PaginationParams, ZGWSchemaStruct
 from ..typing import URL
-from .common import CheckListItem
 from .typing import ConceptStatus
+
+#
+# Nested resource structs
+#
+
+
+class CheckListItem(ZGWSchemaStruct):
+    itemnaam: str
+    vraagstelling: str
+    toelichting: str = ""
+    verplicht: bool = False
+
+
+#
+# Structs
+#
 
 
 class StatusType(ZGWSchemaStruct):
@@ -51,6 +66,11 @@ class StatusTypeCreate(ZGWSchemaStruct):
     checklistitem_statustype: Sequence[CheckListItem] | UnsetType = UNSET
     begin_geldigheid: date | None | UnsetType = UNSET
     einde_geldigheid: date | None | UnsetType = UNSET
+
+
+#
+# Resource
+#
 
 
 class StatusTypeParams(PaginationParams):

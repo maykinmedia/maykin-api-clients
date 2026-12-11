@@ -14,8 +14,37 @@ from maykin_api_clients.core import (
 
 from ..common import PaginatedResponseBody, PaginationParams, ZGWSchemaStruct
 from ..typing import URL, Archiefnominatie
-from .common import BrondatumArchiefprocedure
 from .typing import ConceptStatus
+
+type Afleidingswijze = Literal[
+    "afgehandeld",
+    "ander_datumkenmerk",
+    "eigenschap",
+    "gerelateerde_zaak",
+    "hoofdzaak",
+    "ingangsdatum_besluit",
+    "termijn",
+    "vervaldatum_besluit",
+    "zaakobject",
+]
+
+#
+# Nested resource structs
+#
+
+
+class BrondatumArchiefprocedure(ZGWSchemaStruct):
+    afleidingswijze: Afleidingswijze
+    datumkenmerk: str = ""
+    einddatum_bekend: bool = False
+    objecttype: str = ""
+    registratie: str = ""
+    procestermijn: str | None = None  # ISO 8601 duration
+
+
+#
+# Structs
+#
 
 
 class ResultaatType(ZGWSchemaStruct):
@@ -67,6 +96,11 @@ class ResultaatTypeCreate(ZGWSchemaStruct):
     informatieobjecttypen: Sequence[URL] | UnsetType = UNSET
     begin_geldigheid: date | None | UnsetType = UNSET
     einde_geldigheid: date | None | UnsetType = UNSET
+
+
+#
+# Resource
+#
 
 
 class ResultaatTypeParams(PaginationParams):

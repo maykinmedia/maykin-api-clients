@@ -11,10 +11,12 @@ from .catalogussen import (
 from .informatieobjecttypen import (
     InformatieObjectType,
     InformatieObjectTypeCreate,
+    InformatieObjectTypeOmschrijvingGeneriek,
     InformatieObjectTypeParams,
     InformatieObjectTypeResource,
 )
 from .resultaattypen import (
+    BrondatumArchiefprocedure,
     ResultaatType,
     ResultaatTypeCreate,
     ResultaatTypeParams,
@@ -27,6 +29,7 @@ from .roltypen import (
     RolTypeResource,
 )
 from .statustypen import (
+    CheckListItem,
     StatusType,
     StatusTypeCreate,
     StatusTypeParams,
@@ -38,21 +41,31 @@ from .zaaktype_informatieobjecttypen import (
     ZaakTypeInformatieObjectTypeResource,
 )
 from .zaaktypen import (
+    BronCatalogus,
+    BronZaaktype,
+    ReferentieProces,
     ZaakType,
     ZaakTypeCreate,
+    ZaakTypenRelatie,
     ZaakTypeParams,
     ZaakTypeResource,
 )
 
 __all__ = [
+    "BronCatalogus",
+    "BronZaaktype",
+    "BrondatumArchiefprocedure",
     "Catalogus",
     "CatalogusCreate",
     "CatalogusParams",
     "CatalogusResource",
+    "CheckListItem",
     "InformatieObjectType",
     "InformatieObjectTypeCreate",
+    "InformatieObjectTypeOmschrijvingGeneriek",
     "InformatieObjectTypeParams",
     "InformatieObjectTypeResource",
+    "ReferentieProces",
     "ResultaatType",
     "ResultaatTypeCreate",
     "ResultaatTypeParams",
@@ -72,4 +85,5 @@ __all__ = [
     "ZaakTypeInformatieObjectTypeResource",
     "ZaakTypeParams",
     "ZaakTypeResource",
+    "ZaakTypenRelatie",
 ]

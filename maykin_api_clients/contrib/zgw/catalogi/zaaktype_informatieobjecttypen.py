@@ -1,3 +1,5 @@
+from typing import Literal
+
 from maykin_api_clients.core import (
     UNSET,
     BaseResource,
@@ -8,7 +10,12 @@ from maykin_api_clients.core import (
 
 from ..common import ZGWSchemaStruct
 from ..typing import URL
-from .typing import Richting
+
+type Richting = Literal["inkomend", "intern", "uitgaand"]
+
+#
+# Structs
+#
 
 
 class ZaakTypeInformatieObjectType(ZGWSchemaStruct):
@@ -28,6 +35,11 @@ class ZaakTypeInformatieObjectTypeCreate(ZGWSchemaStruct):
     volgnummer: int
     richting: Richting
     statustype: URL | None | UnsetType = UNSET
+
+
+#
+# Resource
+#
 
 
 class ZaakTypeInformatieObjectTypeResource(BaseResource):

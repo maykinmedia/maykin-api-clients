@@ -14,6 +14,10 @@ from ..common import PaginatedResponseBody, PaginationParams, ZGWSchemaStruct
 from ..typing import URL, RolOmschrijvingGeneriek
 from .typing import ConceptStatus
 
+#
+# Structs
+#
+
 
 class RolType(ZGWSchemaStruct):
     url: str
@@ -34,6 +38,11 @@ class RolTypeCreate(ZGWSchemaStruct):
     omschrijving_generiek: RolOmschrijvingGeneriek
     begin_geldigheid: date | None | UnsetType = UNSET
     einde_geldigheid: date | None | UnsetType = UNSET
+
+
+#
+# Resource
+#
 
 
 class RolTypeParams(PaginationParams):

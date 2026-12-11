@@ -13,8 +13,24 @@ from maykin_api_clients.core import (
 
 from ..common import PaginatedResponseBody, PaginationParams, ZGWSchemaStruct
 from ..typing import URL, Vertrouwelijkheidaanduiding
-from .common import InformatieObjectTypeOmschrijvingGeneriek
 from .typing import ConceptStatus
+
+#
+# Nested resource structs
+#
+
+
+class InformatieObjectTypeOmschrijvingGeneriek(ZGWSchemaStruct):
+    informatieobjecttype_omschrijving_generiek: str
+    definitie_informatieobjecttype_omschrijving_generiek: str
+    herkomst_informatieobjecttype_omschrijving_generiek: str
+    hierarchie_informatieobjecttype_omschrijving_generiek: str
+    opmerking_informatieobjecttype_omschrijving_generiek: str = ""
+
+
+#
+# Structs
+#
 
 
 class InformatieObjectType(ZGWSchemaStruct):
@@ -43,6 +59,11 @@ class InformatieObjectTypeCreate(ZGWSchemaStruct):
     einde_geldigheid: date | None | UnsetType = UNSET
     trefwoord: Sequence[str] | UnsetType = UNSET
     omschrijving_generiek: InformatieObjectTypeOmschrijvingGeneriek | UnsetType = UNSET
+
+
+#
+# Resource
+#
 
 
 class InformatieObjectTypeParams(PaginationParams):

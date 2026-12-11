@@ -13,6 +13,10 @@ from maykin_api_clients.core import (
 
 from ..common import PaginatedResponseBody, PaginationParams, ZGWSchemaStruct
 
+#
+# Structs
+#
+
 
 class Catalogus(ZGWSchemaStruct):
     url: str
@@ -38,6 +42,11 @@ class CatalogusCreate(ZGWSchemaStruct):
     naam: str | UnsetType = UNSET
     versie: str | UnsetType = UNSET
     begindatum_versie: date | None | UnsetType = UNSET
+
+
+#
+# Resource
+#
 
 
 class CatalogusParams(PaginationParams):
