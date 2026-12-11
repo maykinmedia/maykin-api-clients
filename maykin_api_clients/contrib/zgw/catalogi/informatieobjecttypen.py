@@ -45,10 +45,6 @@ class InformatieObjectTypeCreate(ZGWSchemaStruct):
     omschrijving_generiek: InformatieObjectTypeOmschrijvingGeneriek | UnsetType = UNSET
 
 
-INFORMATIEOBJECTTYPE_LIST = "informatieobjecttypen"
-INFORMATIEOBJECTTYPE_DETAIL = "informatieobjecttypen/{uuid}"
-
-
 class InformatieObjectTypeParams(PaginationParams):
     catalogus: str | UnsetType = UNSET
     datum_geldigheid: date | UnsetType = UNSET
@@ -58,7 +54,7 @@ class InformatieObjectTypeParams(PaginationParams):
 
 
 class InformatieObjectTypeResource(BaseResource):
-    @operation(INFORMATIEOBJECTTYPE_LIST)
+    @operation("informatieobjecttypen")
     def list(self, _url_path: str, *, params: InformatieObjectTypeParams | None = None):
         """
         Concept document types are left out unless you filter on ``status``.
@@ -68,11 +64,11 @@ class InformatieObjectTypeResource(BaseResource):
             PaginatedResponseBody[InformatieObjectType],
         )
 
-    @operation(INFORMATIEOBJECTTYPE_DETAIL)
+    @operation("informatieobjecttypen/{uuid}")
     def retrieve(self, _url_path: str, *, uuid: UUID):
         return self.http_client.get(_url_path), InformatieObjectType
 
-    @operation(INFORMATIEOBJECTTYPE_LIST)
+    @operation("informatieobjecttypen")
     def create(self, _url_path: str, *, payload: InformatieObjectTypeCreate):
         """
         New document types are concepts and must be published before the case type.

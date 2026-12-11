@@ -101,10 +101,6 @@ class ZaakTypeCreate(ZGWSchemaStruct):
     deelzaaktypen: Sequence[URL] | UnsetType = UNSET
 
 
-ZAAKTYPE_LIST = "zaaktypen"
-ZAAKTYPE_DETAIL = "zaaktypen/{uuid}"
-
-
 class ZaakTypeParams(PaginationParams):
     catalogus: str | UnsetType = UNSET
     datum_geldigheid: date | UnsetType = UNSET
@@ -114,7 +110,7 @@ class ZaakTypeParams(PaginationParams):
 
 
 class ZaakTypeResource(BaseResource):
-    @operation(ZAAKTYPE_LIST)
+    @operation("zaaktypen")
     def list(self, _url_path: str, *, params: ZaakTypeParams | None = None):
         """
         Concept case types are left out unless you filter on ``status``.
@@ -124,11 +120,11 @@ class ZaakTypeResource(BaseResource):
             PaginatedResponseBody[ZaakType],
         )
 
-    @operation(ZAAKTYPE_DETAIL)
+    @operation("zaaktypen/{uuid}")
     def retrieve(self, _url_path: str, *, uuid: UUID):
         return self.http_client.get(_url_path), ZaakType
 
-    @operation(ZAAKTYPE_LIST)
+    @operation("zaaktypen")
     def create(self, _url_path: str, *, payload: ZaakTypeCreate):
         """
         New case types are concepts. Publish them before creating cases.

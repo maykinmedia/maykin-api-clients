@@ -36,10 +36,6 @@ class RolTypeCreate(ZGWSchemaStruct):
     einde_geldigheid: date | None | UnsetType = UNSET
 
 
-ROLTYPE_LIST = "roltypen"
-ROLTYPE_DETAIL = "roltypen/{uuid}"
-
-
 class RolTypeParams(PaginationParams):
     datum_geldigheid: date | UnsetType = UNSET
     omschrijving: str | UnsetType = UNSET
@@ -50,17 +46,17 @@ class RolTypeParams(PaginationParams):
 
 
 class RolTypeResource(BaseResource):
-    @operation(ROLTYPE_LIST)
+    @operation("roltypen")
     def list(self, _url_path: str, *, params: RolTypeParams | None = None):
         return (
             self.http_client.get(_url_path, params=as_params(params)),
             PaginatedResponseBody[RolType],
         )
 
-    @operation(ROLTYPE_DETAIL)
+    @operation("roltypen/{uuid}")
     def retrieve(self, _url_path: str, *, uuid: UUID):
         return self.http_client.get(_url_path), RolType
 
-    @operation(ROLTYPE_LIST)
+    @operation("roltypen")
     def create(self, _url_path: str, *, payload: RolTypeCreate):
         return self.http_client.post(_url_path, json=as_json(payload)), RolType

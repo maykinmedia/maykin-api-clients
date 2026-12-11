@@ -8,8 +8,6 @@ from dataclasses import dataclass
 from datetime import date
 
 from maykin_api_clients.contrib.zgw.catalogi import (
-    INFORMATIEOBJECTTYPE_DETAIL,
-    ZAAKTYPE_DETAIL,
     Catalogus,
     CatalogusParams,
     InformatieObjectType,
@@ -105,7 +103,7 @@ def create_informatieobjecttype(
     )
     if publish:
         uuid = uuid_from_url(
-            client, informatieobjecttype.url, INFORMATIEOBJECTTYPE_DETAIL
+            client, informatieobjecttype.url, "informatieobjecttypen/{uuid}"
         )
         informatieobjecttype = client.InformatieObjectType.publish(uuid=uuid)
     return informatieobjecttype
@@ -177,7 +175,7 @@ def create_published_zaaktype(
             omschrijving_generiek="behandelaar",
         )
     )
-    uuid = uuid_from_url(client, zaaktype.url, ZAAKTYPE_DETAIL)
+    uuid = uuid_from_url(client, zaaktype.url, "zaaktypen/{uuid}")
     zaaktype = client.ZaakType.publish(uuid=uuid)
 
     return PublishedZaakType(

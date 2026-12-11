@@ -30,11 +30,8 @@ class ZaakTypeInformatieObjectTypeCreate(ZGWSchemaStruct):
     statustype: URL | None | UnsetType = UNSET
 
 
-ZAAKTYPE_INFORMATIEOBJECTTYPE_LIST = "zaaktype-informatieobjecttypen"
-
-
 class ZaakTypeInformatieObjectTypeResource(BaseResource):
-    @operation(ZAAKTYPE_INFORMATIEOBJECTTYPE_LIST)
+    @operation("zaaktype-informatieobjecttypen")
     def create(self, _url_path: str, *, payload: ZaakTypeInformatieObjectTypeCreate):
         """
         Both the case type and the document type must be in the same catalogus.

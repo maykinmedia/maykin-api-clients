@@ -3,35 +3,30 @@ Resources and structs for the Catalogi API.
 """
 
 from .catalogussen import (
-    CATALOGUS_DETAIL,
     Catalogus,
     CatalogusCreate,
     CatalogusParams,
     CatalogusResource,
 )
 from .informatieobjecttypen import (
-    INFORMATIEOBJECTTYPE_DETAIL,
     InformatieObjectType,
     InformatieObjectTypeCreate,
     InformatieObjectTypeParams,
     InformatieObjectTypeResource,
 )
 from .resultaattypen import (
-    RESULTAATTYPE_DETAIL,
     ResultaatType,
     ResultaatTypeCreate,
     ResultaatTypeParams,
     ResultaatTypeResource,
 )
 from .roltypen import (
-    ROLTYPE_DETAIL,
     RolType,
     RolTypeCreate,
     RolTypeParams,
     RolTypeResource,
 )
 from .statustypen import (
-    STATUSTYPE_DETAIL,
     StatusType,
     StatusTypeCreate,
     StatusTypeParams,
@@ -43,7 +38,6 @@ from .zaaktype_informatieobjecttypen import (
     ZaakTypeInformatieObjectTypeResource,
 )
 from .zaaktypen import (
-    ZAAKTYPE_DETAIL,
     ZaakType,
     ZaakTypeCreate,
     ZaakTypeParams,
@@ -51,12 +45,6 @@ from .zaaktypen import (
 )
 
 __all__ = [
-    "CATALOGUS_DETAIL",
-    "INFORMATIEOBJECTTYPE_DETAIL",
-    "RESULTAATTYPE_DETAIL",
-    "ROLTYPE_DETAIL",
-    "STATUSTYPE_DETAIL",
-    "ZAAKTYPE_DETAIL",
     "Catalogus",
     "CatalogusCreate",
     "CatalogusParams",

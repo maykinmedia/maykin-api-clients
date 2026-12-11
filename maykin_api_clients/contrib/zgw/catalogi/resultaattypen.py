@@ -69,10 +69,6 @@ class ResultaatTypeCreate(ZGWSchemaStruct):
     einde_geldigheid: date | None | UnsetType = UNSET
 
 
-RESULTAATTYPE_LIST = "resultaattypen"
-RESULTAATTYPE_DETAIL = "resultaattypen/{uuid}"
-
-
 class ResultaatTypeParams(PaginationParams):
     datum_geldigheid: date | UnsetType = UNSET
     status: ConceptStatus | UnsetType = UNSET
@@ -81,18 +77,18 @@ class ResultaatTypeParams(PaginationParams):
 
 
 class ResultaatTypeResource(BaseResource):
-    @operation(RESULTAATTYPE_LIST)
+    @operation("resultaattypen")
     def list(self, _url_path: str, *, params: ResultaatTypeParams | None = None):
         return (
             self.http_client.get(_url_path, params=as_params(params)),
             PaginatedResponseBody[ResultaatType],
         )
 
-    @operation(RESULTAATTYPE_DETAIL)
+    @operation("resultaattypen/{uuid}")
     def retrieve(self, _url_path: str, *, uuid: UUID):
         return self.http_client.get(_url_path), ResultaatType
 
-    @operation(RESULTAATTYPE_LIST)
+    @operation("resultaattypen")
     def create(self, _url_path: str, *, payload: ResultaatTypeCreate):
         """
         Open Zaak validates the Selectielijst URLs by fetching them.

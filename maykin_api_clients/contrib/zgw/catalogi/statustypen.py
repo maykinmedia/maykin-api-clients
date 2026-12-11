@@ -53,10 +53,6 @@ class StatusTypeCreate(ZGWSchemaStruct):
     einde_geldigheid: date | None | UnsetType = UNSET
 
 
-STATUSTYPE_LIST = "statustypen"
-STATUSTYPE_DETAIL = "statustypen/{uuid}"
-
-
 class StatusTypeParams(PaginationParams):
     datum_geldigheid: date | UnsetType = UNSET
     status: ConceptStatus | UnsetType = UNSET
@@ -65,18 +61,18 @@ class StatusTypeParams(PaginationParams):
 
 
 class StatusTypeResource(BaseResource):
-    @operation(STATUSTYPE_LIST)
+    @operation("statustypen")
     def list(self, _url_path: str, *, params: StatusTypeParams | None = None):
         return (
             self.http_client.get(_url_path, params=as_params(params)),
             PaginatedResponseBody[StatusType],
         )
 
-    @operation(STATUSTYPE_DETAIL)
+    @operation("statustypen/{uuid}")
     def retrieve(self, _url_path: str, *, uuid: UUID):
         return self.http_client.get(_url_path), StatusType
 
-    @operation(STATUSTYPE_LIST)
+    @operation("statustypen")
     def create(self, _url_path: str, *, payload: StatusTypeCreate):
         """
         The status type with the highest ``volgnummer`` of a case type is its final

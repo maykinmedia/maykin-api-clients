@@ -40,27 +40,23 @@ class CatalogusCreate(ZGWSchemaStruct):
     begindatum_versie: date | None | UnsetType = UNSET
 
 
-CATALOGUS_LIST = "catalogussen"
-CATALOGUS_DETAIL = "catalogussen/{uuid}"
-
-
 class CatalogusParams(PaginationParams):
     domein: str | UnsetType = UNSET
     rsin: str | UnsetType = UNSET
 
 
 class CatalogusResource(BaseResource):
-    @operation(CATALOGUS_LIST)
+    @operation("catalogussen")
     def list(self, _url_path: str, *, params: CatalogusParams | None = None):
         return (
             self.http_client.get(_url_path, params=as_params(params)),
             PaginatedResponseBody[Catalogus],
         )
 
-    @operation(CATALOGUS_DETAIL)
+    @operation("catalogussen/{uuid}")
     def retrieve(self, _url_path: str, *, uuid: UUID):
         return self.http_client.get(_url_path), Catalogus
 
-    @operation(CATALOGUS_LIST)
+    @operation("catalogussen")
     def create(self, _url_path: str, *, payload: CatalogusCreate):
         return self.http_client.post(_url_path, json=as_json(payload)), Catalogus
