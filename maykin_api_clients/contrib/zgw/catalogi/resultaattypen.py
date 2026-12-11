@@ -37,7 +37,44 @@ class BrondatumArchiefprocedure(ZGWSchemaStruct):
     ]
     datumkenmerk: Annotated[str, msgspec.Meta(max_length=80)] = ""
     einddatum_bekend: bool = False
-    objecttype: str = ""
+    objecttype: Literal[
+        "",
+        "adres",
+        "besluit",
+        "buurt",
+        "enkelvoudig_document",
+        "gemeente",
+        "gemeentelijke_openbare_ruimte",
+        "huishouden",
+        "inrichtingselement",
+        "kadastrale_onroerende_zaak",
+        "kunstwerkdeel",
+        "maatschappelijke_activiteit",
+        "medewerker",
+        "natuurlijk_persoon",
+        "niet_natuurlijk_persoon",
+        "openbare_ruimte",
+        "organisatorische_eenheid",
+        "overige",
+        "pand",
+        "product",
+        "spoorbaandeel",
+        "status",
+        "terrein_gebouwd_object",
+        "terreindeel",
+        "vestiging",
+        "waterdeel",
+        "wegdeel",
+        "wijk",
+        "woonplaats",
+        "woz_deelobject",
+        "woz_object",
+        "woz_waarde",
+        "zakelijk_recht",
+    ] = ""
+    """
+    ``product`` is an Open Zaak addition, it's not in the VNG standard.
+    """
     registratie: Annotated[str, msgspec.Meta(max_length=80)] = ""
     procestermijn: str | None = None  # ISO 8601 duration, see #35
 
@@ -61,16 +98,34 @@ class ResultaatType(ZGWSchemaStruct):
     brondatum_archiefprocedure: BrondatumArchiefprocedure | None = None
     procesobjectaard: Annotated[str, msgspec.Meta(max_length=200)] | None = None
     indicatie_specifiek: bool | None = None
+    """
+    Deprecated in the Catalogi API 1.4.0.
+    """
     procestermijn: str | None = None  # ISO 8601 duration, see #35
     catalogus: URL | None = None
+    """
+    Deprecated in the Catalogi API 1.4.0.
+    """
     besluittypen: Sequence[URL] = ()
     besluittype_omschrijving: Sequence[str]
     informatieobjecttypen: Sequence[URL] = ()
     informatieobjecttype_omschrijving: Sequence[str]
     begin_geldigheid: date | None = None
+    """
+    Deprecated in the Catalogi API 1.4.0.
+    """
     einde_geldigheid: date | None = None
+    """
+    Deprecated in the Catalogi API 1.4.0.
+    """
     begin_object: date | None
+    """
+    Date of the first version of this object. Deprecated in the Catalogi API 1.4.0.
+    """
     einde_object: date | None
+    """
+    Date of the last version of this object. Deprecated in the Catalogi API 1.4.0.
+    """
 
 
 class ResultaatTypeCreate(ZGWSchemaStruct):
@@ -93,11 +148,20 @@ class ResultaatTypeCreate(ZGWSchemaStruct):
         Annotated[str, msgspec.Meta(max_length=200)] | None | UnsetType
     ) = UNSET
     indicatie_specifiek: bool | None | UnsetType = UNSET
+    """
+    Deprecated in the Catalogi API 1.4.0.
+    """
     procestermijn: str | None | UnsetType = UNSET  # ISO 8601 duration, see #35
     besluittypen: Sequence[URL] | UnsetType = UNSET
     informatieobjecttypen: Sequence[URL] | UnsetType = UNSET
     begin_geldigheid: date | None | UnsetType = UNSET
+    """
+    Deprecated in the Catalogi API 1.4.0.
+    """
     einde_geldigheid: date | None | UnsetType = UNSET
+    """
+    Deprecated in the Catalogi API 1.4.0.
+    """
 
 
 #

@@ -25,7 +25,7 @@ from ..typing import URL
 class Catalogus(ZGWSchemaStruct):
     url: URL
     domein: Annotated[str, msgspec.Meta(max_length=5)]
-    rsin: Annotated[str, msgspec.Meta(min_length=9, max_length=9)]
+    rsin: Annotated[str, msgspec.Meta(max_length=9)]
     contactpersoon_beheer_naam: Annotated[str, msgspec.Meta(max_length=40)]
     contactpersoon_beheer_telefoonnummer: Annotated[
         str, msgspec.Meta(max_length=20)
@@ -41,7 +41,7 @@ class Catalogus(ZGWSchemaStruct):
 
 class CatalogusCreate(ZGWSchemaStruct):
     domein: Annotated[str, msgspec.Meta(max_length=5)]
-    rsin: Annotated[str, msgspec.Meta(min_length=9, max_length=9)]
+    rsin: Annotated[str, msgspec.Meta(max_length=9)]
     contactpersoon_beheer_naam: Annotated[str, msgspec.Meta(max_length=40)]
     contactpersoon_beheer_telefoonnummer: (
         Annotated[str, msgspec.Meta(max_length=20)] | UnsetType

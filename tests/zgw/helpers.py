@@ -79,6 +79,9 @@ def create_concept_zaaktype(
             begin_geldigheid=VALID_FROM,
             versiedatum=VALID_FROM,
             selectielijst_procestype=SELECTIELIJST_PROCESTYPE,
+            producten_of_diensten=[],
+            besluittypen=[],
+            gerelateerde_zaaktypen=[],
         )
     )
 

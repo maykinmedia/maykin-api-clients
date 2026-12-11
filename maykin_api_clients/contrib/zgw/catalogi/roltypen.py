@@ -29,10 +29,25 @@ class RolType(ZGWSchemaStruct):
     omschrijving: Annotated[str, msgspec.Meta(max_length=100)]
     omschrijving_generiek: RolOmschrijvingGeneriek
     catalogus: URL | None = None
+    """
+    Deprecated in the Catalogi API 1.4.0.
+    """
     begin_geldigheid: date | None = None
+    """
+    Deprecated in the Catalogi API 1.4.0.
+    """
     einde_geldigheid: date | None = None
+    """
+    Deprecated in the Catalogi API 1.4.0.
+    """
     begin_object: date | None
+    """
+    Date of the first version of this object. Deprecated in the Catalogi API 1.4.0.
+    """
     einde_object: date | None
+    """
+    Date of the last version of this object. Deprecated in the Catalogi API 1.4.0.
+    """
 
 
 class RolTypeCreate(ZGWSchemaStruct):
@@ -40,7 +55,13 @@ class RolTypeCreate(ZGWSchemaStruct):
     omschrijving: Annotated[str, msgspec.Meta(max_length=100)]
     omschrijving_generiek: RolOmschrijvingGeneriek
     begin_geldigheid: date | None | UnsetType = UNSET
+    """
+    Deprecated in the Catalogi API 1.4.0.
+    """
     einde_geldigheid: date | None | UnsetType = UNSET
+    """
+    Deprecated in the Catalogi API 1.4.0.
+    """
 
 
 #

@@ -40,10 +40,6 @@ class BronCatalogus(ZGWSchemaStruct):
     url: URLOrEmpty
     domein: Annotated[str, msgspec.Meta(max_length=5)]
     rsin: Annotated[str, msgspec.Meta(max_length=9)]
-    """
-    The spec requires 9 characters, but Open Zaak returns ``""`` when the case type
-    was not imported from another catalogue.
-    """
 
 
 class BronZaakType(ZGWSchemaStruct):
@@ -59,7 +55,7 @@ class BronZaakType(ZGWSchemaStruct):
 
 class ZaakType(ZGWSchemaStruct):
     url: URL
-    identificatie: Annotated[str, msgspec.Meta(max_length=50)] = ""
+    identificatie: Annotated[str, msgspec.Meta(max_length=50)]
     omschrijving: Annotated[str, msgspec.Meta(max_length=80)]
     omschrijving_generiek: Annotated[str, msgspec.Meta(max_length=80)] = ""
     vertrouwelijkheidaanduiding: Vertrouwelijkheidaanduiding
@@ -84,13 +80,22 @@ class ZaakType(ZGWSchemaStruct):
     referentieproces: ReferentieProces
     concept: bool
     verantwoordelijke: Annotated[str, msgspec.Meta(max_length=50)]
-    broncatalogus: BronCatalogus | None = None
-    bronzaaktype: BronZaakType | None = None
+    broncatalogus: BronCatalogus
+    bronzaaktype: BronZaakType
     begin_geldigheid: date
     einde_geldigheid: date | None = None
     versiedatum: date
+    """
+    Deprecated in the Catalogi API 1.4.0.
+    """
     begin_object: date | None
+    """
+    Date of the first version of this object. Deprecated in the Catalogi API 1.4.0.
+    """
     einde_object: date | None
+    """
+    Date of the last version of this object. Deprecated in the Catalogi API 1.4.0.
+    """
     catalogus: URL
     statustypen: Sequence[URL]
     resultaattypen: Sequence[URL]
@@ -98,7 +103,7 @@ class ZaakType(ZGWSchemaStruct):
     informatieobjecttypen: Sequence[URL]
     roltypen: Sequence[URL]
     besluittypen: Sequence[URL]
-    deelzaaktypen: Sequence[URL] = ()
+    deelzaaktypen: Sequence[URL]
     gerelateerde_zaaktypen: Sequence[ZaakTypenRelatie]
     zaakobjecttypen: Sequence[URL]
 
@@ -121,11 +126,12 @@ class ZaakTypeCreate(ZGWSchemaStruct):
     verantwoordelijke: Annotated[str, msgspec.Meta(max_length=50)]
     begin_geldigheid: date
     versiedatum: date
-    producten_of_diensten: Sequence[URL] = msgspec.field(default_factory=list)
-    besluittypen: Sequence[URL] = msgspec.field(default_factory=list)
-    gerelateerde_zaaktypen: Sequence[ZaakTypenRelatie] = msgspec.field(
-        default_factory=list
-    )
+    """
+    Deprecated in the Catalogi API 1.4.0.
+    """
+    producten_of_diensten: Sequence[URL]
+    besluittypen: Sequence[URL]
+    gerelateerde_zaaktypen: Sequence[ZaakTypenRelatie]
     identificatie: Annotated[str, msgspec.Meta(max_length=50)] | UnsetType = UNSET
     omschrijving_generiek: Annotated[str, msgspec.Meta(max_length=80)] | UnsetType = (
         UNSET
@@ -143,6 +149,8 @@ class ZaakTypeCreate(ZGWSchemaStruct):
     selectielijst_procestype: URLOrEmpty | UnsetType = UNSET
     einde_geldigheid: date | None | UnsetType = UNSET
     deelzaaktypen: Sequence[URL] | UnsetType = UNSET
+    broncatalogus: BronCatalogus | UnsetType = UNSET
+    bronzaaktype: BronZaakType | UnsetType = UNSET
 
 
 #

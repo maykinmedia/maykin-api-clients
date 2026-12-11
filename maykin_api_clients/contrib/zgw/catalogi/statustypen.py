@@ -52,9 +52,21 @@ class StatusType(ZGWSchemaStruct):
     eigenschappen: Sequence[URL]
     zaakobjecttypen: Sequence[URL] = ()
     begin_geldigheid: date | None = None
+    """
+    Deprecated in the Catalogi API 1.4.0.
+    """
     einde_geldigheid: date | None = None
+    """
+    Deprecated in the Catalogi API 1.4.0.
+    """
     begin_object: date | None
+    """
+    Date of the first version of this object. Deprecated in the Catalogi API 1.4.0.
+    """
     einde_object: date | None
+    """
+    Date of the last version of this object. Deprecated in the Catalogi API 1.4.0.
+    """
 
 
 class StatusTypeCreate(ZGWSchemaStruct):
@@ -71,8 +83,15 @@ class StatusTypeCreate(ZGWSchemaStruct):
         UNSET
     )
     checklistitem_statustype: Sequence[CheckListItem] | UnsetType = UNSET
+    eigenschappen: Sequence[URL] | UnsetType = UNSET
     begin_geldigheid: date | None | UnsetType = UNSET
+    """
+    Deprecated in the Catalogi API 1.4.0.
+    """
     einde_geldigheid: date | None | UnsetType = UNSET
+    """
+    Deprecated in the Catalogi API 1.4.0.
+    """
 
 
 #

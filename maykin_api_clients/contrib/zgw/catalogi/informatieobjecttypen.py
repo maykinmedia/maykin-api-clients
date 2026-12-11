@@ -60,7 +60,13 @@ class InformatieObjectType(ZGWSchemaStruct):
     omschrijving_generiek: InformatieObjectTypeOmschrijvingGeneriek
     zaaktypen: Sequence[URL]
     begin_object: date | None
+    """
+    Date of the first version of this object. Deprecated in the Catalogi API 1.4.0.
+    """
     einde_object: date | None
+    """
+    Date of the last version of this object. Deprecated in the Catalogi API 1.4.0.
+    """
 
 
 class InformatieObjectTypeCreate(ZGWSchemaStruct):
