@@ -42,7 +42,7 @@ class StatusType(ZGWSchemaStruct):
     volgnummer: int
     is_eindstatus: bool
     informeren: bool = False
-    doorlooptijd: str | None = None
+    doorlooptijd: str | None = None  # ISO 8601 duration, see #35
     toelichting: str | None = None
     checklistitem_statustype: Sequence[CheckListItem] = ()
     catalogus: str
@@ -61,7 +61,7 @@ class StatusTypeCreate(ZGWSchemaStruct):
     omschrijving_generiek: str | UnsetType = UNSET
     statustekst: str | UnsetType = UNSET
     informeren: bool | UnsetType = UNSET
-    doorlooptijd: str | None | UnsetType = UNSET
+    doorlooptijd: str | None | UnsetType = UNSET  # ISO 8601 duration, see #35
     toelichting: str | None | UnsetType = UNSET
     checklistitem_statustype: Sequence[CheckListItem] | UnsetType = UNSET
     begin_geldigheid: date | None | UnsetType = UNSET

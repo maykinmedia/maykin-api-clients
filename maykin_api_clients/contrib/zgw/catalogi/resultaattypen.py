@@ -37,7 +37,7 @@ class BrondatumArchiefprocedure(ZGWSchemaStruct):
     einddatum_bekend: bool = False
     objecttype: str = ""
     registratie: str = ""
-    procestermijn: str | None = None  # ISO 8601 duration
+    procestermijn: str | None = None  # ISO 8601 duration, see #35
 
 
 #
@@ -55,11 +55,11 @@ class ResultaatType(ZGWSchemaStruct):
     selectielijstklasse: str
     toelichting: str = ""
     archiefnominatie: Archiefnominatie | Literal[""] = ""
-    archiefactietermijn: str | None = None
+    archiefactietermijn: str | None = None  # ISO 8601 duration, see #35
     brondatum_archiefprocedure: BrondatumArchiefprocedure | None = None
     procesobjectaard: str = ""
     indicatie_specifiek: bool | None = None
-    procestermijn: str | None = None
+    procestermijn: str | None = None  # ISO 8601 duration, see #35
     catalogus: str
     besluittypen: Sequence[str] = ()
     besluittype_omschrijving: Sequence[str]
@@ -85,11 +85,11 @@ class ResultaatTypeCreate(ZGWSchemaStruct):
     """
     toelichting: str | UnsetType = UNSET
     archiefnominatie: Archiefnominatie | Literal[""] | UnsetType = UNSET
-    archiefactietermijn: str | None | UnsetType = UNSET
+    archiefactietermijn: str | None | UnsetType = UNSET  # ISO 8601 duration, see #35
     brondatum_archiefprocedure: BrondatumArchiefprocedure | None | UnsetType = UNSET
     procesobjectaard: str | UnsetType = UNSET
     indicatie_specifiek: bool | None | UnsetType = UNSET
-    procestermijn: str | None | UnsetType = UNSET
+    procestermijn: str | None | UnsetType = UNSET  # ISO 8601 duration, see #35
     besluittypen: Sequence[URL] | UnsetType = UNSET
     informatieobjecttypen: Sequence[URL] | UnsetType = UNSET
     begin_geldigheid: date | None | UnsetType = UNSET

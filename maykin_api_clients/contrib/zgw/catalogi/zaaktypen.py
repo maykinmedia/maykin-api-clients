@@ -66,11 +66,11 @@ class ZaakType(ZGWSchemaStruct):
     handeling_initiator: str
     onderwerp: str
     handeling_behandelaar: str
-    doorlooptijd: str  # ISO 8601 duration
-    servicenorm: str | None = None
+    doorlooptijd: str  # ISO 8601 duration, see #35
+    servicenorm: str | None = None  # ISO 8601 duration, see #35
     opschorting_en_aanhouding_mogelijk: bool
     verlenging_mogelijk: bool
-    verlengingstermijn: str | None = None
+    verlengingstermijn: str | None = None  # ISO 8601 duration, see #35
     trefwoorden: Sequence[str] = ()
     publicatie_indicatie: bool
     publicatietekst: str = ""
@@ -109,7 +109,7 @@ class ZaakTypeCreate(ZGWSchemaStruct):
     handeling_initiator: str
     onderwerp: str
     handeling_behandelaar: str
-    doorlooptijd: str  # ISO 8601 duration
+    doorlooptijd: str  # ISO 8601 duration, see #35
     opschorting_en_aanhouding_mogelijk: bool
     verlenging_mogelijk: bool
     publicatie_indicatie: bool
@@ -125,8 +125,8 @@ class ZaakTypeCreate(ZGWSchemaStruct):
     identificatie: str | UnsetType = UNSET
     omschrijving_generiek: str | UnsetType = UNSET
     toelichting: str | UnsetType = UNSET
-    servicenorm: str | None | UnsetType = UNSET
-    verlengingstermijn: str | None | UnsetType = UNSET
+    servicenorm: str | None | UnsetType = UNSET  # ISO 8601 duration, see #35
+    verlengingstermijn: str | None | UnsetType = UNSET  # ISO 8601 duration, see #35
     trefwoorden: Sequence[str] | UnsetType = UNSET
     publicatietekst: str | UnsetType = UNSET
     verantwoordingsrelatie: Sequence[str] | UnsetType = UNSET
