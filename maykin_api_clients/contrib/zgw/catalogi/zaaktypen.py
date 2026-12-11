@@ -20,8 +20,6 @@ from .typing import ConceptStatus
 
 type IndicatieInternOfExtern = Literal["intern", "extern"]
 
-type AardRelatie = Literal["vervolg", "bijdrage", "onderwerp"]
-
 #
 # Nested resource structs
 #
@@ -34,7 +32,7 @@ class ReferentieProces(ZGWSchemaStruct):
 
 class ZaakTypenRelatie(ZGWSchemaStruct):
     zaaktype: str
-    aard_relatie: AardRelatie
+    aard_relatie: Literal["vervolg", "bijdrage", "onderwerp"]
     toelichting: str = ""
 
 

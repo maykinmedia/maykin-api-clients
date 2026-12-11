@@ -16,25 +16,23 @@ from ..common import PaginatedResponseBody, PaginationParams, ZGWSchemaStruct
 from ..typing import URL, Archiefnominatie
 from .typing import ConceptStatus
 
-type Afleidingswijze = Literal[
-    "afgehandeld",
-    "ander_datumkenmerk",
-    "eigenschap",
-    "gerelateerde_zaak",
-    "hoofdzaak",
-    "ingangsdatum_besluit",
-    "termijn",
-    "vervaldatum_besluit",
-    "zaakobject",
-]
-
 #
 # Nested resource structs
 #
 
 
 class BrondatumArchiefprocedure(ZGWSchemaStruct):
-    afleidingswijze: Afleidingswijze
+    afleidingswijze: Literal[
+        "afgehandeld",
+        "ander_datumkenmerk",
+        "eigenschap",
+        "gerelateerde_zaak",
+        "hoofdzaak",
+        "ingangsdatum_besluit",
+        "termijn",
+        "vervaldatum_besluit",
+        "zaakobject",
+    ]
     datumkenmerk: str = ""
     einddatum_bekend: bool = False
     objecttype: str = ""
