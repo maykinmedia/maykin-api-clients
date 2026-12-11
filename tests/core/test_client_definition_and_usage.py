@@ -16,11 +16,14 @@ from typing_extensions import TypeVar
 from maykin_api_clients.core import (
     UNSET,
     BaseClient,
+    BaseQueryParams,
     BaseResource,
     BaseSchemaStruct,
     UnsetType,
+    as_json,
+    as_params,
+    operation,
 )
-from maykin_api_clients.core.operations import as_json, as_params, operation
 
 pytestmark = [pytest.mark.vcr]
 
@@ -36,7 +39,7 @@ class ToDo(BaseSchemaStruct, rename="camel"):
     done: bool = False
 
 
-class TodoParams(BaseSchemaStruct, rename="camel"):
+class TodoParams(BaseQueryParams, rename="camel"):
     optional_query: str | UnsetType = UNSET
 
 

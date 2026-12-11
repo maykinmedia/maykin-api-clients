@@ -7,8 +7,7 @@ Provide declarative, statically typed API operations boilerplate.
 from __future__ import annotations
 
 import inspect
-from collections.abc import Callable, Iterable, Mapping, Sequence
-from dataclasses import asdict, is_dataclass
+from collections.abc import Callable, Mapping, Sequence
 from functools import update_wrapper, wraps
 from typing import (
     TYPE_CHECKING,
@@ -234,36 +233,6 @@ def _check_signature(method: Callable[..., object]) -> None:
             f"{dotted_path}'s additional arguments must be keyword only. Hint: "
             "use 'def operation(self, _url_path, *, kwarg1, kwarg2): ...'"
         )
-
-
-type ParamValuePrimitive = str | int | float
-type ParamValue = ParamValuePrimitive | Iterable[ParamValuePrimitive]
-
-
-def as_params(
-    params: msgspec.Struct | DataclassInstance | Mapping[str, ParamValue] | None,
-) -> Mapping[str, ParamValue] | None:
-    """
-    Prepare the query params to pass them to :mod:`requests` ``params`` argument.
-
-    .. note:: the type annotations serve as a POC that msgspec isn't a hard dependency.
-       In practice, plain dicts & dataclasses are already supported by msgspec too.
-
-    .. todo:: we can't guarantee the runtime value matches the return type (which is a
-       narrower type than what requests' ParamsType allows).
-    """
-    match params:
-        case None:
-            return None
-        case msgspec.Struct():
-            return msgspec.to_builtins(params)
-        case Mapping():
-            return params
-        # POC - this could also just go through msgspec.to_builtins()
-        case _ if is_dataclass(type(params)):
-            return asdict(params)
-        case _:
-            raise NotImplementedError("Unsupported params type provided.")
 
 
 # from requests._typing.JsonType
