@@ -159,7 +159,7 @@ class ZaakTypeCreate(ZGWSchemaStruct):
 
 
 class ZaakTypeParams(PaginationParams):
-    catalogus: str | UnsetType = UNSET
+    catalogus: URL | UnsetType = UNSET
     datum_geldigheid: date | UnsetType = UNSET
     identificatie: str | UnsetType = UNSET
     status: ConceptStatus | UnsetType = UNSET

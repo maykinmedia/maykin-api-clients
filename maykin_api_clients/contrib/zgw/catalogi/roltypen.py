@@ -74,7 +74,7 @@ class RolTypeParams(PaginationParams):
     omschrijving: str | UnsetType = UNSET
     omschrijving_generiek: RolOmschrijvingGeneriek | UnsetType = UNSET
     status: ConceptStatus | UnsetType = UNSET
-    zaaktype: str | UnsetType = UNSET
+    zaaktype: URL | UnsetType = UNSET
     zaaktype_identificatie: str | UnsetType = UNSET
 
 

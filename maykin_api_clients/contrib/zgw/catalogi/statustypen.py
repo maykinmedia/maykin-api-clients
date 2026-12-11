@@ -102,7 +102,7 @@ class StatusTypeCreate(ZGWSchemaStruct):
 class StatusTypeParams(PaginationParams):
     datum_geldigheid: date | UnsetType = UNSET
     status: ConceptStatus | UnsetType = UNSET
-    zaaktype: str | UnsetType = UNSET
+    zaaktype: URL | UnsetType = UNSET
     zaaktype_identificatie: str | UnsetType = UNSET
 
 

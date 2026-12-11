@@ -86,11 +86,11 @@ class InformatieObjectTypeCreate(ZGWSchemaStruct):
 
 
 class InformatieObjectTypeParams(PaginationParams):
-    catalogus: str | UnsetType = UNSET
+    catalogus: URL | UnsetType = UNSET
     datum_geldigheid: date | UnsetType = UNSET
     omschrijving: str | UnsetType = UNSET
     status: ConceptStatus | UnsetType = UNSET
-    zaaktype: str | UnsetType = UNSET
+    zaaktype: URL | UnsetType = UNSET
 
 
 class InformatieObjectTypeResource(BaseResource):
