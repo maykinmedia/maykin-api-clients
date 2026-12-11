@@ -1,4 +1,6 @@
-from typing import Literal
+from typing import Annotated, Literal
+
+import msgspec
 
 from maykin_api_clients.core import (
     UNSET,
@@ -23,7 +25,7 @@ class ZaakTypeInformatieObjectType(ZGWSchemaStruct):
     zaaktype: URL
     zaaktype_identificatie: str
     informatieobjecttype: URL
-    volgnummer: int
+    volgnummer: Annotated[int, msgspec.Meta(ge=1, le=999)]
     richting: Richting
     statustype: URL | None = None
     catalogus: URL
@@ -32,7 +34,7 @@ class ZaakTypeInformatieObjectType(ZGWSchemaStruct):
 class ZaakTypeInformatieObjectTypeCreate(ZGWSchemaStruct):
     zaaktype: URL
     informatieobjecttype: URL
-    volgnummer: int
+    volgnummer: Annotated[int, msgspec.Meta(ge=1, le=999)]
     richting: Richting
     statustype: URL | None | UnsetType = UNSET
 

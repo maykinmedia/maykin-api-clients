@@ -1,6 +1,9 @@
 from collections.abc import Sequence
 from datetime import date
+from typing import Annotated
 from uuid import UUID
+
+import msgspec
 
 from maykin_api_clients.core import (
     UNSET,
@@ -21,9 +24,9 @@ from .typing import ConceptStatus
 
 
 class CheckListItem(ZGWSchemaStruct):
-    itemnaam: str
-    vraagstelling: str
-    toelichting: str = ""
+    itemnaam: Annotated[str, msgspec.Meta(max_length=30)]
+    vraagstelling: Annotated[str, msgspec.Meta(max_length=255)]
+    toelichting: Annotated[str, msgspec.Meta(max_length=1000)] | None = None
     verplicht: bool = False
 
 
@@ -34,20 +37,20 @@ class CheckListItem(ZGWSchemaStruct):
 
 class StatusType(ZGWSchemaStruct):
     url: URL
-    omschrijving: str
-    omschrijving_generiek: str = ""
-    statustekst: str = ""
+    omschrijving: Annotated[str, msgspec.Meta(max_length=80)]
+    omschrijving_generiek: Annotated[str, msgspec.Meta(max_length=80)] = ""
+    statustekst: Annotated[str, msgspec.Meta(max_length=1000)] = ""
     zaaktype: URL
     zaaktype_identificatie: str
-    volgnummer: int
+    volgnummer: Annotated[int, msgspec.Meta(ge=1, le=9999)]
     is_eindstatus: bool
     informeren: bool = False
     doorlooptijd: str | None = None  # ISO 8601 duration, see #35
-    toelichting: str | None = None
+    toelichting: Annotated[str, msgspec.Meta(max_length=1000)] | None = None
     checklistitem_statustype: Sequence[CheckListItem] = ()
     catalogus: URL
     eigenschappen: Sequence[URL]
-    zaakobjecttypen: Sequence[URL]
+    zaakobjecttypen: Sequence[URL] = ()
     begin_geldigheid: date | None = None
     einde_geldigheid: date | None = None
     begin_object: date | None
@@ -56,13 +59,17 @@ class StatusType(ZGWSchemaStruct):
 
 class StatusTypeCreate(ZGWSchemaStruct):
     zaaktype: URL
-    omschrijving: str
-    volgnummer: int
-    omschrijving_generiek: str | UnsetType = UNSET
-    statustekst: str | UnsetType = UNSET
+    omschrijving: Annotated[str, msgspec.Meta(max_length=80)]
+    volgnummer: Annotated[int, msgspec.Meta(ge=1, le=9999)]
+    omschrijving_generiek: Annotated[str, msgspec.Meta(max_length=80)] | UnsetType = (
+        UNSET
+    )
+    statustekst: Annotated[str, msgspec.Meta(max_length=1000)] | UnsetType = UNSET
     informeren: bool | UnsetType = UNSET
     doorlooptijd: str | None | UnsetType = UNSET  # ISO 8601 duration, see #35
-    toelichting: str | None | UnsetType = UNSET
+    toelichting: Annotated[str, msgspec.Meta(max_length=1000)] | None | UnsetType = (
+        UNSET
+    )
     checklistitem_statustype: Sequence[CheckListItem] | UnsetType = UNSET
     begin_geldigheid: date | None | UnsetType = UNSET
     einde_geldigheid: date | None | UnsetType = UNSET

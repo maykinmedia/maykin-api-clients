@@ -1,7 +1,9 @@
 from collections.abc import Sequence
 from datetime import date
-from typing import Literal
+from typing import Annotated, Literal
 from uuid import UUID
+
+import msgspec
 
 from maykin_api_clients.core import (
     UNSET,
@@ -33,10 +35,10 @@ class BrondatumArchiefprocedure(ZGWSchemaStruct):
         "vervaldatum_besluit",
         "zaakobject",
     ]
-    datumkenmerk: str = ""
+    datumkenmerk: Annotated[str, msgspec.Meta(max_length=80)] = ""
     einddatum_bekend: bool = False
     objecttype: str = ""
-    registratie: str = ""
+    registratie: Annotated[str, msgspec.Meta(max_length=80)] = ""
     procestermijn: str | None = None  # ISO 8601 duration, see #35
 
 
@@ -49,7 +51,7 @@ class ResultaatType(ZGWSchemaStruct):
     url: URL
     zaaktype: URL
     zaaktype_identificatie: str
-    omschrijving: str
+    omschrijving: Annotated[str, msgspec.Meta(max_length=30)]
     resultaattypeomschrijving: URL
     omschrijving_generiek: str
     selectielijstklasse: URL
@@ -57,10 +59,10 @@ class ResultaatType(ZGWSchemaStruct):
     archiefnominatie: Archiefnominatie | Literal[""] = ""
     archiefactietermijn: str | None = None  # ISO 8601 duration, see #35
     brondatum_archiefprocedure: BrondatumArchiefprocedure | None = None
-    procesobjectaard: str = ""
+    procesobjectaard: Annotated[str, msgspec.Meta(max_length=200)] | None = None
     indicatie_specifiek: bool | None = None
     procestermijn: str | None = None  # ISO 8601 duration, see #35
-    catalogus: URL
+    catalogus: URL | None = None
     besluittypen: Sequence[URL] = ()
     besluittype_omschrijving: Sequence[str]
     informatieobjecttypen: Sequence[URL] = ()
@@ -73,7 +75,7 @@ class ResultaatType(ZGWSchemaStruct):
 
 class ResultaatTypeCreate(ZGWSchemaStruct):
     zaaktype: URL
-    omschrijving: str
+    omschrijving: Annotated[str, msgspec.Meta(max_length=30)]
     resultaattypeomschrijving: URL
     """
     URL of the generic result type description in the Selectielijst API.
@@ -87,7 +89,9 @@ class ResultaatTypeCreate(ZGWSchemaStruct):
     archiefnominatie: Archiefnominatie | Literal[""] | UnsetType = UNSET
     archiefactietermijn: str | None | UnsetType = UNSET  # ISO 8601 duration, see #35
     brondatum_archiefprocedure: BrondatumArchiefprocedure | None | UnsetType = UNSET
-    procesobjectaard: str | UnsetType = UNSET
+    procesobjectaard: (
+        Annotated[str, msgspec.Meta(max_length=200)] | None | UnsetType
+    ) = UNSET
     indicatie_specifiek: bool | None | UnsetType = UNSET
     procestermijn: str | None | UnsetType = UNSET  # ISO 8601 duration, see #35
     besluittypen: Sequence[URL] | UnsetType = UNSET

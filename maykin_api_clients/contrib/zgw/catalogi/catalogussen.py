@@ -1,6 +1,9 @@
 from collections.abc import Sequence
 from datetime import date
+from typing import Annotated
 from uuid import UUID
+
+import msgspec
 
 from maykin_api_clients.core import (
     UNSET,
@@ -21,27 +24,33 @@ from ..typing import URL
 
 class Catalogus(ZGWSchemaStruct):
     url: URL
-    domein: str
-    rsin: str
-    contactpersoon_beheer_naam: str
-    contactpersoon_beheer_telefoonnummer: str = ""
-    contactpersoon_beheer_emailadres: str = ""
+    domein: Annotated[str, msgspec.Meta(max_length=5)]
+    rsin: Annotated[str, msgspec.Meta(min_length=9, max_length=9)]
+    contactpersoon_beheer_naam: Annotated[str, msgspec.Meta(max_length=40)]
+    contactpersoon_beheer_telefoonnummer: Annotated[
+        str, msgspec.Meta(max_length=20)
+    ] = ""
+    contactpersoon_beheer_emailadres: Annotated[str, msgspec.Meta(max_length=254)] = ""
     zaaktypen: Sequence[URL]
     besluittypen: Sequence[URL]
     informatieobjecttypen: Sequence[URL]
-    naam: str = ""
-    versie: str = ""
+    naam: Annotated[str, msgspec.Meta(max_length=200)] | None = None
+    versie: Annotated[str, msgspec.Meta(max_length=20)] | None = None
     begindatum_versie: date | None = None
 
 
 class CatalogusCreate(ZGWSchemaStruct):
-    domein: str
-    rsin: str
-    contactpersoon_beheer_naam: str
-    contactpersoon_beheer_telefoonnummer: str | UnsetType = UNSET
-    contactpersoon_beheer_emailadres: str | UnsetType = UNSET
-    naam: str | UnsetType = UNSET
-    versie: str | UnsetType = UNSET
+    domein: Annotated[str, msgspec.Meta(max_length=5)]
+    rsin: Annotated[str, msgspec.Meta(min_length=9, max_length=9)]
+    contactpersoon_beheer_naam: Annotated[str, msgspec.Meta(max_length=40)]
+    contactpersoon_beheer_telefoonnummer: (
+        Annotated[str, msgspec.Meta(max_length=20)] | UnsetType
+    ) = UNSET
+    contactpersoon_beheer_emailadres: (
+        Annotated[str, msgspec.Meta(max_length=254)] | UnsetType
+    ) = UNSET
+    naam: Annotated[str, msgspec.Meta(max_length=200)] | None | UnsetType = UNSET
+    versie: Annotated[str, msgspec.Meta(max_length=20)] | None | UnsetType = UNSET
     begindatum_versie: date | None | UnsetType = UNSET
 
 

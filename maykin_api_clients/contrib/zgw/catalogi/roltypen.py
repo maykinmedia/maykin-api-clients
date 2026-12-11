@@ -1,5 +1,8 @@
 from datetime import date
+from typing import Annotated
 from uuid import UUID
+
+import msgspec
 
 from maykin_api_clients.core import (
     UNSET,
@@ -23,9 +26,9 @@ class RolType(ZGWSchemaStruct):
     url: URL
     zaaktype: URL
     zaaktype_identificatie: str
-    omschrijving: str
+    omschrijving: Annotated[str, msgspec.Meta(max_length=100)]
     omschrijving_generiek: RolOmschrijvingGeneriek
-    catalogus: URL
+    catalogus: URL | None = None
     begin_geldigheid: date | None = None
     einde_geldigheid: date | None = None
     begin_object: date | None
@@ -34,7 +37,7 @@ class RolType(ZGWSchemaStruct):
 
 class RolTypeCreate(ZGWSchemaStruct):
     zaaktype: URL
-    omschrijving: str
+    omschrijving: Annotated[str, msgspec.Meta(max_length=100)]
     omschrijving_generiek: RolOmschrijvingGeneriek
     begin_geldigheid: date | None | UnsetType = UNSET
     einde_geldigheid: date | None | UnsetType = UNSET

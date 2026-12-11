@@ -1,6 +1,6 @@
 from collections.abc import Sequence
 from datetime import date
-from typing import Literal
+from typing import Annotated, Literal
 from uuid import UUID
 
 import msgspec
@@ -26,26 +26,36 @@ type IndicatieInternOfExtern = Literal["intern", "extern"]
 
 
 class ReferentieProces(ZGWSchemaStruct):
-    naam: str
-    link: str = ""
+    naam: Annotated[str, msgspec.Meta(max_length=80)]
+    link: Annotated[str, msgspec.Meta(max_length=200)] = ""
 
 
 class ZaakTypenRelatie(ZGWSchemaStruct):
-    zaaktype: URL
+    zaaktype: Annotated[str, msgspec.Meta(max_length=200)]
     aard_relatie: Literal["vervolg", "bijdrage", "onderwerp"]
-    toelichting: str = ""
+    toelichting: Annotated[str, msgspec.Meta(max_length=255)] = ""
 
 
 class BronCatalogus(ZGWSchemaStruct):
-    url: str  # "" when not imported from another catalogue
-    domein: str
-    rsin: str
+    url: Annotated[str, msgspec.Meta(max_length=200)]
+    """
+    ``""`` when the case type was not imported from another catalogue.
+    """
+    domein: Annotated[str, msgspec.Meta(max_length=5)]
+    rsin: Annotated[str, msgspec.Meta(max_length=9)]
+    """
+    The spec requires 9 characters, but Open Zaak returns ``""`` when the case type
+    was not imported from another catalogue.
+    """
 
 
 class BronZaakType(ZGWSchemaStruct):
-    url: str  # "" when not imported from another catalogue
-    identificatie: str
-    omschrijving: str
+    url: Annotated[str, msgspec.Meta(max_length=200)]
+    """
+    ``""`` when the case type was not imported from another catalogue.
+    """
+    identificatie: Annotated[str, msgspec.Meta(max_length=50)]
+    omschrijving: Annotated[str, msgspec.Meta(max_length=80)]
 
 
 #
@@ -55,31 +65,31 @@ class BronZaakType(ZGWSchemaStruct):
 
 class ZaakType(ZGWSchemaStruct):
     url: URL
-    identificatie: str = ""
-    omschrijving: str
-    omschrijving_generiek: str = ""
+    identificatie: Annotated[str, msgspec.Meta(max_length=50)] = ""
+    omschrijving: Annotated[str, msgspec.Meta(max_length=80)]
+    omschrijving_generiek: Annotated[str, msgspec.Meta(max_length=80)] = ""
     vertrouwelijkheidaanduiding: Vertrouwelijkheidaanduiding
     doel: str
     aanleiding: str
     toelichting: str = ""
     indicatie_intern_of_extern: IndicatieInternOfExtern
-    handeling_initiator: str
-    onderwerp: str
-    handeling_behandelaar: str
+    handeling_initiator: Annotated[str, msgspec.Meta(max_length=20)]
+    onderwerp: Annotated[str, msgspec.Meta(max_length=80)]
+    handeling_behandelaar: Annotated[str, msgspec.Meta(max_length=20)]
     doorlooptijd: str  # ISO 8601 duration, see #35
     servicenorm: str | None = None  # ISO 8601 duration, see #35
     opschorting_en_aanhouding_mogelijk: bool
     verlenging_mogelijk: bool
     verlengingstermijn: str | None = None  # ISO 8601 duration, see #35
-    trefwoorden: Sequence[str] = ()
+    trefwoorden: Sequence[Annotated[str, msgspec.Meta(max_length=30)]] = ()
     publicatie_indicatie: bool
     publicatietekst: str = ""
-    verantwoordingsrelatie: Sequence[str] = ()
+    verantwoordingsrelatie: Sequence[Annotated[str, msgspec.Meta(max_length=40)]] = ()
     producten_of_diensten: Sequence[URL]
-    selectielijst_procestype: str = ""
+    selectielijst_procestype: Annotated[str, msgspec.Meta(max_length=200)] = ""
     referentieproces: ReferentieProces
     concept: bool
-    verantwoordelijke: str
+    verantwoordelijke: Annotated[str, msgspec.Meta(max_length=50)]
     broncatalogus: BronCatalogus | None = None
     bronzaaktype: BronZaakType | None = None
     begin_geldigheid: date
@@ -101,20 +111,20 @@ class ZaakType(ZGWSchemaStruct):
 
 class ZaakTypeCreate(ZGWSchemaStruct):
     catalogus: URL
-    omschrijving: str
+    omschrijving: Annotated[str, msgspec.Meta(max_length=80)]
     vertrouwelijkheidaanduiding: Vertrouwelijkheidaanduiding
     doel: str
     aanleiding: str
     indicatie_intern_of_extern: IndicatieInternOfExtern
-    handeling_initiator: str
-    onderwerp: str
-    handeling_behandelaar: str
+    handeling_initiator: Annotated[str, msgspec.Meta(max_length=20)]
+    onderwerp: Annotated[str, msgspec.Meta(max_length=80)]
+    handeling_behandelaar: Annotated[str, msgspec.Meta(max_length=20)]
     doorlooptijd: str  # ISO 8601 duration, see #35
     opschorting_en_aanhouding_mogelijk: bool
     verlenging_mogelijk: bool
     publicatie_indicatie: bool
     referentieproces: ReferentieProces
-    verantwoordelijke: str
+    verantwoordelijke: Annotated[str, msgspec.Meta(max_length=50)]
     begin_geldigheid: date
     versiedatum: date
     producten_of_diensten: Sequence[URL] = msgspec.field(default_factory=list)
@@ -122,15 +132,23 @@ class ZaakTypeCreate(ZGWSchemaStruct):
     gerelateerde_zaaktypen: Sequence[ZaakTypenRelatie] = msgspec.field(
         default_factory=list
     )
-    identificatie: str | UnsetType = UNSET
-    omschrijving_generiek: str | UnsetType = UNSET
+    identificatie: Annotated[str, msgspec.Meta(max_length=50)] | UnsetType = UNSET
+    omschrijving_generiek: Annotated[str, msgspec.Meta(max_length=80)] | UnsetType = (
+        UNSET
+    )
     toelichting: str | UnsetType = UNSET
     servicenorm: str | None | UnsetType = UNSET  # ISO 8601 duration, see #35
     verlengingstermijn: str | None | UnsetType = UNSET  # ISO 8601 duration, see #35
-    trefwoorden: Sequence[str] | UnsetType = UNSET
+    trefwoorden: Sequence[Annotated[str, msgspec.Meta(max_length=30)]] | UnsetType = (
+        UNSET
+    )
     publicatietekst: str | UnsetType = UNSET
-    verantwoordingsrelatie: Sequence[str] | UnsetType = UNSET
-    selectielijst_procestype: str | UnsetType = UNSET
+    verantwoordingsrelatie: (
+        Sequence[Annotated[str, msgspec.Meta(max_length=40)]] | UnsetType
+    ) = UNSET
+    selectielijst_procestype: (
+        Annotated[str, msgspec.Meta(max_length=200)] | UnsetType
+    ) = UNSET
     einde_geldigheid: date | None | UnsetType = UNSET
     deelzaaktypen: Sequence[URL] | UnsetType = UNSET
 

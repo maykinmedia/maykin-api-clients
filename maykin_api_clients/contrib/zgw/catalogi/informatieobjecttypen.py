@@ -1,6 +1,9 @@
 from collections.abc import Sequence
 from datetime import date
+from typing import Annotated
 from uuid import UUID
+
+import msgspec
 
 from maykin_api_clients.core import (
     UNSET,
@@ -21,11 +24,21 @@ from .typing import ConceptStatus
 
 
 class InformatieObjectTypeOmschrijvingGeneriek(ZGWSchemaStruct):
-    informatieobjecttype_omschrijving_generiek: str
-    definitie_informatieobjecttype_omschrijving_generiek: str
-    herkomst_informatieobjecttype_omschrijving_generiek: str
-    hierarchie_informatieobjecttype_omschrijving_generiek: str
-    opmerking_informatieobjecttype_omschrijving_generiek: str = ""
+    informatieobjecttype_omschrijving_generiek: Annotated[
+        str, msgspec.Meta(max_length=80)
+    ]
+    definitie_informatieobjecttype_omschrijving_generiek: Annotated[
+        str, msgspec.Meta(max_length=255)
+    ]
+    herkomst_informatieobjecttype_omschrijving_generiek: Annotated[
+        str, msgspec.Meta(max_length=12)
+    ]
+    hierarchie_informatieobjecttype_omschrijving_generiek: Annotated[
+        str, msgspec.Meta(max_length=80)
+    ]
+    opmerking_informatieobjecttype_omschrijving_generiek: (
+        Annotated[str, msgspec.Meta(max_length=255)] | None
+    ) = None
 
 
 #
@@ -36,14 +49,14 @@ class InformatieObjectTypeOmschrijvingGeneriek(ZGWSchemaStruct):
 class InformatieObjectType(ZGWSchemaStruct):
     url: URL
     catalogus: URL
-    omschrijving: str
+    omschrijving: Annotated[str, msgspec.Meta(max_length=80)]
     vertrouwelijkheidaanduiding: Vertrouwelijkheidaanduiding
     begin_geldigheid: date
     einde_geldigheid: date | None = None
     concept: bool
     besluittypen: Sequence[URL]
-    informatieobjectcategorie: str
-    trefwoord: Sequence[str] = ()
+    informatieobjectcategorie: Annotated[str, msgspec.Meta(max_length=80)]
+    trefwoord: Sequence[Annotated[str, msgspec.Meta(max_length=30)]] = ()
     omschrijving_generiek: InformatieObjectTypeOmschrijvingGeneriek | None = None
     zaaktypen: Sequence[URL]
     begin_object: date | None
@@ -52,12 +65,12 @@ class InformatieObjectType(ZGWSchemaStruct):
 
 class InformatieObjectTypeCreate(ZGWSchemaStruct):
     catalogus: URL
-    omschrijving: str
+    omschrijving: Annotated[str, msgspec.Meta(max_length=80)]
     vertrouwelijkheidaanduiding: Vertrouwelijkheidaanduiding
     begin_geldigheid: date
-    informatieobjectcategorie: str
+    informatieobjectcategorie: Annotated[str, msgspec.Meta(max_length=80)]
     einde_geldigheid: date | None | UnsetType = UNSET
-    trefwoord: Sequence[str] | UnsetType = UNSET
+    trefwoord: Sequence[Annotated[str, msgspec.Meta(max_length=30)]] | UnsetType = UNSET
     omschrijving_generiek: InformatieObjectTypeOmschrijvingGeneriek | UnsetType = UNSET
 
 
