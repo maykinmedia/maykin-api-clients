@@ -1,9 +1,10 @@
+from typing import ClassVar
+
 from ape_pie.typing import RequestKwargs
 from requests.utils import default_user_agent
 
 from maykin_api_clients.core import BaseClient, ZGWAuth
 
-from .__version__ import __version__
 from .catalogi import (
     CatalogusResource,
     InformatieObjectTypeResource,
@@ -31,6 +32,13 @@ class ZGWClient(BaseClient):
     in its audit trail. Pass the user on whose behalf the requests are made.
     """
 
+    version: ClassVar[str]
+    """
+    The version of the client, sent in the User-Agent. Each client is versioned
+    separately: it says which resources and operations the client supports, it's not
+    the version of the package or of the API.
+    """
+
     def __init__(
         self,
         base_url: str,
@@ -45,7 +53,7 @@ class ZGWClient(BaseClient):
         super().__init__(base_url=base_url, request_kwargs=request_kwargs, **kwargs)
 
         if self.headers.get("User-Agent") == _requests_default_user_agent:
-            self.headers["User-Agent"] = f"{type(self).__name__}/{__version__}"
+            self.headers["User-Agent"] = f"{type(self).__name__}/{self.version}"
         if client_id and secret and not self.auth:
             self.auth = ZGWAuth(
                 client_id=client_id,
@@ -56,6 +64,11 @@ class ZGWClient(BaseClient):
 
 
 class CatalogiClient(ZGWClient):
+    """
+    Client for the Catalogi API, e.g. ``https://open-zaak.example.com/catalogi/api/v1/``.
+    """
+
+    version = "0.1.0"
     Catalogus = CatalogusResource()
     ZaakType = ZaakTypeResource()
     InformatieObjectType = InformatieObjectTypeResource()
