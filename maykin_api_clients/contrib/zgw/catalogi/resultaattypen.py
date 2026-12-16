@@ -93,7 +93,7 @@ class ResultaatType(ZGWSchemaStruct):
     omschrijving_generiek: str
     selectielijstklasse: URL
     toelichting: str = ""
-    archiefnominatie: Archiefnominatie | Literal[""] = ""
+    archiefnominatie: Archiefnominatie = ""
     archiefactietermijn: str | None = None  # ISO 8601 duration, see #35
     brondatum_archiefprocedure: BrondatumArchiefprocedure | None = None
     procesobjectaard: Annotated[str, msgspec.Meta(max_length=200)] | None = None
@@ -141,7 +141,7 @@ class ResultaatTypeCreate(ZGWSchemaStruct):
     ``selectielijst_procestype`` of the case type.
     """
     toelichting: str | UnsetType = UNSET
-    archiefnominatie: Archiefnominatie | Literal[""] | UnsetType = UNSET
+    archiefnominatie: Archiefnominatie | UnsetType = UNSET
     archiefactietermijn: str | None | UnsetType = UNSET  # ISO 8601 duration, see #35
     brondatum_archiefprocedure: BrondatumArchiefprocedure | None | UnsetType = UNSET
     procesobjectaard: (

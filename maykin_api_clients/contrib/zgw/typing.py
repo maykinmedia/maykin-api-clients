@@ -28,7 +28,7 @@ type Vertrouwelijkheidaanduiding = Literal[
     "zeer_geheim",
 ]
 
-type Archiefnominatie = Literal["blijvend_bewaren", "vernietigen"]
+type Archiefnominatie = Literal["blijvend_bewaren", "vernietigen", ""]
 
 type RolOmschrijvingGeneriek = Literal[
     "adviseur",
