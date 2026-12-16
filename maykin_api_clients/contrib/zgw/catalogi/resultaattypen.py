@@ -90,8 +90,19 @@ class ResultaatType(ZGWSchemaStruct):
     zaaktype_identificatie: str
     omschrijving: Annotated[str, msgspec.Meta(max_length=30)]
     resultaattypeomschrijving: URL
+    """
+    URL of the generic result type description in the Selectielijst API.
+    """
     omschrijving_generiek: str
+    """
+    The ``omschrijving`` of the generic result type that ``resultaattypeomschrijving``
+    points to.
+    """
     selectielijstklasse: URL
+    """
+    URL of the result in the Selectielijst API. It must belong to the
+    ``selectielijst_procestype`` of the case type.
+    """
     toelichting: str = ""
     archiefnominatie: Archiefnominatie = ""
     archiefactietermijn: str | None = None  # ISO 8601 duration, see #35
