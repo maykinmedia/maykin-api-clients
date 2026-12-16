@@ -25,6 +25,10 @@ class ZaakTypeInformatieObjectType(ZGWSchemaStruct):
     zaaktype: URL
     zaaktype_identificatie: str
     informatieobjecttype: URL
+    """URL of the InformatieObjectType. The VNG Catalogi API (1.3+) defines this as the
+    omschrijving (max 100), but Open Zaak still uses a URL, see
+    https://github.com/VNG-Realisatie/gemma-zaken/issues/2520 and
+    https://github.com/open-zaak/open-zaak/issues/1864."""
     volgnummer: Annotated[int, msgspec.Meta(ge=1, le=999)]
     richting: Richting
     statustype: URL | None = None
@@ -34,6 +38,10 @@ class ZaakTypeInformatieObjectType(ZGWSchemaStruct):
 class ZaakTypeInformatieObjectTypeCreate(ZGWSchemaStruct):
     zaaktype: URL
     informatieobjecttype: URL
+    """URL of the InformatieObjectType. The VNG Catalogi API (1.3+) defines this as the
+    omschrijving (max 100), but Open Zaak still uses a URL, see
+    https://github.com/VNG-Realisatie/gemma-zaken/issues/2520 and
+    https://github.com/open-zaak/open-zaak/issues/1864."""
     volgnummer: Annotated[int, msgspec.Meta(ge=1, le=999)]
     richting: Richting
     statustype: URL | None | UnsetType = UNSET
