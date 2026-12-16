@@ -6,14 +6,14 @@ from maykin_api_clients.contrib.zgw.catalogi import (
     StatusTypeParams,
 )
 
-from ..helpers import create_published_zaaktype
+from ..helpers import _create_published_zaaktype
 
 
 @pytest.mark.vcr
 def test_retrieve_and_list_statustypen(
     catalogi_client: CatalogiClient, baseline_catalogus: Catalogus
 ):
-    setup = create_published_zaaktype(catalogi_client, baseline_catalogus)
+    setup = _create_published_zaaktype(catalogi_client, baseline_catalogus)
     received, in_progress, closed = setup.statustypen
 
     retrieved = catalogi_client.StatusType.retrieve(uuid=closed.uuid)

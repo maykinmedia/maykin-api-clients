@@ -25,6 +25,15 @@ from maykin_api_clients.contrib.zgw.catalogi import (
     ZaakTypeInformatieObjectTypeCreate,
 )
 
+__all__ = [
+    "RSIN",
+    "VALID_FROM",
+    "PublishedZaakType",
+    "_create_concept_zaaktype",
+    "_create_informatieobjecttype",
+    "_create_published_zaaktype",
+]
+
 RSIN = "517439943"
 VALID_FROM = date(2026, 1, 1)
 
@@ -40,7 +49,7 @@ RESULTAATTYPEOMSCHRIJVING_AFGEHANDELD = (
 )
 
 
-def create_concept_zaaktype(
+def _create_concept_zaaktype(
     client: CatalogiClient,
     catalogus: Catalogus,
     *,
@@ -75,7 +84,7 @@ def create_concept_zaaktype(
     )
 
 
-def create_informatieobjecttype(
+def _create_informatieobjecttype(
     client: CatalogiClient,
     catalogus: Catalogus,
     *,
@@ -107,14 +116,14 @@ class PublishedZaakType:
     informatieobjecttype: InformatieObjectType
 
 
-def create_published_zaaktype(
+def _create_published_zaaktype(
     client: CatalogiClient, catalogus: Catalogus
 ) -> PublishedZaakType:
     """
     A published case type with everything Open Zaak wants before publishing.
     """
-    informatieobjecttype = create_informatieobjecttype(client, catalogus)
-    zaaktype = create_concept_zaaktype(client, catalogus)
+    informatieobjecttype = _create_informatieobjecttype(client, catalogus)
+    zaaktype = _create_concept_zaaktype(client, catalogus)
 
     client.ZaakTypeInformatieObjectType.create(
         payload=ZaakTypeInformatieObjectTypeCreate(

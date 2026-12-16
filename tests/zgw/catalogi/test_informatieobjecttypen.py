@@ -6,17 +6,17 @@ from maykin_api_clients.contrib.zgw.catalogi import (
     InformatieObjectTypeParams,
 )
 
-from ..helpers import create_informatieobjecttype
+from ..helpers import _create_informatieobjecttype
 
 
 @pytest.mark.vcr
 def test_retrieve_and_list_informatieobjecttypen(
     catalogi_client: CatalogiClient, baseline_catalogus: Catalogus
 ):
-    published = create_informatieobjecttype(
+    published = _create_informatieobjecttype(
         catalogi_client, baseline_catalogus, omschrijving="Letter"
     )
-    concept = create_informatieobjecttype(
+    concept = _create_informatieobjecttype(
         catalogi_client, baseline_catalogus, omschrijving="Draft", publish=False
     )
 

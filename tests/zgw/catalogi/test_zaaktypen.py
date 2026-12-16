@@ -10,8 +10,8 @@ from maykin_api_clients.contrib.zgw.catalogi import (
 from ..helpers import (
     RSIN,
     VALID_FROM,
-    create_concept_zaaktype,
-    create_published_zaaktype,
+    _create_concept_zaaktype,
+    _create_published_zaaktype,
 )
 
 
@@ -19,7 +19,7 @@ from ..helpers import (
 def test_create_and_publish_zaaktype(
     catalogi_client: CatalogiClient, baseline_catalogus: Catalogus
 ):
-    setup = create_published_zaaktype(catalogi_client, baseline_catalogus)
+    setup = _create_published_zaaktype(catalogi_client, baseline_catalogus)
 
     zaaktype = setup.zaaktype
     assert not zaaktype.concept
@@ -33,10 +33,10 @@ def test_create_and_publish_zaaktype(
 
 @pytest.mark.vcr
 def test_list_zaaktypen(catalogi_client: CatalogiClient, baseline_catalogus: Catalogus):
-    concept = create_concept_zaaktype(
+    concept = _create_concept_zaaktype(
         catalogi_client, baseline_catalogus, identificatie="CONCEPT"
     )
-    published = create_published_zaaktype(catalogi_client, baseline_catalogus).zaaktype
+    published = _create_published_zaaktype(catalogi_client, baseline_catalogus).zaaktype
 
     # concepts are hidden by default
     page = catalogi_client.ZaakType.list()
@@ -51,7 +51,7 @@ def test_list_zaaktypen(catalogi_client: CatalogiClient, baseline_catalogus: Cat
 def test_list_zaaktypen_filtered_by_catalogus(
     catalogi_client: CatalogiClient, baseline_catalogus: Catalogus
 ):
-    published = create_published_zaaktype(catalogi_client, baseline_catalogus).zaaktype
+    published = _create_published_zaaktype(catalogi_client, baseline_catalogus).zaaktype
     other_catalogus = catalogi_client.Catalogus.create(
         payload=CatalogusCreate(
             domein="OTHER", rsin=RSIN, contactpersoon_beheer_naam="Other"
@@ -73,7 +73,7 @@ def test_list_zaaktypen_filtered_by_catalogus(
 def test_retrieve_zaaktype_by_url(
     catalogi_client: CatalogiClient, baseline_catalogus: Catalogus
 ):
-    zaaktype = create_published_zaaktype(catalogi_client, baseline_catalogus).zaaktype
+    zaaktype = _create_published_zaaktype(catalogi_client, baseline_catalogus).zaaktype
 
     retrieved = catalogi_client.ZaakType.retrieve(uuid=zaaktype.uuid)
 

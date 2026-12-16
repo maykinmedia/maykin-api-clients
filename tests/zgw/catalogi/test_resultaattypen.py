@@ -6,14 +6,14 @@ from maykin_api_clients.contrib.zgw.catalogi import (
     ResultaatTypeParams,
 )
 
-from ..helpers import create_published_zaaktype
+from ..helpers import _create_published_zaaktype
 
 
 @pytest.mark.vcr
 def test_retrieve_and_list_resultaattypen(
     catalogi_client: CatalogiClient, baseline_catalogus: Catalogus
 ):
-    setup = create_published_zaaktype(catalogi_client, baseline_catalogus)
+    setup = _create_published_zaaktype(catalogi_client, baseline_catalogus)
 
     retrieved = catalogi_client.ResultaatType.retrieve(uuid=setup.resultaattype.uuid)
     assert retrieved.omschrijving == "Handled"
