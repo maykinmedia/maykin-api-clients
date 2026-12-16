@@ -11,7 +11,7 @@ interactions:
       Connection:
       - keep-alive
       User-Agent:
-      - OpenProductClient/0.1.0
+      - OpenProductClient/0.1.1
     method: GET
     uri: http://localhost:8340/admin/login/
   response:
@@ -52,7 +52,7 @@ interactions:
         class=\"colM\">\n          \n          \n          \n          \n\n    \n\n
         \   \n\n    <div id=\"content-main\">\n\n        \n\n        \n\n        <form
         action=\"/admin/login/\" method=\"post\" id=\"login-form\" novalidate>\n            <input
-        type=\"hidden\" name=\"csrfmiddlewaretoken\" value=\"YLUZB4EoFXJ5sVcBW938gbtt453mA0sl2VFhLCGEpybPZ8pO7MtQJN6XEpi8AwTi\">\n\n
+        type=\"hidden\" name=\"csrfmiddlewaretoken\" value=\"fIPsdwba9HsFtAJe1jMxdAzxN3WUmlHKwmUOVe3P0FbSAkSOc7dJKzK9V9L2CBBw\">\n\n
         \           \n                <input type=\"hidden\" name=\"admin_login_view-current_step\"
         value=\"auth\" id=\"id_admin_login_view-current_step\">\n\n                <div
         class=\"form-row\">\n                    \n                    <label for=\"id_auth-username\">Gebruikersnaam:</label>\n
@@ -94,24 +94,23 @@ interactions:
       Content-Length:
       - '5714'
       Content-Security-Policy:
-      - 'base-uri ''self''; style-src ''self'' ''unsafe-inline'' fonts.googleapis.com;
-        worker-src ''self'' blob:; script-src ''self'' ''unsafe-inline''; frame-ancestors
-        ''none''; default-src ''self''; frame-src ''self''; img-src ''self'' data:
-        cdn.redoc.ly; form-action ''self''; object-src ''none''; font-src ''self''
-        fonts.gstatic.com'
+      - 'frame-src ''self''; worker-src ''self'' blob:; font-src ''self'' fonts.gstatic.com;
+        form-action ''self''; script-src ''self'' ''unsafe-inline''; frame-ancestors
+        ''none''; default-src ''self''; style-src ''self'' ''unsafe-inline'' fonts.googleapis.com;
+        img-src ''self'' data: cdn.redoc.ly; object-src ''none''; base-uri ''self'''
       Content-Type:
       - text/html; charset=utf-8
       Cross-Origin-Opener-Policy:
       - same-origin
       Expires:
-      - Fri, 04 Dec 2026 17:25:07 GMT
+      - Wed, 16 Dec 2026 13:24:52 GMT
       Referrer-Policy:
       - same-origin
       Set-Cookie:
-      - csrftoken=ekVskIcqULCUHnnnlNASDMNEKupWaGB7; expires=Fri, 03 Dec 2027 17:25:07
+      - csrftoken=rOfwSS2P18TnhUjKlYBmH9lMigZiqq4W; expires=Wed, 15 Dec 2027 13:24:52
         GMT; HttpOnly; Max-Age=31449600; Path=/; SameSite=Strict
-      - openproduct_sessionid=0lolx2xmh8vcpivm4j04eky4iilc51fl; expires=Sat, 05 Dec
-        2026 01:25:07 GMT; HttpOnly; Max-Age=28800; Path=/; SameSite=Lax
+      - openproduct_sessionid=b9jtswy9vlyqp2an3st0859fmmoo23r5; expires=Wed, 16 Dec
+        2026 21:24:52 GMT; HttpOnly; Max-Age=28800; Path=/; SameSite=Lax
       Vary:
       - Cookie, origin
       X-Content-Type-Options:
@@ -122,7 +121,7 @@ interactions:
       code: 200
       message: OK
 - request:
-    body: csrfmiddlewaretoken=YLUZB4EoFXJ5sVcBW938gbtt453mA0sl2VFhLCGEpybPZ8pO7MtQJN6XEpi8AwTi&admin_login_view-current_step=auth&auth-username=admin&auth-password=admin
+    body: csrfmiddlewaretoken=fIPsdwba9HsFtAJe1jMxdAzxN3WUmlHKwmUOVe3P0FbSAkSOc7dJKzK9V9L2CBBw&admin_login_view-current_step=auth&auth-username=admin&auth-password=admin
     headers:
       Accept:
       - '*/*'
@@ -137,11 +136,11 @@ interactions:
       Content-Type:
       - application/x-www-form-urlencoded
       Cookie:
-      - csrftoken=ekVskIcqULCUHnnnlNASDMNEKupWaGB7; openproduct_sessionid=0lolx2xmh8vcpivm4j04eky4iilc51fl
+      - csrftoken=rOfwSS2P18TnhUjKlYBmH9lMigZiqq4W; openproduct_sessionid=b9jtswy9vlyqp2an3st0859fmmoo23r5
       Referer:
       - http://localhost:8340/admin/login/
       User-Agent:
-      - OpenProductClient/0.1.0
+      - OpenProductClient/0.1.1
     method: POST
     uri: http://localhost:8340/admin/login/
   response:
@@ -153,26 +152,25 @@ interactions:
       Content-Length:
       - '0'
       Content-Security-Policy:
-      - 'base-uri ''self''; style-src ''self'' ''unsafe-inline'' fonts.googleapis.com;
-        worker-src ''self'' blob:; script-src ''self'' ''unsafe-inline''; frame-ancestors
-        ''none''; default-src ''self''; frame-src ''self''; img-src ''self'' data:
-        cdn.redoc.ly; form-action ''self''; object-src ''none''; font-src ''self''
-        fonts.gstatic.com'
+      - 'frame-src ''self''; worker-src ''self'' blob:; font-src ''self'' fonts.gstatic.com;
+        form-action ''self''; script-src ''self'' ''unsafe-inline''; frame-ancestors
+        ''none''; default-src ''self''; style-src ''self'' ''unsafe-inline'' fonts.googleapis.com;
+        img-src ''self'' data: cdn.redoc.ly; object-src ''none''; base-uri ''self'''
       Content-Type:
       - text/html; charset=utf-8
       Cross-Origin-Opener-Policy:
       - same-origin
       Expires:
-      - Fri, 04 Dec 2026 17:25:08 GMT
+      - Wed, 16 Dec 2026 13:24:53 GMT
       Location:
       - /admin/
       Referrer-Policy:
       - same-origin
       Set-Cookie:
-      - csrftoken=fCLJlF5XFP1giBrJMOVrilsDJfcQhwEl; expires=Fri, 03 Dec 2027 17:25:08
+      - csrftoken=qP5ijVcpgPlZhcao43w5gyzDo8Nz18Uv; expires=Wed, 15 Dec 2027 13:24:53
         GMT; HttpOnly; Max-Age=31449600; Path=/; SameSite=Strict
-      - openproduct_sessionid=qqma8q2crz26gg83ekyl8z8wjo4508xm; expires=Sat, 05 Dec
-        2026 01:25:08 GMT; HttpOnly; Max-Age=28800; Path=/; SameSite=Lax
+      - openproduct_sessionid=eyi7w3c5g1hc1k0pcsi6f2m21hd1jlpd; expires=Wed, 16 Dec
+        2026 21:24:53 GMT; HttpOnly; Max-Age=28800; Path=/; SameSite=Lax
       Vary:
       - Cookie, origin
       X-Content-Type-Options:
@@ -194,9 +192,9 @@ interactions:
       Connection:
       - keep-alive
       Cookie:
-      - csrftoken=fCLJlF5XFP1giBrJMOVrilsDJfcQhwEl; openproduct_sessionid=qqma8q2crz26gg83ekyl8z8wjo4508xm
+      - csrftoken=qP5ijVcpgPlZhcao43w5gyzDo8Nz18Uv; openproduct_sessionid=eyi7w3c5g1hc1k0pcsi6f2m21hd1jlpd
       User-Agent:
-      - OpenProductClient/0.1.0
+      - OpenProductClient/0.1.1
     method: GET
     uri: http://localhost:8340/admin/producttypen/contentlabel/add/
   response:
@@ -233,7 +231,7 @@ interactions:
         dashboard\n      \n    </a> /\n    \n    \n    \n        <a href=\"/admin/mfa/\">Account
         beveiliging</a> /\n    \n    \n        <a href=\"/admin/password_change/\">Verander
         wachtwoord</a> /\n    \n\n    <form id=\"logout-form\" method=\"post\" action=\"/admin/logout/\">\n
-        \       <input type=\"hidden\" name=\"csrfmiddlewaretoken\" value=\"BNn0Yy4m4ZpXcB6hennbBikYZ9HaFj0dGfYz93Z9zEg3k2nQQ18sJtCryeJQMFuo\">\n
+        \       <input type=\"hidden\" name=\"csrfmiddlewaretoken\" value=\"nECNikQnJAMz7uWue7yNDuc2LYoniAc7DjxVr5SCPfXoewWI80UIJSBvZW1M9yWs\">\n
         \       <button type=\"submit\">log uit</button>\n    </form>\n\n    \n<button
         class=\"theme-toggle\">\n  <span class=\"visually-hidden theme-label-when-auto\">Thema
         wisselen (huidige thema: auto)</span>\n  <span class=\"visually-hidden theme-label-when-light\">Thema
@@ -421,7 +419,7 @@ interactions:
         \       \n          \n        \n        <!-- Content -->\n        <div id=\"content\"
         class=\"colM\">\n          \n          <h1>Label toevoegen</h1>\n          \n
         \         <div id=\"content-main\">\n\n\n\n<form method=\"post\" id=\"contentlabel_form\"
-        novalidate><input type=\"hidden\" name=\"csrfmiddlewaretoken\" value=\"BNn0Yy4m4ZpXcB6hennbBikYZ9HaFj0dGfYz93Z9zEg3k2nQQ18sJtCryeJQMFuo\">\n<div>\n\n\n\n\n\n\n\n
+        novalidate><input type=\"hidden\" name=\"csrfmiddlewaretoken\" value=\"nECNikQnJAMz7uWue7yNDuc2LYoniAc7DjxVr5SCPfXoewWI80UIJSBvZW1M9yWs\">\n<div>\n\n\n\n\n\n\n\n
         \ <fieldset class=\"module aligned \">\n    \n    \n    \n        <div class=\"form-row
         field-naam\">\n            \n            \n                <div>\n                    \n
         \                       <div class=\"flex-container\">\n                            \n
@@ -477,21 +475,20 @@ interactions:
       Content-Length:
       - '22836'
       Content-Security-Policy:
-      - 'base-uri ''self''; style-src ''self'' ''unsafe-inline'' fonts.googleapis.com;
-        worker-src ''self'' blob:; script-src ''self'' ''unsafe-inline''; frame-ancestors
-        ''none''; default-src ''self''; frame-src ''self''; img-src ''self'' data:
-        cdn.redoc.ly; form-action ''self''; object-src ''none''; font-src ''self''
-        fonts.gstatic.com'
+      - 'frame-src ''self''; worker-src ''self'' blob:; font-src ''self'' fonts.gstatic.com;
+        form-action ''self''; script-src ''self'' ''unsafe-inline''; frame-ancestors
+        ''none''; default-src ''self''; style-src ''self'' ''unsafe-inline'' fonts.googleapis.com;
+        img-src ''self'' data: cdn.redoc.ly; object-src ''none''; base-uri ''self'''
       Content-Type:
       - text/html; charset=utf-8
       Cross-Origin-Opener-Policy:
       - same-origin
       Expires:
-      - Fri, 04 Dec 2026 17:25:08 GMT
+      - Wed, 16 Dec 2026 13:24:53 GMT
       Referrer-Policy:
       - same-origin
       Set-Cookie:
-      - csrftoken=fCLJlF5XFP1giBrJMOVrilsDJfcQhwEl; expires=Fri, 03 Dec 2027 17:25:08
+      - csrftoken=qP5ijVcpgPlZhcao43w5gyzDo8Nz18Uv; expires=Wed, 15 Dec 2027 13:24:53
         GMT; HttpOnly; Max-Age=31449600; Path=/; SameSite=Strict
       Vary:
       - Cookie, origin
@@ -503,7 +500,7 @@ interactions:
       code: 200
       message: OK
 - request:
-    body: csrfmiddlewaretoken=BNn0Yy4m4ZpXcB6hennbBikYZ9HaFj0dGfYz93Z9zEg3k2nQQ18sJtCryeJQMFuo&naam=Voorwaarden
+    body: csrfmiddlewaretoken=nECNikQnJAMz7uWue7yNDuc2LYoniAc7DjxVr5SCPfXoewWI80UIJSBvZW1M9yWs&naam=Voorwaarden
     headers:
       Accept:
       - '*/*'
@@ -518,9 +515,9 @@ interactions:
       Content-Type:
       - application/x-www-form-urlencoded
       Cookie:
-      - csrftoken=fCLJlF5XFP1giBrJMOVrilsDJfcQhwEl; openproduct_sessionid=qqma8q2crz26gg83ekyl8z8wjo4508xm
+      - csrftoken=qP5ijVcpgPlZhcao43w5gyzDo8Nz18Uv; openproduct_sessionid=eyi7w3c5g1hc1k0pcsi6f2m21hd1jlpd
       User-Agent:
-      - OpenProductClient/0.1.0
+      - OpenProductClient/0.1.1
     method: POST
     uri: http://localhost:8340/admin/producttypen/contentlabel/add/
   response:
@@ -532,23 +529,22 @@ interactions:
       Content-Length:
       - '0'
       Content-Security-Policy:
-      - 'base-uri ''self''; style-src ''self'' ''unsafe-inline'' fonts.googleapis.com;
-        worker-src ''self'' blob:; script-src ''self'' ''unsafe-inline''; frame-ancestors
-        ''none''; default-src ''self''; frame-src ''self''; img-src ''self'' data:
-        cdn.redoc.ly; form-action ''self''; object-src ''none''; font-src ''self''
-        fonts.gstatic.com'
+      - 'frame-src ''self''; worker-src ''self'' blob:; font-src ''self'' fonts.gstatic.com;
+        form-action ''self''; script-src ''self'' ''unsafe-inline''; frame-ancestors
+        ''none''; default-src ''self''; style-src ''self'' ''unsafe-inline'' fonts.googleapis.com;
+        img-src ''self'' data: cdn.redoc.ly; object-src ''none''; base-uri ''self'''
       Content-Type:
       - text/html; charset=utf-8
       Cross-Origin-Opener-Policy:
       - same-origin
       Expires:
-      - Fri, 04 Dec 2026 17:25:08 GMT
+      - Wed, 16 Dec 2026 13:24:53 GMT
       Location:
       - /admin/producttypen/contentlabel/
       Referrer-Policy:
       - same-origin
       Set-Cookie:
-      - messages=.eJwdzD0PgjAQgOG_crm58YTERBNkcmR2AULO9gQMvZK2aPz3fizv9rxti8PwSEEHLynxKGgKUx4MXgQavskC3Vbui2PFMEW5nzskdn5WWmNwm835vYqSDZpF8_IDVJCdWEehDutrCPHFHJ1oRVz_XyeYE3jJkDZrJUEOMsrzG7dDg9j3H3-xMhM:1xZX1w:Epr_fOtORmGWp35Agp7ICV4hpZtBnm5ew6YqddnAvZA;
+      - messages=.eJwdzD0PgjAQgOG_crm58YTERBNkcmR2AULO9gQMvZK2aPz3fizv9rxti8PwSEEHLynxKGgKUx4MXgQavskC3Vbui2PFMEW5nzskdn5WWmNwm835vYqSDZpF8_IDVJCdWEehDutrCPHFHJ1oRVz_XyeYE3jJkDZrJUEOMsrzG7dDg9j3H3-xMhM:1xdp01:WSaL35ovtBNEvazJ38YJagRP8PVuEOVszaqnHwD6hN0;
         HttpOnly; Path=/; SameSite=Lax
       Vary:
       - origin, Cookie
@@ -571,10 +567,10 @@ interactions:
       Connection:
       - keep-alive
       Cookie:
-      - csrftoken=fCLJlF5XFP1giBrJMOVrilsDJfcQhwEl; openproduct_sessionid=qqma8q2crz26gg83ekyl8z8wjo4508xm;
-        messages=.eJwdzD0PgjAQgOG_crm58YTERBNkcmR2AULO9gQMvZK2aPz3fizv9rxti8PwSEEHLynxKGgKUx4MXgQavskC3Vbui2PFMEW5nzskdn5WWmNwm835vYqSDZpF8_IDVJCdWEehDutrCPHFHJ1oRVz_XyeYE3jJkDZrJUEOMsrzG7dDg9j3H3-xMhM:1xZX1w:Epr_fOtORmGWp35Agp7ICV4hpZtBnm5ew6YqddnAvZA
+      - csrftoken=qP5ijVcpgPlZhcao43w5gyzDo8Nz18Uv; openproduct_sessionid=eyi7w3c5g1hc1k0pcsi6f2m21hd1jlpd;
+        messages=.eJwdzD0PgjAQgOG_crm58YTERBNkcmR2AULO9gQMvZK2aPz3fizv9rxti8PwSEEHLynxKGgKUx4MXgQavskC3Vbui2PFMEW5nzskdn5WWmNwm835vYqSDZpF8_IDVJCdWEehDutrCPHFHJ1oRVz_XyeYE3jJkDZrJUEOMsrzG7dDg9j3H3-xMhM:1xdp01:WSaL35ovtBNEvazJ38YJagRP8PVuEOVszaqnHwD6hN0
       User-Agent:
-      - OpenProductClient/0.1.0
+      - OpenProductClient/0.1.1
     method: GET
     uri: http://localhost:8340/admin/producttypen/contentlabel/add/
   response:
@@ -611,7 +607,7 @@ interactions:
         dashboard\n      \n    </a> /\n    \n    \n    \n        <a href=\"/admin/mfa/\">Account
         beveiliging</a> /\n    \n    \n        <a href=\"/admin/password_change/\">Verander
         wachtwoord</a> /\n    \n\n    <form id=\"logout-form\" method=\"post\" action=\"/admin/logout/\">\n
-        \       <input type=\"hidden\" name=\"csrfmiddlewaretoken\" value=\"j3dGq4bgNaQt0iIi0UGQAfKm4vDZTAsiovOfBz63iPHz8JZRCyr7Iq2PDAFF0WWt\">\n
+        \       <input type=\"hidden\" name=\"csrfmiddlewaretoken\" value=\"GklTyLGe35FSLL2UdDMAcJZwbiegpjDhWZg1HwIt9KQHSN287w8vi7oZpgRFghnC\">\n
         \       <button type=\"submit\">log uit</button>\n    </form>\n\n    \n<button
         class=\"theme-toggle\">\n  <span class=\"visually-hidden theme-label-when-auto\">Thema
         wisselen (huidige thema: auto)</span>\n  <span class=\"visually-hidden theme-label-when-light\">Thema
@@ -802,7 +798,7 @@ interactions:
         \       <!-- Content -->\n        <div id=\"content\" class=\"colM\">\n          \n
         \         <h1>Label toevoegen</h1>\n          \n          <div id=\"content-main\">\n\n\n\n<form
         method=\"post\" id=\"contentlabel_form\" novalidate><input type=\"hidden\"
-        name=\"csrfmiddlewaretoken\" value=\"j3dGq4bgNaQt0iIi0UGQAfKm4vDZTAsiovOfBz63iPHz8JZRCyr7Iq2PDAFF0WWt\">\n<div>\n\n\n\n\n\n\n\n
+        name=\"csrfmiddlewaretoken\" value=\"GklTyLGe35FSLL2UdDMAcJZwbiegpjDhWZg1HwIt9KQHSN287w8vi7oZpgRFghnC\">\n<div>\n\n\n\n\n\n\n\n
         \ <fieldset class=\"module aligned \">\n    \n    \n    \n        <div class=\"form-row
         field-naam\">\n            \n            \n                <div>\n                    \n
         \                       <div class=\"flex-container\">\n                            \n
@@ -858,21 +854,20 @@ interactions:
       Content-Length:
       - '23051'
       Content-Security-Policy:
-      - 'base-uri ''self''; style-src ''self'' ''unsafe-inline'' fonts.googleapis.com;
-        worker-src ''self'' blob:; script-src ''self'' ''unsafe-inline''; frame-ancestors
-        ''none''; default-src ''self''; frame-src ''self''; img-src ''self'' data:
-        cdn.redoc.ly; form-action ''self''; object-src ''none''; font-src ''self''
-        fonts.gstatic.com'
+      - 'frame-src ''self''; worker-src ''self'' blob:; font-src ''self'' fonts.gstatic.com;
+        form-action ''self''; script-src ''self'' ''unsafe-inline''; frame-ancestors
+        ''none''; default-src ''self''; style-src ''self'' ''unsafe-inline'' fonts.googleapis.com;
+        img-src ''self'' data: cdn.redoc.ly; object-src ''none''; base-uri ''self'''
       Content-Type:
       - text/html; charset=utf-8
       Cross-Origin-Opener-Policy:
       - same-origin
       Expires:
-      - Fri, 04 Dec 2026 17:25:08 GMT
+      - Wed, 16 Dec 2026 13:24:53 GMT
       Referrer-Policy:
       - same-origin
       Set-Cookie:
-      - csrftoken=fCLJlF5XFP1giBrJMOVrilsDJfcQhwEl; expires=Fri, 03 Dec 2027 17:25:08
+      - csrftoken=qP5ijVcpgPlZhcao43w5gyzDo8Nz18Uv; expires=Wed, 15 Dec 2027 13:24:53
         GMT; HttpOnly; Max-Age=31449600; Path=/; SameSite=Strict
       - messages=""; expires=Thu, 01 Jan 1970 00:00:00 GMT; Max-Age=0; Path=/; SameSite=Lax
       Vary:
@@ -885,7 +880,7 @@ interactions:
       code: 200
       message: OK
 - request:
-    body: csrfmiddlewaretoken=j3dGq4bgNaQt0iIi0UGQAfKm4vDZTAsiovOfBz63iPHz8JZRCyr7Iq2PDAFF0WWt&naam=Eisen
+    body: csrfmiddlewaretoken=GklTyLGe35FSLL2UdDMAcJZwbiegpjDhWZg1HwIt9KQHSN287w8vi7oZpgRFghnC&naam=Eisen
     headers:
       Accept:
       - '*/*'
@@ -900,9 +895,9 @@ interactions:
       Content-Type:
       - application/x-www-form-urlencoded
       Cookie:
-      - csrftoken=fCLJlF5XFP1giBrJMOVrilsDJfcQhwEl; openproduct_sessionid=qqma8q2crz26gg83ekyl8z8wjo4508xm
+      - csrftoken=qP5ijVcpgPlZhcao43w5gyzDo8Nz18Uv; openproduct_sessionid=eyi7w3c5g1hc1k0pcsi6f2m21hd1jlpd
       User-Agent:
-      - OpenProductClient/0.1.0
+      - OpenProductClient/0.1.1
     method: POST
     uri: http://localhost:8340/admin/producttypen/contentlabel/add/
   response:
@@ -914,23 +909,22 @@ interactions:
       Content-Length:
       - '0'
       Content-Security-Policy:
-      - 'base-uri ''self''; style-src ''self'' ''unsafe-inline'' fonts.googleapis.com;
-        worker-src ''self'' blob:; script-src ''self'' ''unsafe-inline''; frame-ancestors
-        ''none''; default-src ''self''; frame-src ''self''; img-src ''self'' data:
-        cdn.redoc.ly; form-action ''self''; object-src ''none''; font-src ''self''
-        fonts.gstatic.com'
+      - 'frame-src ''self''; worker-src ''self'' blob:; font-src ''self'' fonts.gstatic.com;
+        form-action ''self''; script-src ''self'' ''unsafe-inline''; frame-ancestors
+        ''none''; default-src ''self''; style-src ''self'' ''unsafe-inline'' fonts.googleapis.com;
+        img-src ''self'' data: cdn.redoc.ly; object-src ''none''; base-uri ''self'''
       Content-Type:
       - text/html; charset=utf-8
       Cross-Origin-Opener-Policy:
       - same-origin
       Expires:
-      - Fri, 04 Dec 2026 17:25:08 GMT
+      - Wed, 16 Dec 2026 13:24:53 GMT
       Location:
       - /admin/producttypen/contentlabel/
       Referrer-Policy:
       - same-origin
       Set-Cookie:
-      - messages=.eJwdzN0KgkAQhuFbGeZ4aVIICsyjOusOVGRbv9TQWXHWoLvv5-Q9e96q4rZ9WtR2hpnvwS5z-cHxBXTzd0xUb_k-OxaehhWPc83iu3lUWdbYbSGl9wKVEDVB0_QDkksYvPaQmsvraNBCfPm_nGg0mpHIthBglCJ6vL7pduyYm-YDPXYvgA:1xZX1w:rt-DaNfG6CNRYU6-qFN70E82SkDatxTF5emWSqg6qhU;
+      - messages=.eJwdzN0KgkAQhuFbGeZ4aVIICsyjOusOVGRbv9TQWXHWoLvv5-Q9e96q4rZ9WtR2hpnvwS5z-cHxBXTzd0xUb_k-OxaehhWPc83iu3lUWdbYbSGl9wKVEDVB0_QDkksYvPaQmsvraNBCfPm_nGg0mpHIthBglCJ6vL7pduyYm-YDPXYvgA:1xdp01:5RIwBIRCT6tyo60vZ-Q7tz6pZAAjo2xJ_1ngSOzMSaU;
         HttpOnly; Path=/; SameSite=Lax
       Vary:
       - origin, Cookie
@@ -953,16 +947,16 @@ interactions:
       Connection:
       - keep-alive
       Cookie:
-      - csrftoken=fCLJlF5XFP1giBrJMOVrilsDJfcQhwEl; openproduct_sessionid=qqma8q2crz26gg83ekyl8z8wjo4508xm;
-        messages=.eJwdzN0KgkAQhuFbGeZ4aVIICsyjOusOVGRbv9TQWXHWoLvv5-Q9e96q4rZ9WtR2hpnvwS5z-cHxBXTzd0xUb_k-OxaehhWPc83iu3lUWdbYbSGl9wKVEDVB0_QDkksYvPaQmsvraNBCfPm_nGg0mpHIthBglCJ6vL7pduyYm-YDPXYvgA:1xZX1w:rt-DaNfG6CNRYU6-qFN70E82SkDatxTF5emWSqg6qhU
+      - csrftoken=qP5ijVcpgPlZhcao43w5gyzDo8Nz18Uv; openproduct_sessionid=eyi7w3c5g1hc1k0pcsi6f2m21hd1jlpd;
+        messages=.eJwdzN0KgkAQhuFbGeZ4aVIICsyjOusOVGRbv9TQWXHWoLvv5-Q9e96q4rZ9WtR2hpnvwS5z-cHxBXTzd0xUb_k-OxaehhWPc83iu3lUWdbYbSGl9wKVEDVB0_QDkksYvPaQmsvraNBCfPm_nGg0mpHIthBglCJ6vL7pduyYm-YDPXYvgA:1xdp01:5RIwBIRCT6tyo60vZ-Q7tz6pZAAjo2xJ_1ngSOzMSaU
       User-Agent:
-      - OpenProductClient/0.1.0
+      - OpenProductClient/0.1.1
     method: GET
     uri: http://localhost:8340/producttypen/api/v1/themas
   response:
     body:
-      string: '{"count":1,"next":null,"previous":null,"results":[{"uuid":"72da5b74-def9-40c7-a34a-b7c42152b15f","naam":"Baseline
-        thema","beschrijving":"","gepubliceerd":false,"aanmaak_datum":"2026-12-04T14:11:38.488868+01:00","update_datum":"2026-12-04T14:11:38.488901+01:00","hoofd_thema":null,"producttypen":[]}]}'
+      string: '{"count":1,"next":null,"previous":null,"results":[{"uuid":"d2c6def6-702d-4a89-a81f-b4a909eb00e4","naam":"Baseline
+        thema","beschrijving":"","gepubliceerd":false,"aanmaak_datum":"2026-12-16T14:16:49.980611+01:00","update_datum":"2026-12-16T14:16:49.980648+01:00","hoofd_thema":null,"producttypen":[]}]}'
     headers:
       API-version:
       - 1.8.0
@@ -973,11 +967,10 @@ interactions:
       Content-Length:
       - '300'
       Content-Security-Policy:
-      - 'base-uri ''self''; style-src ''self'' ''unsafe-inline'' fonts.googleapis.com;
-        worker-src ''self'' blob:; script-src ''self'' ''unsafe-inline''; frame-ancestors
-        ''none''; default-src ''self''; frame-src ''self''; img-src ''self'' data:
-        cdn.redoc.ly; form-action ''self''; object-src ''none''; font-src ''self''
-        fonts.gstatic.com'
+      - 'frame-src ''self''; worker-src ''self'' blob:; font-src ''self'' fonts.gstatic.com;
+        form-action ''self''; script-src ''self'' ''unsafe-inline''; frame-ancestors
+        ''none''; default-src ''self''; style-src ''self'' ''unsafe-inline'' fonts.googleapis.com;
+        img-src ''self'' data: cdn.redoc.ly; object-src ''none''; base-uri ''self'''
       Content-Type:
       - application/json
       Cross-Origin-Opener-Policy:
@@ -995,7 +988,7 @@ interactions:
       message: OK
 - request:
     body: '{"naam":"Test producttype","code":"PARKVER","uniforme_product_naam":null,"doelgroep":"interne_organisatie","eigenaar":null,"samenvatting":"Short
-      summary with <script>alert(''XSS'');</script>","publicatie_start_datum":null,"publicatie_eind_datum":null,"thema_uuids":["72da5b74-def9-40c7-a34a-b7c42152b15f"]}'
+      summary with <script>alert(''XSS'');</script>","publicatie_start_datum":null,"publicatie_eind_datum":null,"thema_uuids":["d2c6def6-702d-4a89-a81f-b4a909eb00e4"]}'
     headers:
       Accept:
       - application/json
@@ -1010,17 +1003,17 @@ interactions:
       Content-Type:
       - application/json
       Cookie:
-      - csrftoken=fCLJlF5XFP1giBrJMOVrilsDJfcQhwEl; openproduct_sessionid=qqma8q2crz26gg83ekyl8z8wjo4508xm;
-        messages=.eJwdzN0KgkAQhuFbGeZ4aVIICsyjOusOVGRbv9TQWXHWoLvv5-Q9e96q4rZ9WtR2hpnvwS5z-cHxBXTzd0xUb_k-OxaehhWPc83iu3lUWdbYbSGl9wKVEDVB0_QDkksYvPaQmsvraNBCfPm_nGg0mpHIthBglCJ6vL7pduyYm-YDPXYvgA:1xZX1w:rt-DaNfG6CNRYU6-qFN70E82SkDatxTF5emWSqg6qhU
+      - csrftoken=qP5ijVcpgPlZhcao43w5gyzDo8Nz18Uv; openproduct_sessionid=eyi7w3c5g1hc1k0pcsi6f2m21hd1jlpd;
+        messages=.eJwdzN0KgkAQhuFbGeZ4aVIICsyjOusOVGRbv9TQWXHWoLvv5-Q9e96q4rZ9WtR2hpnvwS5z-cHxBXTzd0xUb_k-OxaehhWPc83iu3lUWdbYbSGl9wKVEDVB0_QDkksYvPaQmsvraNBCfPm_nGg0mpHIthBglCJ6vL7pduyYm-YDPXYvgA:1xdp01:5RIwBIRCT6tyo60vZ-Q7tz6pZAAjo2xJ_1ngSOzMSaU
       User-Agent:
-      - OpenProductClient/0.1.0
+      - OpenProductClient/0.1.1
     method: POST
     uri: http://localhost:8340/producttypen/api/v1/producttypen
   response:
     body:
-      string: '{"uuid":"bfdec88c-226f-4fce-a7fb-bb9f65c67b79","uniforme_product_naam":null,"doelgroep":"interne_organisatie","themas":[{"uuid":"72da5b74-def9-40c7-a34a-b7c42152b15f","naam":"Baseline
-        thema","beschrijving":"","gepubliceerd":false,"aanmaak_datum":"2026-12-04T14:11:38.488868+01:00","update_datum":"2026-12-04T14:11:38.488901+01:00","hoofd_thema":null}],"locaties":[],"organisaties":[],"facetwaarden":[],"eigenaar":null,"contacten":[],"prijzen":[],"links":[],"acties":[],"bestanden":[],"naam":"Test
-        producttype","samenvatting":"Short summary with <script>alert(''XSS'');</script>","taal":"nl","externe_codes":[],"parameters":[],"verbruiksobject_schema":null,"dataobject_schema":null,"gepubliceerd":false,"publicatie_start_datum":null,"publicatie_eind_datum":null,"aanmaak_datum":"2026-12-04T18:25:08.571422+01:00","update_datum":"2026-12-04T18:25:08.571449+01:00","code":"PARKVER","toegestane_statussen":[],"subtypen":[],"keywords":[],"interne_opmerkingen":"","zaaktypen":[],"verzoektypen":[],"processen":[]}'
+      string: '{"uuid":"9bc1894c-efb2-4462-8373-53f9f81d86ed","uniforme_product_naam":null,"doelgroep":"interne_organisatie","themas":[{"uuid":"d2c6def6-702d-4a89-a81f-b4a909eb00e4","naam":"Baseline
+        thema","beschrijving":"","gepubliceerd":false,"aanmaak_datum":"2026-12-16T14:16:49.980611+01:00","update_datum":"2026-12-16T14:16:49.980648+01:00","hoofd_thema":null}],"locaties":[],"organisaties":[],"facetwaarden":[],"eigenaar":null,"contacten":[],"prijzen":[],"links":[],"acties":[],"bestanden":[],"naam":"Test
+        producttype","samenvatting":"Short summary with <script>alert(''XSS'');</script>","taal":"nl","externe_codes":[],"parameters":[],"verbruiksobject_schema":null,"dataobject_schema":null,"gepubliceerd":false,"publicatie_start_datum":null,"publicatie_eind_datum":null,"aanmaak_datum":"2026-12-16T14:24:53.540984+01:00","update_datum":"2026-12-16T14:24:53.541017+01:00","code":"PARKVER","toegestane_statussen":[],"subtypen":[],"keywords":[],"interne_opmerkingen":"","zaaktypen":[],"verzoektypen":[],"processen":[]}'
     headers:
       API-version:
       - 1.8.0
@@ -1031,11 +1024,10 @@ interactions:
       Content-Length:
       - '1004'
       Content-Security-Policy:
-      - 'base-uri ''self''; style-src ''self'' ''unsafe-inline'' fonts.googleapis.com;
-        worker-src ''self'' blob:; script-src ''self'' ''unsafe-inline''; frame-ancestors
-        ''none''; default-src ''self''; frame-src ''self''; img-src ''self'' data:
-        cdn.redoc.ly; form-action ''self''; object-src ''none''; font-src ''self''
-        fonts.gstatic.com'
+      - 'frame-src ''self''; worker-src ''self'' blob:; font-src ''self'' fonts.gstatic.com;
+        form-action ''self''; script-src ''self'' ''unsafe-inline''; frame-ancestors
+        ''none''; default-src ''self''; style-src ''self'' ''unsafe-inline'' fonts.googleapis.com;
+        img-src ''self'' data: cdn.redoc.ly; object-src ''none''; base-uri ''self'''
       Content-Type:
       - application/json
       Cross-Origin-Opener-Policy:
@@ -1053,7 +1045,7 @@ interactions:
       message: Created
 - request:
     body: '{"content":"Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum
-      porttitor pulvinar magna, at maximus diam maximus ut.","producttype_uuid":"bfdec88c-226f-4fce-a7fb-bb9f65c67b79","labels":["Eisen"]}'
+      porttitor pulvinar magna, at maximus diam maximus ut.","producttype_uuid":"9bc1894c-efb2-4462-8373-53f9f81d86ed","labels":["Eisen"]}'
     headers:
       Accept:
       - application/json
@@ -1068,17 +1060,17 @@ interactions:
       Content-Type:
       - application/json
       Cookie:
-      - csrftoken=fCLJlF5XFP1giBrJMOVrilsDJfcQhwEl; openproduct_sessionid=qqma8q2crz26gg83ekyl8z8wjo4508xm;
-        messages=.eJwdzN0KgkAQhuFbGeZ4aVIICsyjOusOVGRbv9TQWXHWoLvv5-Q9e96q4rZ9WtR2hpnvwS5z-cHxBXTzd0xUb_k-OxaehhWPc83iu3lUWdbYbSGl9wKVEDVB0_QDkksYvPaQmsvraNBCfPm_nGg0mpHIthBglCJ6vL7pduyYm-YDPXYvgA:1xZX1w:rt-DaNfG6CNRYU6-qFN70E82SkDatxTF5emWSqg6qhU
+      - csrftoken=qP5ijVcpgPlZhcao43w5gyzDo8Nz18Uv; openproduct_sessionid=eyi7w3c5g1hc1k0pcsi6f2m21hd1jlpd;
+        messages=.eJwdzN0KgkAQhuFbGeZ4aVIICsyjOusOVGRbv9TQWXHWoLvv5-Q9e96q4rZ9WtR2hpnvwS5z-cHxBXTzd0xUb_k-OxaehhWPc83iu3lUWdbYbSGl9wKVEDVB0_QDkksYvPaQmsvraNBCfPm_nGg0mpHIthBglCJ6vL7pduyYm-YDPXYvgA:1xdp01:5RIwBIRCT6tyo60vZ-Q7tz6pZAAjo2xJ_1ngSOzMSaU
       User-Agent:
-      - OpenProductClient/0.1.0
+      - OpenProductClient/0.1.1
     method: POST
     uri: http://localhost:8340/producttypen/api/v1/content
   response:
     body:
-      string: '{"uuid":"663df351-c6d4-4353-93d5-7334689abb65","content":"Lorem ipsum
+      string: '{"uuid":"53b81def-7859-4bca-a206-1a5142abe7cb","content":"Lorem ipsum
         dolor sit amet, consectetur adipiscing elit. Vestibulum porttitor pulvinar
-        magna, at maximus diam maximus ut.","aanvullende_informatie":"","labels":["Eisen"],"producttype_uuid":"bfdec88c-226f-4fce-a7fb-bb9f65c67b79","thema_uuid":null,"taal":"nl"}'
+        magna, at maximus diam maximus ut.","aanvullende_informatie":"","labels":["Eisen"],"producttype_uuid":"9bc1894c-efb2-4462-8373-53f9f81d86ed","thema_uuid":null,"taal":"nl"}'
     headers:
       API-version:
       - 1.8.0
@@ -1089,11 +1081,10 @@ interactions:
       Content-Length:
       - '316'
       Content-Security-Policy:
-      - 'base-uri ''self''; style-src ''self'' ''unsafe-inline'' fonts.googleapis.com;
-        worker-src ''self'' blob:; script-src ''self'' ''unsafe-inline''; frame-ancestors
-        ''none''; default-src ''self''; frame-src ''self''; img-src ''self'' data:
-        cdn.redoc.ly; form-action ''self''; object-src ''none''; font-src ''self''
-        fonts.gstatic.com'
+      - 'frame-src ''self''; worker-src ''self'' blob:; font-src ''self'' fonts.gstatic.com;
+        form-action ''self''; script-src ''self'' ''unsafe-inline''; frame-ancestors
+        ''none''; default-src ''self''; style-src ''self'' ''unsafe-inline'' fonts.googleapis.com;
+        img-src ''self'' data: cdn.redoc.ly; object-src ''none''; base-uri ''self'''
       Content-Type:
       - application/json
       Cross-Origin-Opener-Policy:
@@ -1111,7 +1102,7 @@ interactions:
       message: Created
 - request:
     body: '{"content":"Praesent gravida est ipsum, a commodo risus vulputate eu. Quisque
-      sollicitudin ex in leo fermentum aliquet.","producttype_uuid":"bfdec88c-226f-4fce-a7fb-bb9f65c67b79","labels":["Voorwaarden"]}'
+      sollicitudin ex in leo fermentum aliquet.","producttype_uuid":"9bc1894c-efb2-4462-8373-53f9f81d86ed","labels":["Voorwaarden"]}'
     headers:
       Accept:
       - application/json
@@ -1126,17 +1117,17 @@ interactions:
       Content-Type:
       - application/json
       Cookie:
-      - csrftoken=fCLJlF5XFP1giBrJMOVrilsDJfcQhwEl; openproduct_sessionid=qqma8q2crz26gg83ekyl8z8wjo4508xm;
-        messages=.eJwdzN0KgkAQhuFbGeZ4aVIICsyjOusOVGRbv9TQWXHWoLvv5-Q9e96q4rZ9WtR2hpnvwS5z-cHxBXTzd0xUb_k-OxaehhWPc83iu3lUWdbYbSGl9wKVEDVB0_QDkksYvPaQmsvraNBCfPm_nGg0mpHIthBglCJ6vL7pduyYm-YDPXYvgA:1xZX1w:rt-DaNfG6CNRYU6-qFN70E82SkDatxTF5emWSqg6qhU
+      - csrftoken=qP5ijVcpgPlZhcao43w5gyzDo8Nz18Uv; openproduct_sessionid=eyi7w3c5g1hc1k0pcsi6f2m21hd1jlpd;
+        messages=.eJwdzN0KgkAQhuFbGeZ4aVIICsyjOusOVGRbv9TQWXHWoLvv5-Q9e96q4rZ9WtR2hpnvwS5z-cHxBXTzd0xUb_k-OxaehhWPc83iu3lUWdbYbSGl9wKVEDVB0_QDkksYvPaQmsvraNBCfPm_nGg0mpHIthBglCJ6vL7pduyYm-YDPXYvgA:1xdp01:5RIwBIRCT6tyo60vZ-Q7tz6pZAAjo2xJ_1ngSOzMSaU
       User-Agent:
-      - OpenProductClient/0.1.0
+      - OpenProductClient/0.1.1
     method: POST
     uri: http://localhost:8340/producttypen/api/v1/content
   response:
     body:
-      string: '{"uuid":"fee18095-9326-4282-a540-f28dbe7175ed","content":"Praesent
+      string: '{"uuid":"73fc72b6-0dce-4196-8b7e-dc7277ffd886","content":"Praesent
         gravida est ipsum, a commodo risus vulputate eu. Quisque sollicitudin ex in
-        leo fermentum aliquet.","aanvullende_informatie":"","labels":["Voorwaarden"],"producttype_uuid":"bfdec88c-226f-4fce-a7fb-bb9f65c67b79","thema_uuid":null,"taal":"nl"}'
+        leo fermentum aliquet.","aanvullende_informatie":"","labels":["Voorwaarden"],"producttype_uuid":"9bc1894c-efb2-4462-8373-53f9f81d86ed","thema_uuid":null,"taal":"nl"}'
     headers:
       API-version:
       - 1.8.0
@@ -1147,11 +1138,10 @@ interactions:
       Content-Length:
       - '308'
       Content-Security-Policy:
-      - 'base-uri ''self''; style-src ''self'' ''unsafe-inline'' fonts.googleapis.com;
-        worker-src ''self'' blob:; script-src ''self'' ''unsafe-inline''; frame-ancestors
-        ''none''; default-src ''self''; frame-src ''self''; img-src ''self'' data:
-        cdn.redoc.ly; form-action ''self''; object-src ''none''; font-src ''self''
-        fonts.gstatic.com'
+      - 'frame-src ''self''; worker-src ''self'' blob:; font-src ''self'' fonts.gstatic.com;
+        form-action ''self''; script-src ''self'' ''unsafe-inline''; frame-ancestors
+        ''none''; default-src ''self''; style-src ''self'' ''unsafe-inline'' fonts.googleapis.com;
+        img-src ''self'' data: cdn.redoc.ly; object-src ''none''; base-uri ''self'''
       Content-Type:
       - application/json
       Cross-Origin-Opener-Policy:
@@ -1179,17 +1169,17 @@ interactions:
       Connection:
       - keep-alive
       Cookie:
-      - csrftoken=fCLJlF5XFP1giBrJMOVrilsDJfcQhwEl; openproduct_sessionid=qqma8q2crz26gg83ekyl8z8wjo4508xm;
-        messages=.eJwdzN0KgkAQhuFbGeZ4aVIICsyjOusOVGRbv9TQWXHWoLvv5-Q9e96q4rZ9WtR2hpnvwS5z-cHxBXTzd0xUb_k-OxaehhWPc83iu3lUWdbYbSGl9wKVEDVB0_QDkksYvPaQmsvraNBCfPm_nGg0mpHIthBglCJ6vL7pduyYm-YDPXYvgA:1xZX1w:rt-DaNfG6CNRYU6-qFN70E82SkDatxTF5emWSqg6qhU
+      - csrftoken=qP5ijVcpgPlZhcao43w5gyzDo8Nz18Uv; openproduct_sessionid=eyi7w3c5g1hc1k0pcsi6f2m21hd1jlpd;
+        messages=.eJwdzN0KgkAQhuFbGeZ4aVIICsyjOusOVGRbv9TQWXHWoLvv5-Q9e96q4rZ9WtR2hpnvwS5z-cHxBXTzd0xUb_k-OxaehhWPc83iu3lUWdbYbSGl9wKVEDVB0_QDkksYvPaQmsvraNBCfPm_nGg0mpHIthBglCJ6vL7pduyYm-YDPXYvgA:1xdp01:5RIwBIRCT6tyo60vZ-Q7tz6pZAAjo2xJ_1ngSOzMSaU
       User-Agent:
-      - OpenProductClient/0.1.0
+      - OpenProductClient/0.1.1
     method: GET
-    uri: http://localhost:8340/producttypen/api/v1/producttypen/bfdec88c-226f-4fce-a7fb-bb9f65c67b79/content
+    uri: http://localhost:8340/producttypen/api/v1/producttypen/9bc1894c-efb2-4462-8373-53f9f81d86ed/content
   response:
     body:
-      string: '[{"uuid":"663df351-c6d4-4353-93d5-7334689abb65","taal":"nl","content":"Lorem
+      string: '[{"uuid":"53b81def-7859-4bca-a206-1a5142abe7cb","taal":"nl","content":"Lorem
         ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum porttitor pulvinar
-        magna, at maximus diam maximus ut.","aanvullende_informatie":"","labels":["Eisen"]},{"uuid":"fee18095-9326-4282-a540-f28dbe7175ed","taal":"nl","content":"Praesent
+        magna, at maximus diam maximus ut.","aanvullende_informatie":"","labels":["Eisen"]},{"uuid":"73fc72b6-0dce-4196-8b7e-dc7277ffd886","taal":"nl","content":"Praesent
         gravida est ipsum, a commodo risus vulputate eu. Quisque sollicitudin ex in
         leo fermentum aliquet.","aanvullende_informatie":"","labels":["Voorwaarden"]}]'
     headers:
@@ -1202,11 +1192,10 @@ interactions:
       Content-Length:
       - '475'
       Content-Security-Policy:
-      - 'base-uri ''self''; style-src ''self'' ''unsafe-inline'' fonts.googleapis.com;
-        worker-src ''self'' blob:; script-src ''self'' ''unsafe-inline''; frame-ancestors
-        ''none''; default-src ''self''; frame-src ''self''; img-src ''self'' data:
-        cdn.redoc.ly; form-action ''self''; object-src ''none''; font-src ''self''
-        fonts.gstatic.com'
+      - 'frame-src ''self''; worker-src ''self'' blob:; font-src ''self'' fonts.gstatic.com;
+        form-action ''self''; script-src ''self'' ''unsafe-inline''; frame-ancestors
+        ''none''; default-src ''self''; style-src ''self'' ''unsafe-inline'' fonts.googleapis.com;
+        img-src ''self'' data: cdn.redoc.ly; object-src ''none''; base-uri ''self'''
       Content-Type:
       - application/json
       Cross-Origin-Opener-Policy:
@@ -1234,15 +1223,15 @@ interactions:
       Connection:
       - keep-alive
       Cookie:
-      - csrftoken=fCLJlF5XFP1giBrJMOVrilsDJfcQhwEl; openproduct_sessionid=qqma8q2crz26gg83ekyl8z8wjo4508xm;
-        messages=.eJwdzN0KgkAQhuFbGeZ4aVIICsyjOusOVGRbv9TQWXHWoLvv5-Q9e96q4rZ9WtR2hpnvwS5z-cHxBXTzd0xUb_k-OxaehhWPc83iu3lUWdbYbSGl9wKVEDVB0_QDkksYvPaQmsvraNBCfPm_nGg0mpHIthBglCJ6vL7pduyYm-YDPXYvgA:1xZX1w:rt-DaNfG6CNRYU6-qFN70E82SkDatxTF5emWSqg6qhU
+      - csrftoken=qP5ijVcpgPlZhcao43w5gyzDo8Nz18Uv; openproduct_sessionid=eyi7w3c5g1hc1k0pcsi6f2m21hd1jlpd;
+        messages=.eJwdzN0KgkAQhuFbGeZ4aVIICsyjOusOVGRbv9TQWXHWoLvv5-Q9e96q4rZ9WtR2hpnvwS5z-cHxBXTzd0xUb_k-OxaehhWPc83iu3lUWdbYbSGl9wKVEDVB0_QDkksYvPaQmsvraNBCfPm_nGg0mpHIthBglCJ6vL7pduyYm-YDPXYvgA:1xdp01:5RIwBIRCT6tyo60vZ-Q7tz6pZAAjo2xJ_1ngSOzMSaU
       User-Agent:
-      - OpenProductClient/0.1.0
+      - OpenProductClient/0.1.1
     method: GET
-    uri: http://localhost:8340/producttypen/api/v1/producttypen/bfdec88c-226f-4fce-a7fb-bb9f65c67b79/content?labels=Voorwaarden
+    uri: http://localhost:8340/producttypen/api/v1/producttypen/9bc1894c-efb2-4462-8373-53f9f81d86ed/content?labels=Voorwaarden
   response:
     body:
-      string: '[{"uuid":"fee18095-9326-4282-a540-f28dbe7175ed","taal":"nl","content":"Praesent
+      string: '[{"uuid":"73fc72b6-0dce-4196-8b7e-dc7277ffd886","taal":"nl","content":"Praesent
         gravida est ipsum, a commodo risus vulputate eu. Quisque sollicitudin ex in
         leo fermentum aliquet.","aanvullende_informatie":"","labels":["Voorwaarden"]}]'
     headers:
@@ -1255,11 +1244,10 @@ interactions:
       Content-Length:
       - '234'
       Content-Security-Policy:
-      - 'base-uri ''self''; style-src ''self'' ''unsafe-inline'' fonts.googleapis.com;
-        worker-src ''self'' blob:; script-src ''self'' ''unsafe-inline''; frame-ancestors
-        ''none''; default-src ''self''; frame-src ''self''; img-src ''self'' data:
-        cdn.redoc.ly; form-action ''self''; object-src ''none''; font-src ''self''
-        fonts.gstatic.com'
+      - 'frame-src ''self''; worker-src ''self'' blob:; font-src ''self'' fonts.gstatic.com;
+        form-action ''self''; script-src ''self'' ''unsafe-inline''; frame-ancestors
+        ''none''; default-src ''self''; style-src ''self'' ''unsafe-inline'' fonts.googleapis.com;
+        img-src ''self'' data: cdn.redoc.ly; object-src ''none''; base-uri ''self'''
       Content-Type:
       - application/json
       Cross-Origin-Opener-Policy:

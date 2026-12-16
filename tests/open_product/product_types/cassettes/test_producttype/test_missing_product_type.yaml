@@ -11,13 +11,13 @@ interactions:
       Connection:
       - keep-alive
       User-Agent:
-      - OpenProductClient/0.1.0
+      - OpenProductClient/0.1.1
     method: GET
     uri: http://localhost:8340/producttypen/api/v1/producttypen/cbbae448-42fb-4046-bd38-465563b6527d
   response:
     body:
       string: '{"type":"http://localhost:8340/ref/fouten/NotFound/","code":"not_found","title":"Niet
-        gevonden.","status":404,"detail":"Niet gevonden.","instance":"urn:uuid:9bef12a9-4714-4ba7-93ee-069c8bafdfd6"}'
+        gevonden.","status":404,"detail":"Niet gevonden.","instance":"urn:uuid:e76f6458-450c-4e3a-b03e-6582eaa7faad"}'
     headers:
       API-version:
       - 1.8.0
@@ -28,10 +28,10 @@ interactions:
       Content-Length:
       - '195'
       Content-Security-Policy:
-      - 'base-uri ''self''; frame-ancestors ''none''; worker-src ''self'' blob:; font-src
-        ''self'' fonts.gstatic.com; object-src ''none''; form-action ''self''; default-src
-        ''self''; style-src ''self'' ''unsafe-inline'' fonts.googleapis.com; script-src
-        ''self'' ''unsafe-inline''; frame-src ''self''; img-src ''self'' data: cdn.redoc.ly'
+      - 'frame-src ''self''; worker-src ''self'' blob:; font-src ''self'' fonts.gstatic.com;
+        form-action ''self''; script-src ''self'' ''unsafe-inline''; frame-ancestors
+        ''none''; default-src ''self''; style-src ''self'' ''unsafe-inline'' fonts.googleapis.com;
+        img-src ''self'' data: cdn.redoc.ly; object-src ''none''; base-uri ''self'''
       Content-Type:
       - application/json
       Cross-Origin-Opener-Policy:

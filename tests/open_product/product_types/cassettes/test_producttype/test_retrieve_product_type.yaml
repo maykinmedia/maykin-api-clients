@@ -11,13 +11,13 @@ interactions:
       Connection:
       - keep-alive
       User-Agent:
-      - OpenProductClient/0.1.0
+      - OpenProductClient/0.1.1
     method: GET
     uri: http://localhost:8340/producttypen/api/v1/themas
   response:
     body:
-      string: '{"count":1,"next":null,"previous":null,"results":[{"uuid":"72da5b74-def9-40c7-a34a-b7c42152b15f","naam":"Baseline
-        thema","beschrijving":"","gepubliceerd":false,"aanmaak_datum":"2026-12-04T14:11:38.488868+01:00","update_datum":"2026-12-04T14:11:38.488901+01:00","hoofd_thema":null,"producttypen":[]}]}'
+      string: '{"count":1,"next":null,"previous":null,"results":[{"uuid":"d2c6def6-702d-4a89-a81f-b4a909eb00e4","naam":"Baseline
+        thema","beschrijving":"","gepubliceerd":false,"aanmaak_datum":"2026-12-16T14:16:49.980611+01:00","update_datum":"2026-12-16T14:16:49.980648+01:00","hoofd_thema":null,"producttypen":[]}]}'
     headers:
       API-version:
       - 1.8.0
@@ -28,11 +28,10 @@ interactions:
       Content-Length:
       - '300'
       Content-Security-Policy:
-      - 'base-uri ''self''; style-src ''self'' ''unsafe-inline'' fonts.googleapis.com;
-        worker-src ''self'' blob:; script-src ''self'' ''unsafe-inline''; frame-ancestors
-        ''none''; default-src ''self''; frame-src ''self''; img-src ''self'' data:
-        cdn.redoc.ly; form-action ''self''; object-src ''none''; font-src ''self''
-        fonts.gstatic.com'
+      - 'frame-src ''self''; worker-src ''self'' blob:; font-src ''self'' fonts.gstatic.com;
+        form-action ''self''; script-src ''self'' ''unsafe-inline''; frame-ancestors
+        ''none''; default-src ''self''; style-src ''self'' ''unsafe-inline'' fonts.googleapis.com;
+        img-src ''self'' data: cdn.redoc.ly; object-src ''none''; base-uri ''self'''
       Content-Type:
       - application/json
       Cross-Origin-Opener-Policy:
@@ -50,7 +49,7 @@ interactions:
       message: OK
 - request:
     body: '{"naam":"Test producttype","code":"PARKVER","uniforme_product_naam":null,"doelgroep":"interne_organisatie","eigenaar":null,"samenvatting":"Short
-      summary with <script>alert(''XSS'');</script>","publicatie_start_datum":null,"publicatie_eind_datum":null,"thema_uuids":["72da5b74-def9-40c7-a34a-b7c42152b15f"]}'
+      summary with <script>alert(''XSS'');</script>","publicatie_start_datum":null,"publicatie_eind_datum":null,"thema_uuids":["d2c6def6-702d-4a89-a81f-b4a909eb00e4"]}'
     headers:
       Accept:
       - application/json
@@ -65,14 +64,14 @@ interactions:
       Content-Type:
       - application/json
       User-Agent:
-      - OpenProductClient/0.1.0
+      - OpenProductClient/0.1.1
     method: POST
     uri: http://localhost:8340/producttypen/api/v1/producttypen
   response:
     body:
-      string: '{"uuid":"909572e4-261e-47d7-8ff0-71eefadf5b9a","uniforme_product_naam":null,"doelgroep":"interne_organisatie","themas":[{"uuid":"72da5b74-def9-40c7-a34a-b7c42152b15f","naam":"Baseline
-        thema","beschrijving":"","gepubliceerd":false,"aanmaak_datum":"2026-12-04T14:11:38.488868+01:00","update_datum":"2026-12-04T14:11:38.488901+01:00","hoofd_thema":null}],"locaties":[],"organisaties":[],"facetwaarden":[],"eigenaar":null,"contacten":[],"prijzen":[],"links":[],"acties":[],"bestanden":[],"naam":"Test
-        producttype","samenvatting":"Short summary with <script>alert(''XSS'');</script>","taal":"nl","externe_codes":[],"parameters":[],"verbruiksobject_schema":null,"dataobject_schema":null,"gepubliceerd":false,"publicatie_start_datum":null,"publicatie_eind_datum":null,"aanmaak_datum":"2026-12-04T18:25:05.429433+01:00","update_datum":"2026-12-04T18:25:05.429466+01:00","code":"PARKVER","toegestane_statussen":[],"subtypen":[],"keywords":[],"interne_opmerkingen":"","zaaktypen":[],"verzoektypen":[],"processen":[]}'
+      string: '{"uuid":"b8f36ec7-fde7-4aa3-a60c-f5060ca61732","uniforme_product_naam":null,"doelgroep":"interne_organisatie","themas":[{"uuid":"d2c6def6-702d-4a89-a81f-b4a909eb00e4","naam":"Baseline
+        thema","beschrijving":"","gepubliceerd":false,"aanmaak_datum":"2026-12-16T14:16:49.980611+01:00","update_datum":"2026-12-16T14:16:49.980648+01:00","hoofd_thema":null}],"locaties":[],"organisaties":[],"facetwaarden":[],"eigenaar":null,"contacten":[],"prijzen":[],"links":[],"acties":[],"bestanden":[],"naam":"Test
+        producttype","samenvatting":"Short summary with <script>alert(''XSS'');</script>","taal":"nl","externe_codes":[],"parameters":[],"verbruiksobject_schema":null,"dataobject_schema":null,"gepubliceerd":false,"publicatie_start_datum":null,"publicatie_eind_datum":null,"aanmaak_datum":"2026-12-16T14:24:50.065711+01:00","update_datum":"2026-12-16T14:24:50.065725+01:00","code":"PARKVER","toegestane_statussen":[],"subtypen":[],"keywords":[],"interne_opmerkingen":"","zaaktypen":[],"verzoektypen":[],"processen":[]}'
     headers:
       API-version:
       - 1.8.0
@@ -83,11 +82,10 @@ interactions:
       Content-Length:
       - '1004'
       Content-Security-Policy:
-      - 'base-uri ''self''; style-src ''self'' ''unsafe-inline'' fonts.googleapis.com;
-        worker-src ''self'' blob:; script-src ''self'' ''unsafe-inline''; frame-ancestors
-        ''none''; default-src ''self''; frame-src ''self''; img-src ''self'' data:
-        cdn.redoc.ly; form-action ''self''; object-src ''none''; font-src ''self''
-        fonts.gstatic.com'
+      - 'frame-src ''self''; worker-src ''self'' blob:; font-src ''self'' fonts.gstatic.com;
+        form-action ''self''; script-src ''self'' ''unsafe-inline''; frame-ancestors
+        ''none''; default-src ''self''; style-src ''self'' ''unsafe-inline'' fonts.googleapis.com;
+        img-src ''self'' data: cdn.redoc.ly; object-src ''none''; base-uri ''self'''
       Content-Type:
       - application/json
       Cross-Origin-Opener-Policy:
@@ -115,14 +113,14 @@ interactions:
       Connection:
       - keep-alive
       User-Agent:
-      - OpenProductClient/0.1.0
+      - OpenProductClient/0.1.1
     method: GET
     uri: http://localhost:8340/producttypen/api/v1/themas
   response:
     body:
-      string: '{"count":1,"next":null,"previous":null,"results":[{"uuid":"72da5b74-def9-40c7-a34a-b7c42152b15f","naam":"Baseline
-        thema","beschrijving":"","gepubliceerd":false,"aanmaak_datum":"2026-12-04T14:11:38.488868+01:00","update_datum":"2026-12-04T14:11:38.488901+01:00","hoofd_thema":null,"producttypen":[{"uuid":"909572e4-261e-47d7-8ff0-71eefadf5b9a","code":"PARKVER","naam":"Test
-        producttype","keywords":[],"uniforme_product_naam":null,"toegestane_statussen":[],"gepubliceerd":false,"publicatie_start_datum":null,"publicatie_eind_datum":null,"aanmaak_datum":"2026-12-04T18:25:05.429433+01:00","update_datum":"2026-12-04T18:25:05.429466+01:00","taal":"nl"}]}]}'
+      string: '{"count":1,"next":null,"previous":null,"results":[{"uuid":"d2c6def6-702d-4a89-a81f-b4a909eb00e4","naam":"Baseline
+        thema","beschrijving":"","gepubliceerd":false,"aanmaak_datum":"2026-12-16T14:16:49.980611+01:00","update_datum":"2026-12-16T14:16:49.980648+01:00","hoofd_thema":null,"producttypen":[{"uuid":"b8f36ec7-fde7-4aa3-a60c-f5060ca61732","code":"PARKVER","naam":"Test
+        producttype","keywords":[],"uniforme_product_naam":null,"toegestane_statussen":[],"gepubliceerd":false,"publicatie_start_datum":null,"publicatie_eind_datum":null,"aanmaak_datum":"2026-12-16T14:24:50.065711+01:00","update_datum":"2026-12-16T14:24:50.065725+01:00","taal":"nl"}]}]}'
     headers:
       API-version:
       - 1.8.0
@@ -133,11 +131,10 @@ interactions:
       Content-Length:
       - '652'
       Content-Security-Policy:
-      - 'base-uri ''self''; style-src ''self'' ''unsafe-inline'' fonts.googleapis.com;
-        worker-src ''self'' blob:; script-src ''self'' ''unsafe-inline''; frame-ancestors
-        ''none''; default-src ''self''; frame-src ''self''; img-src ''self'' data:
-        cdn.redoc.ly; form-action ''self''; object-src ''none''; font-src ''self''
-        fonts.gstatic.com'
+      - 'frame-src ''self''; worker-src ''self'' blob:; font-src ''self'' fonts.gstatic.com;
+        form-action ''self''; script-src ''self'' ''unsafe-inline''; frame-ancestors
+        ''none''; default-src ''self''; style-src ''self'' ''unsafe-inline'' fonts.googleapis.com;
+        img-src ''self'' data: cdn.redoc.ly; object-src ''none''; base-uri ''self'''
       Content-Type:
       - application/json
       Cross-Origin-Opener-Policy:
@@ -155,7 +152,7 @@ interactions:
       message: OK
 - request:
     body: '{"naam":"Test producttype","code":"ACODE","uniforme_product_naam":null,"doelgroep":"interne_organisatie","eigenaar":null,"samenvatting":"Short
-      summary with <script>alert(''XSS'');</script>","publicatie_start_datum":null,"publicatie_eind_datum":null,"thema_uuids":["72da5b74-def9-40c7-a34a-b7c42152b15f"]}'
+      summary with <script>alert(''XSS'');</script>","publicatie_start_datum":null,"publicatie_eind_datum":null,"thema_uuids":["d2c6def6-702d-4a89-a81f-b4a909eb00e4"]}'
     headers:
       Accept:
       - application/json
@@ -170,14 +167,14 @@ interactions:
       Content-Type:
       - application/json
       User-Agent:
-      - OpenProductClient/0.1.0
+      - OpenProductClient/0.1.1
     method: POST
     uri: http://localhost:8340/producttypen/api/v1/producttypen
   response:
     body:
-      string: '{"uuid":"4b6ed33f-27ae-4b43-b6ea-0c5824f0f305","uniforme_product_naam":null,"doelgroep":"interne_organisatie","themas":[{"uuid":"72da5b74-def9-40c7-a34a-b7c42152b15f","naam":"Baseline
-        thema","beschrijving":"","gepubliceerd":false,"aanmaak_datum":"2026-12-04T14:11:38.488868+01:00","update_datum":"2026-12-04T14:11:38.488901+01:00","hoofd_thema":null}],"locaties":[],"organisaties":[],"facetwaarden":[],"eigenaar":null,"contacten":[],"prijzen":[],"links":[],"acties":[],"bestanden":[],"naam":"Test
-        producttype","samenvatting":"Short summary with <script>alert(''XSS'');</script>","taal":"nl","externe_codes":[],"parameters":[],"verbruiksobject_schema":null,"dataobject_schema":null,"gepubliceerd":false,"publicatie_start_datum":null,"publicatie_eind_datum":null,"aanmaak_datum":"2026-12-04T18:25:05.632124+01:00","update_datum":"2026-12-04T18:25:05.632150+01:00","code":"ACODE","toegestane_statussen":[],"subtypen":[],"keywords":[],"interne_opmerkingen":"","zaaktypen":[],"verzoektypen":[],"processen":[]}'
+      string: '{"uuid":"b32104a5-acad-4910-9eb5-bd7e4f1726dd","uniforme_product_naam":null,"doelgroep":"interne_organisatie","themas":[{"uuid":"d2c6def6-702d-4a89-a81f-b4a909eb00e4","naam":"Baseline
+        thema","beschrijving":"","gepubliceerd":false,"aanmaak_datum":"2026-12-16T14:16:49.980611+01:00","update_datum":"2026-12-16T14:16:49.980648+01:00","hoofd_thema":null}],"locaties":[],"organisaties":[],"facetwaarden":[],"eigenaar":null,"contacten":[],"prijzen":[],"links":[],"acties":[],"bestanden":[],"naam":"Test
+        producttype","samenvatting":"Short summary with <script>alert(''XSS'');</script>","taal":"nl","externe_codes":[],"parameters":[],"verbruiksobject_schema":null,"dataobject_schema":null,"gepubliceerd":false,"publicatie_start_datum":null,"publicatie_eind_datum":null,"aanmaak_datum":"2026-12-16T14:24:50.247093+01:00","update_datum":"2026-12-16T14:24:50.247119+01:00","code":"ACODE","toegestane_statussen":[],"subtypen":[],"keywords":[],"interne_opmerkingen":"","zaaktypen":[],"verzoektypen":[],"processen":[]}'
     headers:
       API-version:
       - 1.8.0
@@ -188,11 +185,10 @@ interactions:
       Content-Length:
       - '1002'
       Content-Security-Policy:
-      - 'base-uri ''self''; style-src ''self'' ''unsafe-inline'' fonts.googleapis.com;
-        worker-src ''self'' blob:; script-src ''self'' ''unsafe-inline''; frame-ancestors
-        ''none''; default-src ''self''; frame-src ''self''; img-src ''self'' data:
-        cdn.redoc.ly; form-action ''self''; object-src ''none''; font-src ''self''
-        fonts.gstatic.com'
+      - 'frame-src ''self''; worker-src ''self'' blob:; font-src ''self'' fonts.gstatic.com;
+        form-action ''self''; script-src ''self'' ''unsafe-inline''; frame-ancestors
+        ''none''; default-src ''self''; style-src ''self'' ''unsafe-inline'' fonts.googleapis.com;
+        img-src ''self'' data: cdn.redoc.ly; object-src ''none''; base-uri ''self'''
       Content-Type:
       - application/json
       Cross-Origin-Opener-Policy:
@@ -220,14 +216,14 @@ interactions:
       Connection:
       - keep-alive
       User-Agent:
-      - OpenProductClient/0.1.0
+      - OpenProductClient/0.1.1
     method: GET
-    uri: http://localhost:8340/producttypen/api/v1/producttypen/909572e4-261e-47d7-8ff0-71eefadf5b9a
+    uri: http://localhost:8340/producttypen/api/v1/producttypen/b8f36ec7-fde7-4aa3-a60c-f5060ca61732
   response:
     body:
-      string: '{"uuid":"909572e4-261e-47d7-8ff0-71eefadf5b9a","uniforme_product_naam":null,"doelgroep":"interne_organisatie","themas":[{"uuid":"72da5b74-def9-40c7-a34a-b7c42152b15f","naam":"Baseline
-        thema","beschrijving":"","gepubliceerd":false,"aanmaak_datum":"2026-12-04T14:11:38.488868+01:00","update_datum":"2026-12-04T14:11:38.488901+01:00","hoofd_thema":null}],"locaties":[],"organisaties":[],"facetwaarden":[],"eigenaar":null,"contacten":[],"prijzen":[],"links":[],"acties":[],"bestanden":[],"naam":"Test
-        producttype","samenvatting":"Short summary with <script>alert(''XSS'');</script>","taal":"nl","externe_codes":[],"parameters":[],"verbruiksobject_schema":null,"dataobject_schema":null,"gepubliceerd":false,"publicatie_start_datum":null,"publicatie_eind_datum":null,"aanmaak_datum":"2026-12-04T18:25:05.429433+01:00","update_datum":"2026-12-04T18:25:05.429466+01:00","code":"PARKVER","toegestane_statussen":[],"subtypen":[],"keywords":[],"interne_opmerkingen":"","zaaktypen":[],"verzoektypen":[],"processen":[]}'
+      string: '{"uuid":"b8f36ec7-fde7-4aa3-a60c-f5060ca61732","uniforme_product_naam":null,"doelgroep":"interne_organisatie","themas":[{"uuid":"d2c6def6-702d-4a89-a81f-b4a909eb00e4","naam":"Baseline
+        thema","beschrijving":"","gepubliceerd":false,"aanmaak_datum":"2026-12-16T14:16:49.980611+01:00","update_datum":"2026-12-16T14:16:49.980648+01:00","hoofd_thema":null}],"locaties":[],"organisaties":[],"facetwaarden":[],"eigenaar":null,"contacten":[],"prijzen":[],"links":[],"acties":[],"bestanden":[],"naam":"Test
+        producttype","samenvatting":"Short summary with <script>alert(''XSS'');</script>","taal":"nl","externe_codes":[],"parameters":[],"verbruiksobject_schema":null,"dataobject_schema":null,"gepubliceerd":false,"publicatie_start_datum":null,"publicatie_eind_datum":null,"aanmaak_datum":"2026-12-16T14:24:50.065711+01:00","update_datum":"2026-12-16T14:24:50.065725+01:00","code":"PARKVER","toegestane_statussen":[],"subtypen":[],"keywords":[],"interne_opmerkingen":"","zaaktypen":[],"verzoektypen":[],"processen":[]}'
     headers:
       API-version:
       - 1.8.0
@@ -238,11 +234,10 @@ interactions:
       Content-Length:
       - '1004'
       Content-Security-Policy:
-      - 'base-uri ''self''; style-src ''self'' ''unsafe-inline'' fonts.googleapis.com;
-        worker-src ''self'' blob:; script-src ''self'' ''unsafe-inline''; frame-ancestors
-        ''none''; default-src ''self''; frame-src ''self''; img-src ''self'' data:
-        cdn.redoc.ly; form-action ''self''; object-src ''none''; font-src ''self''
-        fonts.gstatic.com'
+      - 'frame-src ''self''; worker-src ''self'' blob:; font-src ''self'' fonts.gstatic.com;
+        form-action ''self''; script-src ''self'' ''unsafe-inline''; frame-ancestors
+        ''none''; default-src ''self''; style-src ''self'' ''unsafe-inline'' fonts.googleapis.com;
+        img-src ''self'' data: cdn.redoc.ly; object-src ''none''; base-uri ''self'''
       Content-Type:
       - application/json
       Cross-Origin-Opener-Policy:
