@@ -11,7 +11,6 @@ from maykin_api_clients.contrib.zgw import CatalogiClient
 from maykin_api_clients.contrib.zgw.catalogi import (
     BrondatumArchiefprocedure,
     Catalogus,
-    CatalogusParams,
     InformatieObjectType,
     InformatieObjectTypeCreate,
     ReferentieProces,
@@ -39,15 +38,6 @@ SELECTIELIJST_RESULTAAT = (
 RESULTAATTYPEOMSCHRIJVING_AFGEHANDELD = (
     f"{SELECTIELIJST}/resultaattypeomschrijvingen/7cb315fb-4f7b-4a43-aca1-e4522e4c73b3"
 )
-
-
-def get_baseline_catalogus(client: CatalogiClient) -> Catalogus:
-    """
-    The catalogus the test stack is seeded with, see ``mac_test_services``.
-    """
-    catalogussen = client.Catalogus.list(params=CatalogusParams(domein="TEST")).results
-    assert len(catalogussen) == 1
-    return catalogussen[0]
 
 
 def create_concept_zaaktype(
@@ -118,13 +108,11 @@ class PublishedZaakType:
 
 
 def create_published_zaaktype(
-    client: CatalogiClient, catalogus: Catalogus | None = None
+    client: CatalogiClient, catalogus: Catalogus
 ) -> PublishedZaakType:
     """
     A published case type with everything Open Zaak wants before publishing.
     """
-    if catalogus is None:
-        catalogus = get_baseline_catalogus(client)
     informatieobjecttype = create_informatieobjecttype(client, catalogus)
     zaaktype = create_concept_zaaktype(client, catalogus)
 

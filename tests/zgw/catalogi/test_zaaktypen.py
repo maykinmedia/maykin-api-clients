@@ -2,6 +2,7 @@ import pytest
 
 from maykin_api_clients.contrib.zgw import CatalogiClient
 from maykin_api_clients.contrib.zgw.catalogi import (
+    Catalogus,
     CatalogusCreate,
     ZaakTypeParams,
 )
@@ -11,13 +12,14 @@ from ..helpers import (
     VALID_FROM,
     create_concept_zaaktype,
     create_published_zaaktype,
-    get_baseline_catalogus,
 )
 
 
 @pytest.mark.vcr
-def test_create_and_publish_zaaktype(catalogi_client: CatalogiClient):
-    setup = create_published_zaaktype(catalogi_client)
+def test_create_and_publish_zaaktype(
+    catalogi_client: CatalogiClient, baseline_catalogus: Catalogus
+):
+    setup = create_published_zaaktype(catalogi_client, baseline_catalogus)
 
     zaaktype = setup.zaaktype
     assert not zaaktype.concept
@@ -30,12 +32,11 @@ def test_create_and_publish_zaaktype(catalogi_client: CatalogiClient):
 
 
 @pytest.mark.vcr
-def test_list_zaaktypen(catalogi_client: CatalogiClient):
-    catalogus = get_baseline_catalogus(catalogi_client)
+def test_list_zaaktypen(catalogi_client: CatalogiClient, baseline_catalogus: Catalogus):
     concept = create_concept_zaaktype(
-        catalogi_client, catalogus, identificatie="CONCEPT"
+        catalogi_client, baseline_catalogus, identificatie="CONCEPT"
     )
-    published = create_published_zaaktype(catalogi_client, catalogus).zaaktype
+    published = create_published_zaaktype(catalogi_client, baseline_catalogus).zaaktype
 
     # concepts are hidden by default
     page = catalogi_client.ZaakType.list()
@@ -47,8 +48,10 @@ def test_list_zaaktypen(catalogi_client: CatalogiClient):
 
 
 @pytest.mark.vcr
-def test_list_zaaktypen_filtered_by_catalogus(catalogi_client: CatalogiClient):
-    published = create_published_zaaktype(catalogi_client).zaaktype
+def test_list_zaaktypen_filtered_by_catalogus(
+    catalogi_client: CatalogiClient, baseline_catalogus: Catalogus
+):
+    published = create_published_zaaktype(catalogi_client, baseline_catalogus).zaaktype
     other_catalogus = catalogi_client.Catalogus.create(
         payload=CatalogusCreate(
             domein="OTHER", rsin=RSIN, contactpersoon_beheer_naam="Other"
@@ -67,10 +70,11 @@ def test_list_zaaktypen_filtered_by_catalogus(catalogi_client: CatalogiClient):
 
 
 @pytest.mark.vcr
-def test_retrieve_zaaktype_by_url(catalogi_client: CatalogiClient):
-    zaaktype = create_published_zaaktype(catalogi_client).zaaktype
+def test_retrieve_zaaktype_by_url(
+    catalogi_client: CatalogiClient, baseline_catalogus: Catalogus
+):
+    zaaktype = create_published_zaaktype(catalogi_client, baseline_catalogus).zaaktype
 
-    uuid = zaaktype.uuid
-    retrieved = catalogi_client.ZaakType.retrieve(uuid=uuid)
+    retrieved = catalogi_client.ZaakType.retrieve(uuid=zaaktype.uuid)
 
     assert retrieved == zaaktype

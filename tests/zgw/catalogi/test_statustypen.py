@@ -2,6 +2,7 @@ import pytest
 
 from maykin_api_clients.contrib.zgw import CatalogiClient
 from maykin_api_clients.contrib.zgw.catalogi import (
+    Catalogus,
     StatusTypeParams,
 )
 
@@ -9,17 +10,17 @@ from ..helpers import create_published_zaaktype
 
 
 @pytest.mark.vcr
-def test_retrieve_and_list_statustypen(catalogi_client: CatalogiClient):
-    setup = create_published_zaaktype(catalogi_client)
+def test_retrieve_and_list_statustypen(
+    catalogi_client: CatalogiClient, baseline_catalogus: Catalogus
+):
+    setup = create_published_zaaktype(catalogi_client, baseline_catalogus)
     received, in_progress, closed = setup.statustypen
 
-    uuid = closed.uuid
-    retrieved = catalogi_client.StatusType.retrieve(uuid=uuid)
+    retrieved = catalogi_client.StatusType.retrieve(uuid=closed.uuid)
     assert retrieved.omschrijving == "Closed"
     assert retrieved.volgnummer == 3
     assert retrieved.is_eindstatus
-    uuid = received.uuid
-    assert not catalogi_client.StatusType.retrieve(uuid=uuid).is_eindstatus
+    assert not catalogi_client.StatusType.retrieve(uuid=received.uuid).is_eindstatus
     assert retrieved.zaaktype == setup.zaaktype.url
 
     page = catalogi_client.StatusType.list(

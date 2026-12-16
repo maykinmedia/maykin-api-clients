@@ -2,24 +2,25 @@ import pytest
 
 from maykin_api_clients.contrib.zgw import CatalogiClient
 from maykin_api_clients.contrib.zgw.catalogi import (
+    Catalogus,
     InformatieObjectTypeParams,
 )
 
-from ..helpers import create_informatieobjecttype, get_baseline_catalogus
+from ..helpers import create_informatieobjecttype
 
 
 @pytest.mark.vcr
-def test_retrieve_and_list_informatieobjecttypen(catalogi_client: CatalogiClient):
-    catalogus = get_baseline_catalogus(catalogi_client)
+def test_retrieve_and_list_informatieobjecttypen(
+    catalogi_client: CatalogiClient, baseline_catalogus: Catalogus
+):
     published = create_informatieobjecttype(
-        catalogi_client, catalogus, omschrijving="Letter"
+        catalogi_client, baseline_catalogus, omschrijving="Letter"
     )
     concept = create_informatieobjecttype(
-        catalogi_client, catalogus, omschrijving="Draft", publish=False
+        catalogi_client, baseline_catalogus, omschrijving="Draft", publish=False
     )
 
-    uuid = published.uuid
-    retrieved = catalogi_client.InformatieObjectType.retrieve(uuid=uuid)
+    retrieved = catalogi_client.InformatieObjectType.retrieve(uuid=published.uuid)
     assert retrieved.omschrijving == "Letter"
     assert not retrieved.concept
 

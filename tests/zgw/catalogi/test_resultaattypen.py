@@ -2,6 +2,7 @@ import pytest
 
 from maykin_api_clients.contrib.zgw import CatalogiClient
 from maykin_api_clients.contrib.zgw.catalogi import (
+    Catalogus,
     ResultaatTypeParams,
 )
 
@@ -9,11 +10,12 @@ from ..helpers import create_published_zaaktype
 
 
 @pytest.mark.vcr
-def test_retrieve_and_list_resultaattypen(catalogi_client: CatalogiClient):
-    setup = create_published_zaaktype(catalogi_client)
+def test_retrieve_and_list_resultaattypen(
+    catalogi_client: CatalogiClient, baseline_catalogus: Catalogus
+):
+    setup = create_published_zaaktype(catalogi_client, baseline_catalogus)
 
-    uuid = setup.resultaattype.uuid
-    retrieved = catalogi_client.ResultaatType.retrieve(uuid=uuid)
+    retrieved = catalogi_client.ResultaatType.retrieve(uuid=setup.resultaattype.uuid)
     assert retrieved.omschrijving == "Handled"
     assert retrieved.archiefnominatie == "vernietigen"
     assert retrieved.brondatum_archiefprocedure is not None
