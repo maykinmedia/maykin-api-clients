@@ -170,6 +170,8 @@ class ZaakTypeResource(BaseResource):
     @operation("zaaktypen")
     def list(self, _url_path: str, *, params: ZaakTypeParams | None = None):
         """
+        Look up a collection of "zaaktypen" (case types).
+
         Concept case types are left out unless you filter on ``status``.
         """
         return (
@@ -184,6 +186,8 @@ class ZaakTypeResource(BaseResource):
     @operation("zaaktypen")
     def create(self, _url_path: str, *, payload: ZaakTypeCreate):
         """
+        Create a "zaaktype" (case type).
+
         New case types are concepts. Publish them before creating cases.
         """
         return self.http_client.post(_url_path, json=as_json(payload)), ZaakType
@@ -191,6 +195,8 @@ class ZaakTypeResource(BaseResource):
     @operation("zaaktypen/{uuid}/publish")
     def publish(self, _url_path: str, *, uuid: UUID):
         """
+        Publish a concept "zaaktype" (case type).
+
         Open Zaak only publishes a case type with at least two status types, a result
         type, a role type, and published document types.
         """

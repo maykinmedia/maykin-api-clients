@@ -191,6 +191,8 @@ class ResultaatTypeResource(BaseResource):
     @operation("resultaattypen")
     def create(self, _url_path: str, *, payload: ResultaatTypeCreate):
         """
+        Create a "resultaattype" (result type) for a case type.
+
         Open Zaak validates the Selectielijst URLs by fetching them.
         """
         return (

@@ -121,6 +121,8 @@ class StatusTypeResource(BaseResource):
     @operation("statustypen")
     def create(self, _url_path: str, *, payload: StatusTypeCreate):
         """
+        Create a "statustype" (status type) for a case type.
+
         The status type with the highest ``volgnummer`` of a case type is its final
         status (``is_eindstatus``).
         """

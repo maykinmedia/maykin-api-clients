@@ -1,4 +1,6 @@
 """
+Shared types for the ZGW API structs.
+
 Literals rather than Enums: a lot of fields also allow ``""``, and msgspec only allows
 one str-like type in a union.
 """

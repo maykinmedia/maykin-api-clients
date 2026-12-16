@@ -97,6 +97,8 @@ class InformatieObjectTypeResource(BaseResource):
     @operation("informatieobjecttypen")
     def list(self, _url_path: str, *, params: InformatieObjectTypeParams | None = None):
         """
+        Look up a collection of "informatieobjecttypen" (document types).
+
         Concept document types are left out unless you filter on ``status``.
         """
         return (
@@ -111,6 +113,8 @@ class InformatieObjectTypeResource(BaseResource):
     @operation("informatieobjecttypen")
     def create(self, _url_path: str, *, payload: InformatieObjectTypeCreate):
         """
+        Create an "informatieobjecttype" (document type).
+
         New document types are concepts and must be published before the case type.
         """
         return (

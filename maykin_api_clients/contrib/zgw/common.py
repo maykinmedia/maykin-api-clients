@@ -13,8 +13,10 @@ from maykin_api_clients.core import (
 
 def _to_camel(name: str) -> str:
     """
-    Like msgspec's ``rename="camel"``, but keeps the ``__`` of lookups such as
-    ``rol__betrokkene_identificatie__medewerker__identificatie``.
+    Apply a custom camel case transformation to the provided name.
+
+    Like msgspec's ``rename="camel"``, but double underscores are preserved during
+    transformation, .e.g ``foo__bar_baz`` becomes ``foo__barBaz``.
     """
     segments = []
     for segment in name.split("__"):
@@ -26,8 +28,6 @@ def _to_camel(name: str) -> str:
 class ZGWSchemaStruct(BaseSchemaStruct, rename=_to_camel):
     """
     Base class for every struct of the ZGW APIs, which use camel case.
-
-    Subclasses inherit the ``rename``.
     """
 
 
@@ -51,8 +51,9 @@ class PaginatedResponseBody[T: ZGWSchemaStruct](ZGWSchemaStruct):
 
 def uuid_from_url(client: APIClient, url: str, path: str) -> UUID:
     """
-    Get the ``uuid`` out of a resource URL the API returned, e.g. ``zaak.zaaktype``,
-    to pass to the resource's ``retrieve``.
+    Get the ``uuid`` out of a resource URL.
+
+    E.g. ``zaak.zaaktype``, to pass to the resource's ``retrieve``.
     """
     relative = client.to_relative_url(url)
     values = PathTemplate(path).match(relative)

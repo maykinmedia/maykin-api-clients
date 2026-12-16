@@ -56,6 +56,8 @@ class ZaakTypeInformatieObjectTypeResource(BaseResource):
     @operation("zaaktype-informatieobjecttypen")
     def create(self, _url_path: str, *, payload: ZaakTypeInformatieObjectTypeCreate):
         """
+        Link an "informatieobjecttype" (document type) to a "zaaktype" (case type).
+
         Both the case type and the document type must be in the same catalogus.
         """
         return (
