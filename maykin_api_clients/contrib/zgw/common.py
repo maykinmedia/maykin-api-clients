@@ -16,7 +16,7 @@ def _to_camel(name: str) -> str:
     Apply a custom camel case transformation to the provided name.
 
     Like msgspec's ``rename="camel"``, but double underscores are preserved during
-    transformation, .e.g ``foo__bar_baz`` becomes ``foo__barBaz``.
+    transformation, e.g. ``foo__bar_baz`` becomes ``foo__barBaz``.
     """
     segments = []
     for segment in name.split("__"):

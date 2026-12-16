@@ -3,7 +3,7 @@ from collections.abc import Iterator
 import pytest
 
 from mac_test_services import ServiceHandle
-from maykin_api_clients.contrib.zgw.client import CatalogiClient
+from maykin_api_clients.contrib.zgw import CatalogiClient
 
 
 @pytest.fixture

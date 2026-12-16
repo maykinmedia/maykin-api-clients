@@ -7,6 +7,7 @@ The dates are fixed so the recorded cassettes keep matching.
 from dataclasses import dataclass
 from datetime import date
 
+from maykin_api_clients.contrib.zgw import CatalogiClient
 from maykin_api_clients.contrib.zgw.catalogi import (
     BrondatumArchiefprocedure,
     Catalogus,
@@ -24,7 +25,6 @@ from maykin_api_clients.contrib.zgw.catalogi import (
     ZaakTypeCreate,
     ZaakTypeInformatieObjectTypeCreate,
 )
-from maykin_api_clients.contrib.zgw.client import CatalogiClient
 from maykin_api_clients.contrib.zgw.common import uuid_from_url
 
 RSIN = "517439943"

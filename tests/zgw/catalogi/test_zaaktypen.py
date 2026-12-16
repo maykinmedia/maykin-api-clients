@@ -1,10 +1,10 @@
 import pytest
 
+from maykin_api_clients.contrib.zgw import CatalogiClient
 from maykin_api_clients.contrib.zgw.catalogi import (
     CatalogusCreate,
     ZaakTypeParams,
 )
-from maykin_api_clients.contrib.zgw.client import CatalogiClient
 from maykin_api_clients.contrib.zgw.common import uuid_from_url
 
 from ..helpers import (
