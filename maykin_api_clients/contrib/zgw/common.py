@@ -1,7 +1,4 @@
 from collections.abc import Sequence
-from uuid import UUID
-
-from ape_pie import APIClient, PathTemplate
 
 from maykin_api_clients.core import (
     UNSET,
@@ -47,16 +44,3 @@ class PaginatedResponseBody[T: ZGWSchemaStruct](ZGWSchemaStruct):
     next: str | None
     previous: str | None
     results: Sequence[T]
-
-
-def uuid_from_url(client: APIClient, url: str, path: str) -> UUID:
-    """
-    Get the ``uuid`` out of a resource URL.
-
-    E.g. ``zaak.zaaktype``, to pass to the resource's ``retrieve``.
-    """
-    relative = client.to_relative_url(url)
-    values = PathTemplate(path).match(relative)
-    if values is None:
-        raise ValueError(f"{url!r} doesn't match {path!r}")
-    return UUID(values["uuid"])

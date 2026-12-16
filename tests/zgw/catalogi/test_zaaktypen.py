@@ -5,7 +5,6 @@ from maykin_api_clients.contrib.zgw.catalogi import (
     CatalogusCreate,
     ZaakTypeParams,
 )
-from maykin_api_clients.contrib.zgw.common import uuid_from_url
 
 from ..helpers import (
     RSIN,
@@ -71,7 +70,7 @@ def test_list_zaaktypen_filtered_by_catalogus(catalogi_client: CatalogiClient):
 def test_retrieve_zaaktype_by_url(catalogi_client: CatalogiClient):
     zaaktype = create_published_zaaktype(catalogi_client).zaaktype
 
-    uuid = uuid_from_url(catalogi_client, zaaktype.url, "zaaktypen/{uuid}")
+    uuid = zaaktype.uuid
     retrieved = catalogi_client.ZaakType.retrieve(uuid=uuid)
 
     assert retrieved == zaaktype

@@ -3,12 +3,11 @@ from uuid import UUID
 
 import msgspec
 import pytest
-from ape_pie import APIClient, InvalidURLError
 
+from maykin_api_clients.contrib.zgw.catalogi import Catalogus
 from maykin_api_clients.contrib.zgw.common import (
     PaginationParams,
     ZGWSchemaStruct,
-    uuid_from_url,
 )
 from maykin_api_clients.core import UNSET, UnsetType, as_json, as_params
 
@@ -63,27 +62,15 @@ BASE_URL = "http://example.com/catalogi/api/v1/"
 UUID_1 = UUID("d6a1c2e0-3b4f-4c5d-9e8f-0a1b2c3d4e5f")
 
 
-def test_uuid_from_url():
-    client = APIClient(BASE_URL)
+def test_uuid_from_the_url():
+    catalogus = Catalogus(
+        url=f"{BASE_URL}catalogussen/{UUID_1}",
+        domein="TEST",
+        rsin="517439943",
+        contactpersoon_beheer_naam="Test",
+        zaaktypen=[],
+        besluittypen=[],
+        informatieobjecttypen=[],
+    )
 
-    uuid = uuid_from_url(client, f"{BASE_URL}zaaktypen/{UUID_1}", "zaaktypen/{uuid}")
-
-    assert uuid == UUID_1
-
-
-def test_uuid_from_url_outside_base_url():
-    client = APIClient(BASE_URL)
-
-    with pytest.raises(InvalidURLError):
-        uuid_from_url(
-            client,
-            f"http://other.example.com/catalogi/api/v1/zaaktypen/{UUID_1}",
-            "zaaktypen/{uuid}",
-        )
-
-
-def test_uuid_from_url_of_another_resource():
-    client = APIClient(BASE_URL)
-
-    with pytest.raises(ValueError):
-        uuid_from_url(client, f"{BASE_URL}statustypen/{UUID_1}", "zaaktypen/{uuid}")
+    assert catalogus.uuid == UUID_1

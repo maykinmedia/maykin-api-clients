@@ -107,6 +107,12 @@ class ZaakType(ZGWSchemaStruct):
     gerelateerde_zaaktypen: Sequence[ZaakTypenRelatie]
     zaakobjecttypen: Sequence[URL]
 
+    @property
+    def uuid(self) -> UUID:
+        # TODO: use retrieve operation endpoint matching for a nicer implementation,
+        # but that requires core changes (see #36)
+        return UUID(self.url.rsplit("/", 1)[-1])
+
 
 class ZaakTypeCreate(ZGWSchemaStruct):
     catalogus: URL

@@ -1,4 +1,5 @@
 from typing import Annotated, Literal
+from uuid import UUID
 
 import msgspec
 
@@ -33,6 +34,12 @@ class ZaakTypeInformatieObjectType(ZGWSchemaStruct):
     richting: Richting
     statustype: URL | None = None
     catalogus: URL
+
+    @property
+    def uuid(self) -> UUID:
+        # TODO: use retrieve operation endpoint matching for a nicer implementation,
+        # but that requires core changes (see #36)
+        return UUID(self.url.rsplit("/", 1)[-1])
 
 
 class ZaakTypeInformatieObjectTypeCreate(ZGWSchemaStruct):

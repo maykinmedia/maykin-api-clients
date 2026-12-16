@@ -68,6 +68,12 @@ class StatusType(ZGWSchemaStruct):
     Date of the last version of this object. Deprecated in the Catalogi API 1.4.0.
     """
 
+    @property
+    def uuid(self) -> UUID:
+        # TODO: use retrieve operation endpoint matching for a nicer implementation,
+        # but that requires core changes (see #36)
+        return UUID(self.url.rsplit("/", 1)[-1])
+
 
 class StatusTypeCreate(ZGWSchemaStruct):
     zaaktype: URL

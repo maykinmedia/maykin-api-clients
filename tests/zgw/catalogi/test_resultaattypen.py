@@ -4,7 +4,6 @@ from maykin_api_clients.contrib.zgw import CatalogiClient
 from maykin_api_clients.contrib.zgw.catalogi import (
     ResultaatTypeParams,
 )
-from maykin_api_clients.contrib.zgw.common import uuid_from_url
 
 from ..helpers import create_published_zaaktype
 
@@ -13,9 +12,7 @@ from ..helpers import create_published_zaaktype
 def test_retrieve_and_list_resultaattypen(catalogi_client: CatalogiClient):
     setup = create_published_zaaktype(catalogi_client)
 
-    uuid = uuid_from_url(
-        catalogi_client, setup.resultaattype.url, "resultaattypen/{uuid}"
-    )
+    uuid = setup.resultaattype.uuid
     retrieved = catalogi_client.ResultaatType.retrieve(uuid=uuid)
     assert retrieved.omschrijving == "Handled"
     assert retrieved.archiefnominatie == "vernietigen"

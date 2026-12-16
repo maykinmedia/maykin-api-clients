@@ -4,7 +4,6 @@ from maykin_api_clients.contrib.zgw import CatalogiClient
 from maykin_api_clients.contrib.zgw.catalogi import (
     InformatieObjectTypeParams,
 )
-from maykin_api_clients.contrib.zgw.common import uuid_from_url
 
 from ..helpers import create_informatieobjecttype, get_baseline_catalogus
 
@@ -19,7 +18,7 @@ def test_retrieve_and_list_informatieobjecttypen(catalogi_client: CatalogiClient
         catalogi_client, catalogus, omschrijving="Draft", publish=False
     )
 
-    uuid = uuid_from_url(catalogi_client, published.url, "informatieobjecttypen/{uuid}")
+    uuid = published.uuid
     retrieved = catalogi_client.InformatieObjectType.retrieve(uuid=uuid)
     assert retrieved.omschrijving == "Letter"
     assert not retrieved.concept

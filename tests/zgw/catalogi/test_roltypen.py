@@ -2,7 +2,6 @@ import pytest
 
 from maykin_api_clients.contrib.zgw import CatalogiClient
 from maykin_api_clients.contrib.zgw.catalogi import RolTypeParams
-from maykin_api_clients.contrib.zgw.common import uuid_from_url
 
 from ..helpers import create_published_zaaktype
 
@@ -11,7 +10,7 @@ from ..helpers import create_published_zaaktype
 def test_retrieve_and_list_roltypen(catalogi_client: CatalogiClient):
     setup = create_published_zaaktype(catalogi_client)
 
-    uuid = uuid_from_url(catalogi_client, setup.roltype.url, "roltypen/{uuid}")
+    uuid = setup.roltype.uuid
     retrieved = catalogi_client.RolType.retrieve(uuid=uuid)
     assert retrieved.omschrijving == "Case handler"
     assert retrieved.omschrijving_generiek == "behandelaar"

@@ -38,6 +38,12 @@ class Catalogus(ZGWSchemaStruct):
     versie: Annotated[str, msgspec.Meta(max_length=20)] | None = None
     begindatum_versie: date | None = None
 
+    @property
+    def uuid(self) -> UUID:
+        # TODO: use retrieve operation endpoint matching for a nicer implementation,
+        # but that requires core changes (see #36)
+        return UUID(self.url.rsplit("/", 1)[-1])
+
 
 class CatalogusCreate(ZGWSchemaStruct):
     domein: Annotated[str, msgspec.Meta(max_length=5)]
