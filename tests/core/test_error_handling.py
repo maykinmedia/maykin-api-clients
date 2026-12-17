@@ -4,6 +4,7 @@ Test the pluggable error handling for a client against the dummy API service.
 
 from __future__ import annotations
 
+from types import NoneType
 from typing import ClassVar, Literal, assert_type
 from uuid import UUID
 
@@ -17,10 +18,12 @@ from maykin_api_clients.core import (
     BaseResource,
     BaseSchemaStruct,
     ClientHTTPResponseError,
+    ProgrammerError,
     UnsetType,
     as_params,
     operation,
 )
+from maykin_api_clients.core.exceptions import ClientIOError
 
 #
 # Client implementation to use for the tests
@@ -105,6 +108,12 @@ class ErrorResource(BaseResource["APIClient"]):
         )
 
 
+class DummyResource(BaseResource["APIClient"]):
+    @operation("irrelevant")
+    def make_http_request(self, _url_path: str, **kwargs):
+        return (self.http_client.get(_url_path), NoneType)
+
+
 class APIClient(BaseClient):
     ERROR_CLASSES: ClassVar = {
         "4xx": GenericError,
@@ -113,6 +122,7 @@ class APIClient(BaseClient):
     }
 
     Error = ErrorResource()
+    Dummy = DummyResource()
 
 
 #
@@ -274,3 +284,35 @@ def test_operation_specific_overrides_are_used(
 #
 # Tests - errors encountered while trying to make a request
 #
+
+
+# This test deliberately does not use VCR
+def test_it_raises_own_library_error_for_dns_failures():
+    client = APIClient(base_url="http://api.invalid:1337")
+    with client, pytest.raises(ClientIOError) as exc_info:
+        client.Dummy.make_http_request()
+
+    error = exc_info.value
+    assert error.__cause__ is not None
+    assert isinstance(error.__cause__, requests.ConnectionError)
+
+
+# This test deliberately does not use VCR
+def test_programmer_mistakes_get_raised_with_programmer_error():
+    # missing protocol, invalid port number -> requests chokes and throws an error
+    client = APIClient(base_url="api.invalid:9999999999")
+    with client, pytest.raises(ProgrammerError) as exc_info:
+        client.Dummy.make_http_request()
+
+    error = exc_info.value
+    assert error.__cause__ is not None
+    assert isinstance(error.__cause__, requests.exceptions.InvalidSchema)
+
+
+def test_it_bubbles_plain_os_errors():
+    # host is not relevant, the .verify path is accessed before a connection attempt is
+    # even made
+    client = APIClient(base_url="https://not-relevant")
+    client.verify = "/tmp/path-does-not-exist/259ef66f-749a-4084-8ddf-5f4bb5ba5a01"
+    with client, pytest.raises(OSError):
+        client.Dummy.make_http_request()
