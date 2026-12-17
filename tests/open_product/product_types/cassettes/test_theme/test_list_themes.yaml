@@ -11,13 +11,13 @@ interactions:
       Connection:
       - keep-alive
       User-Agent:
-      - OpenProductClient/0.1.0
+      - OpenProductClient/0.1.1
     method: GET
     uri: http://localhost:8340/producttypen/api/v1/themas
   response:
     body:
-      string: '{"count":1,"next":null,"previous":null,"results":[{"uuid":"72da5b74-def9-40c7-a34a-b7c42152b15f","naam":"Baseline
-        thema","beschrijving":"","gepubliceerd":false,"aanmaak_datum":"2026-12-04T14:11:38.488868+01:00","update_datum":"2026-12-04T14:11:38.488901+01:00","hoofd_thema":null,"producttypen":[]}]}'
+      string: '{"count":1,"next":null,"previous":null,"results":[{"uuid":"d2c6def6-702d-4a89-a81f-b4a909eb00e4","naam":"Baseline
+        thema","beschrijving":"","gepubliceerd":false,"aanmaak_datum":"2026-12-16T14:16:49.980611+01:00","update_datum":"2026-12-16T14:16:49.980648+01:00","hoofd_thema":null,"producttypen":[]}]}'
     headers:
       API-version:
       - 1.8.0
@@ -28,11 +28,10 @@ interactions:
       Content-Length:
       - '300'
       Content-Security-Policy:
-      - 'base-uri ''self''; style-src ''self'' ''unsafe-inline'' fonts.googleapis.com;
-        worker-src ''self'' blob:; script-src ''self'' ''unsafe-inline''; frame-ancestors
-        ''none''; default-src ''self''; frame-src ''self''; img-src ''self'' data:
-        cdn.redoc.ly; form-action ''self''; object-src ''none''; font-src ''self''
-        fonts.gstatic.com'
+      - 'frame-src ''self''; worker-src ''self'' blob:; font-src ''self'' fonts.gstatic.com;
+        form-action ''self''; script-src ''self'' ''unsafe-inline''; frame-ancestors
+        ''none''; default-src ''self''; style-src ''self'' ''unsafe-inline'' fonts.googleapis.com;
+        img-src ''self'' data: cdn.redoc.ly; object-src ''none''; base-uri ''self'''
       Content-Type:
       - application/json
       Cross-Origin-Opener-Policy:

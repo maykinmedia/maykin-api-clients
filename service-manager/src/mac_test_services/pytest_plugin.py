@@ -16,6 +16,12 @@ running against a live stack, a database reset to the baseline.
     run started it.
 
 Recording cassettes (``--record-mode`` other than ``none``) requires live services.
+
+Starting a stack and (re-)creating its baseline happens in a session-scoped fixture
+(``_open_zaak_service``...). Pytest sets up higher-scoped fixtures first, so this is
+done before pytest-recording's function-scoped (autouse) ``vcr`` fixture installs the
+cassette - otherwise the seeders' HTTP requests would be replayed from (or recorded
+into) the cassette of whichever test happens to need the service first.
 """
 
 from __future__ import annotations
@@ -79,27 +85,17 @@ class ServiceSession:
     def __init__(self, mode: Mode, *, keep: bool) -> None:
         self.mode: Mode = mode
         self.keep = keep
-        self._services: dict[str, Service] = {}
         self._started: list[Service] = []
         self._started_db: SharedDatabase | None = None
-        self._failed: dict[str, str] = {}
 
-    def get(self, name: str) -> ServiceHandle:
+    def prepare(self, name: str) -> Service:
         """
-        The handle to the service, reset to the baseline when live.
+        Make sure the stack is running with a current baseline (when live).
+
+        Must not run while a VCR cassette is active, the seeders make HTTP requests.
+        Pytest caches the outcome of the session-scoped fixtures calling this, so
+        it runs (and fails) once per service.
         """
-        service = self._services.get(name)
-        if service is None:
-            service = self._prepare(name)
-        if self.mode == "off":
-            return service.handle
-        service.reset()
-        return replace(service.handle, _reset=service.reset)
-
-    def _prepare(self, name: str) -> Service:
-        if error := self._failed.get(name):
-            pytest.fail(error, pytrace=False)
-
         service = Service(SERVICES[name])
         try:
             match self.mode:
@@ -115,11 +111,17 @@ class ServiceSession:
                     check_docker_dir()
                     service.ensure_baseline()
         except (ServiceNotRunning, DockerDirNotFound) as exc:
-            self._failed[name] = str(exc)
             pytest.fail(str(exc), pytrace=False)
-
-        self._services[name] = service
         return service
+
+    def get(self, service: Service) -> ServiceHandle:
+        """
+        The handle to the prepared service, reset to the baseline when live.
+        """
+        if self.mode == "off":
+            return service.handle
+        service.reset()
+        return replace(service.handle, _reset=service.reset)
 
     def close(self) -> None:
         if self.keep:
@@ -139,16 +141,56 @@ def service_session(pytestconfig: pytest.Config) -> Iterator[ServiceSession]:
     session.close()
 
 
-def _service_fixture(name: str):
-    @pytest.fixture(name=name.replace("-", "_"))
-    def fixture(service_session: ServiceSession) -> ServiceHandle:
-        return service_session.get(name)
-
-    fixture.__doc__ = f"The {name} service, reset to its baseline for every test."
-    return fixture
+# Session-scoped, so that the stacks are prepared before the VCR cassette is installed.
 
 
-open_zaak = _service_fixture("open-zaak")
-open_klant = _service_fixture("open-klant")
-open_product = _service_fixture("open-product")
-open_forms = _service_fixture("open-forms")
+@pytest.fixture(scope="session")
+def _open_zaak_service(service_session: ServiceSession) -> Service:
+    return service_session.prepare("open-zaak")
+
+
+@pytest.fixture(scope="session")
+def _open_klant_service(service_session: ServiceSession) -> Service:
+    return service_session.prepare("open-klant")
+
+
+@pytest.fixture(scope="session")
+def _open_product_service(service_session: ServiceSession) -> Service:
+    return service_session.prepare("open-product")
+
+
+@pytest.fixture(scope="session")
+def _open_forms_service(service_session: ServiceSession) -> Service:
+    return service_session.prepare("open-forms")
+
+
+@pytest.fixture
+def open_zaak(
+    service_session: ServiceSession, _open_zaak_service: Service
+) -> ServiceHandle:
+    """The open-zaak service, reset to its baseline for every test."""
+    return service_session.get(_open_zaak_service)
+
+
+@pytest.fixture
+def open_klant(
+    service_session: ServiceSession, _open_klant_service: Service
+) -> ServiceHandle:
+    """The open-klant service, reset to its baseline for every test."""
+    return service_session.get(_open_klant_service)
+
+
+@pytest.fixture
+def open_product(
+    service_session: ServiceSession, _open_product_service: Service
+) -> ServiceHandle:
+    """The open-product service, reset to its baseline for every test."""
+    return service_session.get(_open_product_service)
+
+
+@pytest.fixture
+def open_forms(
+    service_session: ServiceSession, _open_forms_service: Service
+) -> ServiceHandle:
+    """The open-forms service, reset to its baseline for every test."""
+    return service_session.get(_open_forms_service)

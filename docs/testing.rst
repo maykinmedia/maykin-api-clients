@@ -188,7 +188,7 @@ Adding a product
    products, a settings override otherwise - see ``docker/open-forms/test_settings.py``).
    The reset drops the database, which breaks persistent connections.
 4. Add the ``ServiceDefinition`` (with the same ``db_name``) to
-   ``mac_test_services/definitions.py`` and a fixture to
-   ``mac_test_services/pytest_plugin.py``.
+   ``service-manager/src/mac_test_services/definitions.py`` and a fixture to
+   ``service-manager/src/mac_test_services/pytest_plugin.py``.
 
 Requirements: docker with compose 2.23 or newer.

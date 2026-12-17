@@ -11,7 +11,7 @@ interactions:
       Connection:
       - keep-alive
       User-Agent:
-      - OpenProductClient/0.1.0
+      - OpenProductClient/0.1.1
     method: GET
     uri: http://localhost:8340/admin/login/
   response:
@@ -52,7 +52,7 @@ interactions:
         class=\"colM\">\n          \n          \n          \n          \n\n    \n\n
         \   \n\n    <div id=\"content-main\">\n\n        \n\n        \n\n        <form
         action=\"/admin/login/\" method=\"post\" id=\"login-form\" novalidate>\n            <input
-        type=\"hidden\" name=\"csrfmiddlewaretoken\" value=\"LEN0N2KyeQCOtIbe4KkO10M43JDO1KuiKEyqNmXEfQQJR2nYA3FmpzAPrVwCL0xU\">\n\n
+        type=\"hidden\" name=\"csrfmiddlewaretoken\" value=\"b3A33IGTadePgX1MpzhQmRpmpH1NM3a6wmuUAUavrbt1eBTGhlDYEyHSoyb7iuiQ\">\n\n
         \           \n                <input type=\"hidden\" name=\"admin_login_view-current_step\"
         value=\"auth\" id=\"id_admin_login_view-current_step\">\n\n                <div
         class=\"form-row\">\n                    \n                    <label for=\"id_auth-username\">Gebruikersnaam:</label>\n
@@ -94,24 +94,23 @@ interactions:
       Content-Length:
       - '5714'
       Content-Security-Policy:
-      - 'base-uri ''self''; style-src ''self'' ''unsafe-inline'' fonts.googleapis.com;
-        worker-src ''self'' blob:; script-src ''self'' ''unsafe-inline''; frame-ancestors
-        ''none''; default-src ''self''; frame-src ''self''; img-src ''self'' data:
-        cdn.redoc.ly; form-action ''self''; object-src ''none''; font-src ''self''
-        fonts.gstatic.com'
+      - 'frame-src ''self''; worker-src ''self'' blob:; font-src ''self'' fonts.gstatic.com;
+        form-action ''self''; script-src ''self'' ''unsafe-inline''; frame-ancestors
+        ''none''; default-src ''self''; style-src ''self'' ''unsafe-inline'' fonts.googleapis.com;
+        img-src ''self'' data: cdn.redoc.ly; object-src ''none''; base-uri ''self'''
       Content-Type:
       - text/html; charset=utf-8
       Cross-Origin-Opener-Policy:
       - same-origin
       Expires:
-      - Fri, 04 Dec 2026 17:25:01 GMT
+      - Wed, 16 Dec 2026 13:24:46 GMT
       Referrer-Policy:
       - same-origin
       Set-Cookie:
-      - csrftoken=9aVAaungbao5yumUGtvIyJYVym3YUqdM; expires=Fri, 03 Dec 2027 17:25:01
+      - csrftoken=vt41HmEMr8pm8O242WwisRsG91kuGBiU; expires=Wed, 15 Dec 2027 13:24:46
         GMT; HttpOnly; Max-Age=31449600; Path=/; SameSite=Strict
-      - openproduct_sessionid=3u1qc6fdh8hhrm7sg24uw6vde6ty77mu; expires=Sat, 05 Dec
-        2026 01:25:01 GMT; HttpOnly; Max-Age=28800; Path=/; SameSite=Lax
+      - openproduct_sessionid=qa6pc75d3ehie8ba43uibpkiupwz1lte; expires=Wed, 16 Dec
+        2026 21:24:46 GMT; HttpOnly; Max-Age=28800; Path=/; SameSite=Lax
       Vary:
       - Cookie, origin
       X-Content-Type-Options:
@@ -122,7 +121,7 @@ interactions:
       code: 200
       message: OK
 - request:
-    body: csrfmiddlewaretoken=LEN0N2KyeQCOtIbe4KkO10M43JDO1KuiKEyqNmXEfQQJR2nYA3FmpzAPrVwCL0xU&admin_login_view-current_step=auth&auth-username=admin&auth-password=admin
+    body: csrfmiddlewaretoken=b3A33IGTadePgX1MpzhQmRpmpH1NM3a6wmuUAUavrbt1eBTGhlDYEyHSoyb7iuiQ&admin_login_view-current_step=auth&auth-username=admin&auth-password=admin
     headers:
       Accept:
       - '*/*'
@@ -137,11 +136,11 @@ interactions:
       Content-Type:
       - application/x-www-form-urlencoded
       Cookie:
-      - csrftoken=9aVAaungbao5yumUGtvIyJYVym3YUqdM; openproduct_sessionid=3u1qc6fdh8hhrm7sg24uw6vde6ty77mu
+      - csrftoken=vt41HmEMr8pm8O242WwisRsG91kuGBiU; openproduct_sessionid=qa6pc75d3ehie8ba43uibpkiupwz1lte
       Referer:
       - http://localhost:8340/admin/login/
       User-Agent:
-      - OpenProductClient/0.1.0
+      - OpenProductClient/0.1.1
     method: POST
     uri: http://localhost:8340/admin/login/
   response:
@@ -153,26 +152,25 @@ interactions:
       Content-Length:
       - '0'
       Content-Security-Policy:
-      - 'base-uri ''self''; style-src ''self'' ''unsafe-inline'' fonts.googleapis.com;
-        worker-src ''self'' blob:; script-src ''self'' ''unsafe-inline''; frame-ancestors
-        ''none''; default-src ''self''; frame-src ''self''; img-src ''self'' data:
-        cdn.redoc.ly; form-action ''self''; object-src ''none''; font-src ''self''
-        fonts.gstatic.com'
+      - 'frame-src ''self''; worker-src ''self'' blob:; font-src ''self'' fonts.gstatic.com;
+        form-action ''self''; script-src ''self'' ''unsafe-inline''; frame-ancestors
+        ''none''; default-src ''self''; style-src ''self'' ''unsafe-inline'' fonts.googleapis.com;
+        img-src ''self'' data: cdn.redoc.ly; object-src ''none''; base-uri ''self'''
       Content-Type:
       - text/html; charset=utf-8
       Cross-Origin-Opener-Policy:
       - same-origin
       Expires:
-      - Fri, 04 Dec 2026 17:25:01 GMT
+      - Wed, 16 Dec 2026 13:24:46 GMT
       Location:
       - /admin/
       Referrer-Policy:
       - same-origin
       Set-Cookie:
-      - csrftoken=bovgaWNbByw5LmSK2Ih4WtRLY0ZBbRr6; expires=Fri, 03 Dec 2027 17:25:01
+      - csrftoken=57eXpv24EtdTfUlDpikNIW43snyd8AFJ; expires=Wed, 15 Dec 2027 13:24:46
         GMT; HttpOnly; Max-Age=31449600; Path=/; SameSite=Strict
-      - openproduct_sessionid=mt0m7rx7jgpelhfriu9fb72ldx6zbfae; expires=Sat, 05 Dec
-        2026 01:25:01 GMT; HttpOnly; Max-Age=28800; Path=/; SameSite=Lax
+      - openproduct_sessionid=70yhdm8s25mndr73lvat04y5nzcskvie; expires=Wed, 16 Dec
+        2026 21:24:46 GMT; HttpOnly; Max-Age=28800; Path=/; SameSite=Lax
       Vary:
       - Cookie, origin
       X-Content-Type-Options:
@@ -194,9 +192,9 @@ interactions:
       Connection:
       - keep-alive
       Cookie:
-      - csrftoken=bovgaWNbByw5LmSK2Ih4WtRLY0ZBbRr6; openproduct_sessionid=mt0m7rx7jgpelhfriu9fb72ldx6zbfae
+      - csrftoken=57eXpv24EtdTfUlDpikNIW43snyd8AFJ; openproduct_sessionid=70yhdm8s25mndr73lvat04y5nzcskvie
       User-Agent:
-      - OpenProductClient/0.1.0
+      - OpenProductClient/0.1.1
     method: GET
     uri: http://localhost:8340/admin/producttypen/contentlabel/add/
   response:
@@ -233,7 +231,7 @@ interactions:
         dashboard\n      \n    </a> /\n    \n    \n    \n        <a href=\"/admin/mfa/\">Account
         beveiliging</a> /\n    \n    \n        <a href=\"/admin/password_change/\">Verander
         wachtwoord</a> /\n    \n\n    <form id=\"logout-form\" method=\"post\" action=\"/admin/logout/\">\n
-        \       <input type=\"hidden\" name=\"csrfmiddlewaretoken\" value=\"QwAhdPqfMV8EGlWkrasNgTl32uy6Q975RKVndB3gdjuzhxEUjIzH2c2EQknxRQo1\">\n
+        \       <input type=\"hidden\" name=\"csrfmiddlewaretoken\" value=\"K4I377qzB1NnJsOx1aHk2y0RRPsRQ7qZF1MQmsit5kQ6OcZ0giRXAkUK92QUOxVy\">\n
         \       <button type=\"submit\">log uit</button>\n    </form>\n\n    \n<button
         class=\"theme-toggle\">\n  <span class=\"visually-hidden theme-label-when-auto\">Thema
         wisselen (huidige thema: auto)</span>\n  <span class=\"visually-hidden theme-label-when-light\">Thema
@@ -421,7 +419,7 @@ interactions:
         \       \n          \n        \n        <!-- Content -->\n        <div id=\"content\"
         class=\"colM\">\n          \n          <h1>Label toevoegen</h1>\n          \n
         \         <div id=\"content-main\">\n\n\n\n<form method=\"post\" id=\"contentlabel_form\"
-        novalidate><input type=\"hidden\" name=\"csrfmiddlewaretoken\" value=\"QwAhdPqfMV8EGlWkrasNgTl32uy6Q975RKVndB3gdjuzhxEUjIzH2c2EQknxRQo1\">\n<div>\n\n\n\n\n\n\n\n
+        novalidate><input type=\"hidden\" name=\"csrfmiddlewaretoken\" value=\"K4I377qzB1NnJsOx1aHk2y0RRPsRQ7qZF1MQmsit5kQ6OcZ0giRXAkUK92QUOxVy\">\n<div>\n\n\n\n\n\n\n\n
         \ <fieldset class=\"module aligned \">\n    \n    \n    \n        <div class=\"form-row
         field-naam\">\n            \n            \n                <div>\n                    \n
         \                       <div class=\"flex-container\">\n                            \n
@@ -477,21 +475,20 @@ interactions:
       Content-Length:
       - '22836'
       Content-Security-Policy:
-      - 'base-uri ''self''; style-src ''self'' ''unsafe-inline'' fonts.googleapis.com;
-        worker-src ''self'' blob:; script-src ''self'' ''unsafe-inline''; frame-ancestors
-        ''none''; default-src ''self''; frame-src ''self''; img-src ''self'' data:
-        cdn.redoc.ly; form-action ''self''; object-src ''none''; font-src ''self''
-        fonts.gstatic.com'
+      - 'frame-src ''self''; worker-src ''self'' blob:; font-src ''self'' fonts.gstatic.com;
+        form-action ''self''; script-src ''self'' ''unsafe-inline''; frame-ancestors
+        ''none''; default-src ''self''; style-src ''self'' ''unsafe-inline'' fonts.googleapis.com;
+        img-src ''self'' data: cdn.redoc.ly; object-src ''none''; base-uri ''self'''
       Content-Type:
       - text/html; charset=utf-8
       Cross-Origin-Opener-Policy:
       - same-origin
       Expires:
-      - Fri, 04 Dec 2026 17:25:01 GMT
+      - Wed, 16 Dec 2026 13:24:46 GMT
       Referrer-Policy:
       - same-origin
       Set-Cookie:
-      - csrftoken=bovgaWNbByw5LmSK2Ih4WtRLY0ZBbRr6; expires=Fri, 03 Dec 2027 17:25:01
+      - csrftoken=57eXpv24EtdTfUlDpikNIW43snyd8AFJ; expires=Wed, 15 Dec 2027 13:24:46
         GMT; HttpOnly; Max-Age=31449600; Path=/; SameSite=Strict
       Vary:
       - Cookie, origin
@@ -503,7 +500,7 @@ interactions:
       code: 200
       message: OK
 - request:
-    body: csrfmiddlewaretoken=QwAhdPqfMV8EGlWkrasNgTl32uy6Q975RKVndB3gdjuzhxEUjIzH2c2EQknxRQo1&naam=Voorwaarden
+    body: csrfmiddlewaretoken=K4I377qzB1NnJsOx1aHk2y0RRPsRQ7qZF1MQmsit5kQ6OcZ0giRXAkUK92QUOxVy&naam=Voorwaarden
     headers:
       Accept:
       - '*/*'
@@ -518,9 +515,9 @@ interactions:
       Content-Type:
       - application/x-www-form-urlencoded
       Cookie:
-      - csrftoken=bovgaWNbByw5LmSK2Ih4WtRLY0ZBbRr6; openproduct_sessionid=mt0m7rx7jgpelhfriu9fb72ldx6zbfae
+      - csrftoken=57eXpv24EtdTfUlDpikNIW43snyd8AFJ; openproduct_sessionid=70yhdm8s25mndr73lvat04y5nzcskvie
       User-Agent:
-      - OpenProductClient/0.1.0
+      - OpenProductClient/0.1.1
     method: POST
     uri: http://localhost:8340/admin/producttypen/contentlabel/add/
   response:
@@ -532,23 +529,22 @@ interactions:
       Content-Length:
       - '0'
       Content-Security-Policy:
-      - 'base-uri ''self''; style-src ''self'' ''unsafe-inline'' fonts.googleapis.com;
-        worker-src ''self'' blob:; script-src ''self'' ''unsafe-inline''; frame-ancestors
-        ''none''; default-src ''self''; frame-src ''self''; img-src ''self'' data:
-        cdn.redoc.ly; form-action ''self''; object-src ''none''; font-src ''self''
-        fonts.gstatic.com'
+      - 'frame-src ''self''; worker-src ''self'' blob:; font-src ''self'' fonts.gstatic.com;
+        form-action ''self''; script-src ''self'' ''unsafe-inline''; frame-ancestors
+        ''none''; default-src ''self''; style-src ''self'' ''unsafe-inline'' fonts.googleapis.com;
+        img-src ''self'' data: cdn.redoc.ly; object-src ''none''; base-uri ''self'''
       Content-Type:
       - text/html; charset=utf-8
       Cross-Origin-Opener-Policy:
       - same-origin
       Expires:
-      - Fri, 04 Dec 2026 17:25:02 GMT
+      - Wed, 16 Dec 2026 13:24:46 GMT
       Location:
       - /admin/producttypen/contentlabel/
       Referrer-Policy:
       - same-origin
       Set-Cookie:
-      - messages=.eJwdzD0PgjAQgOG_crm58YTERBNkcmR2AULO9gQMvZK2aPz3fizv9rxti8PwSEEHLynxKGgKUx4MXgQavskC3Vbui2PFMEW5nzskdn5WWmNwm835vYqSDZpF8_IDVJCdWEehDutrCPHFHJ1oRVz_XyeYE3jJkDZrJUEOMsrzG7dDg9j3H3-xMhM:1xZX1q:VS-yIfou5IuKfNFLnvKpMz1bcm3Cxd7UnKyHcg8PZso;
+      - messages=.eJwdzD0PgjAQgOG_crm58YTERBNkcmR2AULO9gQMvZK2aPz3fizv9rxti8PwSEEHLynxKGgKUx4MXgQavskC3Vbui2PFMEW5nzskdn5WWmNwm835vYqSDZpF8_IDVJCdWEehDutrCPHFHJ1oRVz_XyeYE3jJkDZrJUEOMsrzG7dDg9j3H3-xMhM:1xdozu:LmUdzKW8_DMrkiPvgjMOaStHW_QDUr66KnshTxANkXc;
         HttpOnly; Path=/; SameSite=Lax
       Vary:
       - origin, Cookie
@@ -571,10 +567,10 @@ interactions:
       Connection:
       - keep-alive
       Cookie:
-      - csrftoken=bovgaWNbByw5LmSK2Ih4WtRLY0ZBbRr6; openproduct_sessionid=mt0m7rx7jgpelhfriu9fb72ldx6zbfae;
-        messages=.eJwdzD0PgjAQgOG_crm58YTERBNkcmR2AULO9gQMvZK2aPz3fizv9rxti8PwSEEHLynxKGgKUx4MXgQavskC3Vbui2PFMEW5nzskdn5WWmNwm835vYqSDZpF8_IDVJCdWEehDutrCPHFHJ1oRVz_XyeYE3jJkDZrJUEOMsrzG7dDg9j3H3-xMhM:1xZX1q:VS-yIfou5IuKfNFLnvKpMz1bcm3Cxd7UnKyHcg8PZso
+      - csrftoken=57eXpv24EtdTfUlDpikNIW43snyd8AFJ; openproduct_sessionid=70yhdm8s25mndr73lvat04y5nzcskvie;
+        messages=.eJwdzD0PgjAQgOG_crm58YTERBNkcmR2AULO9gQMvZK2aPz3fizv9rxti8PwSEEHLynxKGgKUx4MXgQavskC3Vbui2PFMEW5nzskdn5WWmNwm835vYqSDZpF8_IDVJCdWEehDutrCPHFHJ1oRVz_XyeYE3jJkDZrJUEOMsrzG7dDg9j3H3-xMhM:1xdozu:LmUdzKW8_DMrkiPvgjMOaStHW_QDUr66KnshTxANkXc
       User-Agent:
-      - OpenProductClient/0.1.0
+      - OpenProductClient/0.1.1
     method: GET
     uri: http://localhost:8340/admin/producttypen/contentlabel/add/
   response:
@@ -611,7 +607,7 @@ interactions:
         dashboard\n      \n    </a> /\n    \n    \n    \n        <a href=\"/admin/mfa/\">Account
         beveiliging</a> /\n    \n    \n        <a href=\"/admin/password_change/\">Verander
         wachtwoord</a> /\n    \n\n    <form id=\"logout-form\" method=\"post\" action=\"/admin/logout/\">\n
-        \       <input type=\"hidden\" name=\"csrfmiddlewaretoken\" value=\"gbcNdLmJiixqWj7CnS4sbLwbEnKXTkVkhpxTdxZKJGTlxvPcfqbmX4dMsdzoU1cg\">\n
+        \       <input type=\"hidden\" name=\"csrfmiddlewaretoken\" value=\"KCx6WOZBRpJ2KWVKnAWVatJyECRj9yWAFzBTb9RvlIMLPG6dCI6yIfDrWPfm7Yr9\">\n
         \       <button type=\"submit\">log uit</button>\n    </form>\n\n    \n<button
         class=\"theme-toggle\">\n  <span class=\"visually-hidden theme-label-when-auto\">Thema
         wisselen (huidige thema: auto)</span>\n  <span class=\"visually-hidden theme-label-when-light\">Thema
@@ -802,7 +798,7 @@ interactions:
         \       <!-- Content -->\n        <div id=\"content\" class=\"colM\">\n          \n
         \         <h1>Label toevoegen</h1>\n          \n          <div id=\"content-main\">\n\n\n\n<form
         method=\"post\" id=\"contentlabel_form\" novalidate><input type=\"hidden\"
-        name=\"csrfmiddlewaretoken\" value=\"gbcNdLmJiixqWj7CnS4sbLwbEnKXTkVkhpxTdxZKJGTlxvPcfqbmX4dMsdzoU1cg\">\n<div>\n\n\n\n\n\n\n\n
+        name=\"csrfmiddlewaretoken\" value=\"KCx6WOZBRpJ2KWVKnAWVatJyECRj9yWAFzBTb9RvlIMLPG6dCI6yIfDrWPfm7Yr9\">\n<div>\n\n\n\n\n\n\n\n
         \ <fieldset class=\"module aligned \">\n    \n    \n    \n        <div class=\"form-row
         field-naam\">\n            \n            \n                <div>\n                    \n
         \                       <div class=\"flex-container\">\n                            \n
@@ -858,21 +854,20 @@ interactions:
       Content-Length:
       - '23051'
       Content-Security-Policy:
-      - 'base-uri ''self''; style-src ''self'' ''unsafe-inline'' fonts.googleapis.com;
-        worker-src ''self'' blob:; script-src ''self'' ''unsafe-inline''; frame-ancestors
-        ''none''; default-src ''self''; frame-src ''self''; img-src ''self'' data:
-        cdn.redoc.ly; form-action ''self''; object-src ''none''; font-src ''self''
-        fonts.gstatic.com'
+      - 'frame-src ''self''; worker-src ''self'' blob:; font-src ''self'' fonts.gstatic.com;
+        form-action ''self''; script-src ''self'' ''unsafe-inline''; frame-ancestors
+        ''none''; default-src ''self''; style-src ''self'' ''unsafe-inline'' fonts.googleapis.com;
+        img-src ''self'' data: cdn.redoc.ly; object-src ''none''; base-uri ''self'''
       Content-Type:
       - text/html; charset=utf-8
       Cross-Origin-Opener-Policy:
       - same-origin
       Expires:
-      - Fri, 04 Dec 2026 17:25:02 GMT
+      - Wed, 16 Dec 2026 13:24:47 GMT
       Referrer-Policy:
       - same-origin
       Set-Cookie:
-      - csrftoken=bovgaWNbByw5LmSK2Ih4WtRLY0ZBbRr6; expires=Fri, 03 Dec 2027 17:25:02
+      - csrftoken=57eXpv24EtdTfUlDpikNIW43snyd8AFJ; expires=Wed, 15 Dec 2027 13:24:47
         GMT; HttpOnly; Max-Age=31449600; Path=/; SameSite=Strict
       - messages=""; expires=Thu, 01 Jan 1970 00:00:00 GMT; Max-Age=0; Path=/; SameSite=Lax
       Vary:
@@ -885,7 +880,7 @@ interactions:
       code: 200
       message: OK
 - request:
-    body: csrfmiddlewaretoken=gbcNdLmJiixqWj7CnS4sbLwbEnKXTkVkhpxTdxZKJGTlxvPcfqbmX4dMsdzoU1cg&naam=Eisen
+    body: csrfmiddlewaretoken=KCx6WOZBRpJ2KWVKnAWVatJyECRj9yWAFzBTb9RvlIMLPG6dCI6yIfDrWPfm7Yr9&naam=Eisen
     headers:
       Accept:
       - '*/*'
@@ -900,9 +895,9 @@ interactions:
       Content-Type:
       - application/x-www-form-urlencoded
       Cookie:
-      - csrftoken=bovgaWNbByw5LmSK2Ih4WtRLY0ZBbRr6; openproduct_sessionid=mt0m7rx7jgpelhfriu9fb72ldx6zbfae
+      - csrftoken=57eXpv24EtdTfUlDpikNIW43snyd8AFJ; openproduct_sessionid=70yhdm8s25mndr73lvat04y5nzcskvie
       User-Agent:
-      - OpenProductClient/0.1.0
+      - OpenProductClient/0.1.1
     method: POST
     uri: http://localhost:8340/admin/producttypen/contentlabel/add/
   response:
@@ -914,23 +909,22 @@ interactions:
       Content-Length:
       - '0'
       Content-Security-Policy:
-      - 'base-uri ''self''; style-src ''self'' ''unsafe-inline'' fonts.googleapis.com;
-        worker-src ''self'' blob:; script-src ''self'' ''unsafe-inline''; frame-ancestors
-        ''none''; default-src ''self''; frame-src ''self''; img-src ''self'' data:
-        cdn.redoc.ly; form-action ''self''; object-src ''none''; font-src ''self''
-        fonts.gstatic.com'
+      - 'frame-src ''self''; worker-src ''self'' blob:; font-src ''self'' fonts.gstatic.com;
+        form-action ''self''; script-src ''self'' ''unsafe-inline''; frame-ancestors
+        ''none''; default-src ''self''; style-src ''self'' ''unsafe-inline'' fonts.googleapis.com;
+        img-src ''self'' data: cdn.redoc.ly; object-src ''none''; base-uri ''self'''
       Content-Type:
       - text/html; charset=utf-8
       Cross-Origin-Opener-Policy:
       - same-origin
       Expires:
-      - Fri, 04 Dec 2026 17:25:02 GMT
+      - Wed, 16 Dec 2026 13:24:47 GMT
       Location:
       - /admin/producttypen/contentlabel/
       Referrer-Policy:
       - same-origin
       Set-Cookie:
-      - messages=.eJwdzN0KgkAQhuFbGeZ4aVIICsyjOusOVGRbv9TQWXHWoLvv5-Q9e96q4rZ9WtR2hpnvwS5z-cHxBXTzd0xUb_k-OxaehhWPc83iu3lUWdbYbSGl9wKVEDVB0_QDkksYvPaQmsvraNBCfPm_nGg0mpHIthBglCJ6vL7pduyYm-YDPXYvgA:1xZX1q:7ROP2_hE9SlQEHUdHhEQaesjmHepLiKUBr0AJFRJM2Y;
+      - messages=.eJwdzN0KgkAQhuFbGeZ4aVIICsyjOusOVGRbv9TQWXHWoLvv5-Q9e96q4rZ9WtR2hpnvwS5z-cHxBXTzd0xUb_k-OxaehhWPc83iu3lUWdbYbSGl9wKVEDVB0_QDkksYvPaQmsvraNBCfPm_nGg0mpHIthBglCJ6vL7pduyYm-YDPXYvgA:1xdozv:8doPu-ziRvksgrFzVxWkhT8tU9fDNO7SHjfBCFi3uw0;
         HttpOnly; Path=/; SameSite=Lax
       Vary:
       - origin, Cookie
@@ -953,10 +947,10 @@ interactions:
       Connection:
       - keep-alive
       Cookie:
-      - csrftoken=bovgaWNbByw5LmSK2Ih4WtRLY0ZBbRr6; openproduct_sessionid=mt0m7rx7jgpelhfriu9fb72ldx6zbfae;
-        messages=.eJwdzN0KgkAQhuFbGeZ4aVIICsyjOusOVGRbv9TQWXHWoLvv5-Q9e96q4rZ9WtR2hpnvwS5z-cHxBXTzd0xUb_k-OxaehhWPc83iu3lUWdbYbSGl9wKVEDVB0_QDkksYvPaQmsvraNBCfPm_nGg0mpHIthBglCJ6vL7pduyYm-YDPXYvgA:1xZX1q:7ROP2_hE9SlQEHUdHhEQaesjmHepLiKUBr0AJFRJM2Y
+      - csrftoken=57eXpv24EtdTfUlDpikNIW43snyd8AFJ; openproduct_sessionid=70yhdm8s25mndr73lvat04y5nzcskvie;
+        messages=.eJwdzN0KgkAQhuFbGeZ4aVIICsyjOusOVGRbv9TQWXHWoLvv5-Q9e96q4rZ9WtR2hpnvwS5z-cHxBXTzd0xUb_k-OxaehhWPc83iu3lUWdbYbSGl9wKVEDVB0_QDkksYvPaQmsvraNBCfPm_nGg0mpHIthBglCJ6vL7pduyYm-YDPXYvgA:1xdozv:8doPu-ziRvksgrFzVxWkhT8tU9fDNO7SHjfBCFi3uw0
       User-Agent:
-      - OpenProductClient/0.1.0
+      - OpenProductClient/0.1.1
     method: GET
     uri: http://localhost:8340/producttypen/api/v1/contentlabels
   response:
@@ -972,11 +966,10 @@ interactions:
       Content-Length:
       - '91'
       Content-Security-Policy:
-      - 'base-uri ''self''; style-src ''self'' ''unsafe-inline'' fonts.googleapis.com;
-        worker-src ''self'' blob:; script-src ''self'' ''unsafe-inline''; frame-ancestors
-        ''none''; default-src ''self''; frame-src ''self''; img-src ''self'' data:
-        cdn.redoc.ly; form-action ''self''; object-src ''none''; font-src ''self''
-        fonts.gstatic.com'
+      - 'frame-src ''self''; worker-src ''self'' blob:; font-src ''self'' fonts.gstatic.com;
+        form-action ''self''; script-src ''self'' ''unsafe-inline''; frame-ancestors
+        ''none''; default-src ''self''; style-src ''self'' ''unsafe-inline'' fonts.googleapis.com;
+        img-src ''self'' data: cdn.redoc.ly; object-src ''none''; base-uri ''self'''
       Content-Type:
       - application/json
       Cross-Origin-Opener-Policy:

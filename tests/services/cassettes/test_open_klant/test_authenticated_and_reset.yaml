@@ -23,11 +23,11 @@ interactions:
       Content-Length:
       - '52'
       Content-Security-Policy:
-      - 'frame-src ''self''; script-src ''self'' ''unsafe-inline''; font-src ''self''
-        fonts.gstatic.com; base-uri ''self''; object-src ''none''; style-src ''self''
-        ''unsafe-inline'' fonts.googleapis.com; default-src ''self''; worker-src ''self''
-        blob:; img-src ''self'' data: cdn.redoc.ly; form-action ''self''; frame-ancestors
-        ''none'''
+      - 'img-src ''self'' data: cdn.redoc.ly; font-src ''self'' fonts.gstatic.com;
+        form-action ''self''; style-src ''self'' ''unsafe-inline'' fonts.googleapis.com;
+        script-src ''self'' ''unsafe-inline''; frame-ancestors ''none''; worker-src
+        ''self'' blob:; base-uri ''self''; default-src ''self''; frame-src ''self'';
+        object-src ''none'''
       Content-Type:
       - application/json
       Cross-Origin-Opener-Policy:
@@ -66,7 +66,7 @@ interactions:
     uri: http://localhost:8338/klantinteracties/api/v1/partijen
   response:
     body:
-      string: '{"uuid":"7a3e1aee-f57e-4d4e-a87f-1f10a566dc20","url":"http://localhost:8338/klantinteracties/api/v1/partijen/7a3e1aee-f57e-4d4e-a87f-1f10a566dc20","nummer":"000000000001","interneNotitie":"","betrokkenen":[],"categorieRelaties":[],"digitaleAdressen":[],"voorkeursDigitaalAdres":null,"vertegenwoordigden":[],"rekeningnummers":[],"voorkeursRekeningnummer":null,"partijIdentificatoren":[],"soortPartij":"persoon","indicatieGeheimhouding":false,"voorkeurstaal":"nld","indicatieActief":true,"bezoekadres":{"nummeraanduidingId":"","straatnaam":"","huisnummer":null,"huisnummertoevoeging":"","postcode":"","stad":"","adresregel1":"","adresregel2":"","adresregel3":"","land":""},"correspondentieadres":{"nummeraanduidingId":"","straatnaam":"","huisnummer":null,"huisnummertoevoeging":"","postcode":"","stad":"","adresregel1":"","adresregel2":"","adresregel3":"","land":""},"partijIdentificatie":{"contactnaam":{"voorletters":"J","voornaam":"Jan","voorvoegselAchternaam":"","achternaam":"Jansen"},"volledigeNaam":"Jan
+      string: '{"uuid":"c6ed7fed-c702-4b3a-bfd2-e23b52852823","url":"http://localhost:8338/klantinteracties/api/v1/partijen/c6ed7fed-c702-4b3a-bfd2-e23b52852823","nummer":"000000000001","interneNotitie":"","betrokkenen":[],"categorieRelaties":[],"digitaleAdressen":[],"voorkeursDigitaalAdres":null,"vertegenwoordigden":[],"rekeningnummers":[],"voorkeursRekeningnummer":null,"partijIdentificatoren":[],"soortPartij":"persoon","indicatieGeheimhouding":false,"voorkeurstaal":"nld","indicatieActief":true,"bezoekadres":{"nummeraanduidingId":"","straatnaam":"","huisnummer":null,"huisnummertoevoeging":"","postcode":"","stad":"","adresregel1":"","adresregel2":"","adresregel3":"","land":""},"correspondentieadres":{"nummeraanduidingId":"","straatnaam":"","huisnummer":null,"huisnummertoevoeging":"","postcode":"","stad":"","adresregel1":"","adresregel2":"","adresregel3":"","land":""},"partijIdentificatie":{"contactnaam":{"voorletters":"J","voornaam":"Jan","voorvoegselAchternaam":"","achternaam":"Jansen"},"volledigeNaam":"Jan
         Jansen"}}'
     headers:
       API-version:
@@ -76,17 +76,17 @@ interactions:
       Content-Length:
       - '1018'
       Content-Security-Policy:
-      - 'frame-src ''self''; script-src ''self'' ''unsafe-inline''; font-src ''self''
-        fonts.gstatic.com; base-uri ''self''; object-src ''none''; style-src ''self''
-        ''unsafe-inline'' fonts.googleapis.com; default-src ''self''; worker-src ''self''
-        blob:; img-src ''self'' data: cdn.redoc.ly; form-action ''self''; frame-ancestors
-        ''none'''
+      - 'img-src ''self'' data: cdn.redoc.ly; font-src ''self'' fonts.gstatic.com;
+        form-action ''self''; style-src ''self'' ''unsafe-inline'' fonts.googleapis.com;
+        script-src ''self'' ''unsafe-inline''; frame-ancestors ''none''; worker-src
+        ''self'' blob:; base-uri ''self''; default-src ''self''; frame-src ''self'';
+        object-src ''none'''
       Content-Type:
       - application/json
       Cross-Origin-Opener-Policy:
       - same-origin
       Location:
-      - http://localhost:8338/klantinteracties/api/v1/partijen/7a3e1aee-f57e-4d4e-a87f-1f10a566dc20
+      - http://localhost:8338/klantinteracties/api/v1/partijen/c6ed7fed-c702-4b3a-bfd2-e23b52852823
       Referrer-Policy:
       - same-origin
       Vary:
@@ -113,7 +113,7 @@ interactions:
     uri: http://localhost:8338/klantinteracties/api/v1/partijen
   response:
     body:
-      string: '{"count":1,"next":null,"previous":null,"results":[{"uuid":"7a3e1aee-f57e-4d4e-a87f-1f10a566dc20","url":"http://localhost:8338/klantinteracties/api/v1/partijen/7a3e1aee-f57e-4d4e-a87f-1f10a566dc20","nummer":"000000000001","interneNotitie":"","betrokkenen":[],"categorieRelaties":[],"digitaleAdressen":[],"voorkeursDigitaalAdres":null,"vertegenwoordigden":[],"rekeningnummers":[],"voorkeursRekeningnummer":null,"partijIdentificatoren":[],"soortPartij":"persoon","indicatieGeheimhouding":false,"voorkeurstaal":"nld","indicatieActief":true,"bezoekadres":{"nummeraanduidingId":"","straatnaam":"","huisnummer":null,"huisnummertoevoeging":"","postcode":"","stad":"","adresregel1":"","adresregel2":"","adresregel3":"","land":""},"correspondentieadres":{"nummeraanduidingId":"","straatnaam":"","huisnummer":null,"huisnummertoevoeging":"","postcode":"","stad":"","adresregel1":"","adresregel2":"","adresregel3":"","land":""},"partijIdentificatie":{"contactnaam":{"voorletters":"J","voornaam":"Jan","voorvoegselAchternaam":"","achternaam":"Jansen"},"volledigeNaam":"Jan
+      string: '{"count":1,"next":null,"previous":null,"results":[{"uuid":"c6ed7fed-c702-4b3a-bfd2-e23b52852823","url":"http://localhost:8338/klantinteracties/api/v1/partijen/c6ed7fed-c702-4b3a-bfd2-e23b52852823","nummer":"000000000001","interneNotitie":"","betrokkenen":[],"categorieRelaties":[],"digitaleAdressen":[],"voorkeursDigitaalAdres":null,"vertegenwoordigden":[],"rekeningnummers":[],"voorkeursRekeningnummer":null,"partijIdentificatoren":[],"soortPartij":"persoon","indicatieGeheimhouding":false,"voorkeurstaal":"nld","indicatieActief":true,"bezoekadres":{"nummeraanduidingId":"","straatnaam":"","huisnummer":null,"huisnummertoevoeging":"","postcode":"","stad":"","adresregel1":"","adresregel2":"","adresregel3":"","land":""},"correspondentieadres":{"nummeraanduidingId":"","straatnaam":"","huisnummer":null,"huisnummertoevoeging":"","postcode":"","stad":"","adresregel1":"","adresregel2":"","adresregel3":"","land":""},"partijIdentificatie":{"contactnaam":{"voorletters":"J","voornaam":"Jan","voorvoegselAchternaam":"","achternaam":"Jansen"},"volledigeNaam":"Jan
         Jansen"},"_expand":{}}]}'
     headers:
       API-version:
@@ -123,11 +123,11 @@ interactions:
       Content-Length:
       - '1083'
       Content-Security-Policy:
-      - 'frame-src ''self''; script-src ''self'' ''unsafe-inline''; font-src ''self''
-        fonts.gstatic.com; base-uri ''self''; object-src ''none''; style-src ''self''
-        ''unsafe-inline'' fonts.googleapis.com; default-src ''self''; worker-src ''self''
-        blob:; img-src ''self'' data: cdn.redoc.ly; form-action ''self''; frame-ancestors
-        ''none'''
+      - 'img-src ''self'' data: cdn.redoc.ly; font-src ''self'' fonts.gstatic.com;
+        form-action ''self''; style-src ''self'' ''unsafe-inline'' fonts.googleapis.com;
+        script-src ''self'' ''unsafe-inline''; frame-ancestors ''none''; worker-src
+        ''self'' blob:; base-uri ''self''; default-src ''self''; frame-src ''self'';
+        object-src ''none'''
       Content-Type:
       - application/json
       Cross-Origin-Opener-Policy:
@@ -167,11 +167,11 @@ interactions:
       Content-Length:
       - '52'
       Content-Security-Policy:
-      - 'frame-src ''self''; script-src ''self'' ''unsafe-inline''; font-src ''self''
-        fonts.gstatic.com; base-uri ''self''; object-src ''none''; style-src ''self''
-        ''unsafe-inline'' fonts.googleapis.com; default-src ''self''; worker-src ''self''
-        blob:; img-src ''self'' data: cdn.redoc.ly; form-action ''self''; frame-ancestors
-        ''none'''
+      - 'img-src ''self'' data: cdn.redoc.ly; font-src ''self'' fonts.gstatic.com;
+        form-action ''self''; style-src ''self'' ''unsafe-inline'' fonts.googleapis.com;
+        script-src ''self'' ''unsafe-inline''; frame-ancestors ''none''; worker-src
+        ''self'' blob:; base-uri ''self''; default-src ''self''; frame-src ''self'';
+        object-src ''none'''
       Content-Type:
       - application/json
       Cross-Origin-Opener-Policy:

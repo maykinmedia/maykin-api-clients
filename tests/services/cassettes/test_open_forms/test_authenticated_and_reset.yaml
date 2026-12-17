@@ -29,20 +29,20 @@ interactions:
       Cross-Origin-Opener-Policy:
       - same-origin
       Expires:
-      - Thu, 03 Dec 2026 09:05:23 GMT
+      - Wed, 16 Dec 2026 13:22:31 GMT
       Pragma:
       - no-cache
       Referrer-Policy:
       - same-origin
       Set-Cookie:
-      - csrftoken=m5tBa9YP9WsjaVaFncOrJN0ZRxCZ0ZS4; expires=Thu, 02 Dec 2027 09:05:23
+      - csrftoken=LxsQ8t6R0gKkjKuqNW1xEngGEXKouUyu; expires=Wed, 15 Dec 2027 13:22:31
         GMT; Max-Age=31449600; Path=/; SameSite=Lax
-      - openforms_sessionid=ul98sgg6mz6obdivm73mut3ds2erwqi0; expires=Thu, 03 Dec
-        2026 09:20:23 GMT; HttpOnly; Max-Age=900; Path=/; SameSite=Lax
+      - openforms_sessionid=j5jiwcfziysuc3vllslf82m0ijgd7ueg; expires=Wed, 16 Dec
+        2026 13:37:31 GMT; HttpOnly; Max-Age=900; Path=/; SameSite=Lax
       Vary:
       - Cookie, origin, Accept-Language
       X-CSRFToken:
-      - JeHnzxZ1idiUTiicQ27JWBdG3cmFFzlTV90OzwNGhZA3T3iH34L0ve3vKzOuvo3N
+      - g0reRoiToG5SfrsldumpLN7NixQCGtAbRnJUPHeAeMF2o1MBQgdMf0djMkqQ0dYv
       X-Content-Type-Options:
       - nosniff
       X-Frame-Options:
@@ -68,14 +68,14 @@ interactions:
       Content-Type:
       - application/json
       Cookie:
-      - csrftoken=m5tBa9YP9WsjaVaFncOrJN0ZRxCZ0ZS4; openforms_sessionid=ul98sgg6mz6obdivm73mut3ds2erwqi0
+      - csrftoken=LxsQ8t6R0gKkjKuqNW1xEngGEXKouUyu; openforms_sessionid=j5jiwcfziysuc3vllslf82m0ijgd7ueg
       User-Agent:
       - python-requests/2.34.2
     method: POST
     uri: http://localhost:8341/api/v2/form-definitions
   response:
     body:
-      string: '{"url":"http://localhost:8341/api/v2/form-definitions/259b94c2-7060-4105-be99-ace5360aca91","uuid":"259b94c2-7060-4105-be99-ace5360aca91","name":"","internalName":"","slug":"formdefinition","configuration":{"components":[]},"loginRequired":false,"isReusable":false,"translations":{"nl":{"name":""},"en":{"name":""}}}'
+      string: '{"url":"http://localhost:8341/api/v2/form-definitions/5bd39c90-d2fd-4074-8e41-4a867df4d0ee","uuid":"5bd39c90-d2fd-4074-8e41-4a867df4d0ee","name":"","internalName":"","slug":"formdefinition","configuration":{"components":[]},"loginRequired":false,"isReusable":false,"translations":{"nl":{"name":""},"en":{"name":""}}}'
     headers:
       Allow:
       - GET, POST, HEAD, OPTIONS
@@ -90,22 +90,22 @@ interactions:
       Cross-Origin-Opener-Policy:
       - same-origin
       Expires:
-      - Thu, 03 Dec 2026 09:05:23 GMT
+      - Wed, 16 Dec 2026 13:22:31 GMT
       Location:
-      - http://localhost:8341/api/v2/form-definitions/259b94c2-7060-4105-be99-ace5360aca91
+      - http://localhost:8341/api/v2/form-definitions/5bd39c90-d2fd-4074-8e41-4a867df4d0ee
       Pragma:
       - no-cache
       Referrer-Policy:
       - same-origin
       Set-Cookie:
-      - csrftoken=m5tBa9YP9WsjaVaFncOrJN0ZRxCZ0ZS4; expires=Thu, 02 Dec 2027 09:05:23
+      - csrftoken=LxsQ8t6R0gKkjKuqNW1xEngGEXKouUyu; expires=Wed, 15 Dec 2027 13:22:31
         GMT; Max-Age=31449600; Path=/; SameSite=Lax
-      - openforms_sessionid=ul98sgg6mz6obdivm73mut3ds2erwqi0; expires=Thu, 03 Dec
-        2026 09:20:23 GMT; HttpOnly; Max-Age=900; Path=/; SameSite=Lax
+      - openforms_sessionid=j5jiwcfziysuc3vllslf82m0ijgd7ueg; expires=Wed, 16 Dec
+        2026 13:37:31 GMT; HttpOnly; Max-Age=900; Path=/; SameSite=Lax
       Vary:
       - Cookie, origin, Accept-Language
       X-CSRFToken:
-      - RreVyoZ00CMOzGQcBbbFG2IK9FH4B81J3mxmynNFZo4XzrQHOdPWfFyzQ29TrXJD
+      - st3Q1a7G3swWoHbky4Ql56yiJNnmtif93QlwZt3nTy66xhvAbQHIzjEOdAXAN2Dt
       X-Content-Type-Options:
       - nosniff
       X-Frame-Options:
@@ -127,14 +127,14 @@ interactions:
       Connection:
       - keep-alive
       Cookie:
-      - csrftoken=m5tBa9YP9WsjaVaFncOrJN0ZRxCZ0ZS4; openforms_sessionid=ul98sgg6mz6obdivm73mut3ds2erwqi0
+      - csrftoken=LxsQ8t6R0gKkjKuqNW1xEngGEXKouUyu; openforms_sessionid=j5jiwcfziysuc3vllslf82m0ijgd7ueg
       User-Agent:
       - python-requests/2.34.2
     method: GET
     uri: http://localhost:8341/api/v2/form-definitions
   response:
     body:
-      string: '{"count":1,"next":null,"previous":null,"results":[{"url":"http://localhost:8341/api/v2/form-definitions/259b94c2-7060-4105-be99-ace5360aca91","uuid":"259b94c2-7060-4105-be99-ace5360aca91","name":"","internalName":"","slug":"formdefinition","configuration":{"components":[]},"loginRequired":false,"isReusable":false,"translations":{"nl":{"name":""},"en":{"name":""}}}]}'
+      string: '{"count":1,"next":null,"previous":null,"results":[{"url":"http://localhost:8341/api/v2/form-definitions/5bd39c90-d2fd-4074-8e41-4a867df4d0ee","uuid":"5bd39c90-d2fd-4074-8e41-4a867df4d0ee","name":"","internalName":"","slug":"formdefinition","configuration":{"components":[]},"loginRequired":false,"isReusable":false,"translations":{"nl":{"name":""},"en":{"name":""}}}]}'
     headers:
       Allow:
       - GET, POST, HEAD, OPTIONS
@@ -149,20 +149,20 @@ interactions:
       Cross-Origin-Opener-Policy:
       - same-origin
       Expires:
-      - Thu, 03 Dec 2026 09:05:23 GMT
+      - Wed, 16 Dec 2026 13:22:31 GMT
       Pragma:
       - no-cache
       Referrer-Policy:
       - same-origin
       Set-Cookie:
-      - csrftoken=m5tBa9YP9WsjaVaFncOrJN0ZRxCZ0ZS4; expires=Thu, 02 Dec 2027 09:05:23
+      - csrftoken=LxsQ8t6R0gKkjKuqNW1xEngGEXKouUyu; expires=Wed, 15 Dec 2027 13:22:31
         GMT; Max-Age=31449600; Path=/; SameSite=Lax
-      - openforms_sessionid=ul98sgg6mz6obdivm73mut3ds2erwqi0; expires=Thu, 03 Dec
-        2026 09:20:23 GMT; HttpOnly; Max-Age=900; Path=/; SameSite=Lax
+      - openforms_sessionid=j5jiwcfziysuc3vllslf82m0ijgd7ueg; expires=Wed, 16 Dec
+        2026 13:37:31 GMT; HttpOnly; Max-Age=900; Path=/; SameSite=Lax
       Vary:
       - Cookie, origin, Accept-Language
       X-CSRFToken:
-      - pDtALWxTPGTcZEY71o9Ilmt12fEHKF0VByM1LVlyOsblZpYCeqNZUZjQJC6wAuIP
+      - alQUB7YuMuEXIcGaSttFfWQXoxh54znkLI8AzqUbCAe7RM0qvfk2J9WtSkRjojLE
       X-Content-Type-Options:
       - nosniff
       X-Frame-Options:
@@ -184,7 +184,7 @@ interactions:
       Connection:
       - keep-alive
       Cookie:
-      - csrftoken=m5tBa9YP9WsjaVaFncOrJN0ZRxCZ0ZS4; openforms_sessionid=ul98sgg6mz6obdivm73mut3ds2erwqi0
+      - csrftoken=LxsQ8t6R0gKkjKuqNW1xEngGEXKouUyu; openforms_sessionid=j5jiwcfziysuc3vllslf82m0ijgd7ueg
       User-Agent:
       - python-requests/2.34.2
     method: GET
@@ -206,20 +206,20 @@ interactions:
       Cross-Origin-Opener-Policy:
       - same-origin
       Expires:
-      - Thu, 03 Dec 2026 09:05:23 GMT
+      - Wed, 16 Dec 2026 13:22:32 GMT
       Pragma:
       - no-cache
       Referrer-Policy:
       - same-origin
       Set-Cookie:
-      - csrftoken=m5tBa9YP9WsjaVaFncOrJN0ZRxCZ0ZS4; expires=Thu, 02 Dec 2027 09:05:23
+      - csrftoken=LxsQ8t6R0gKkjKuqNW1xEngGEXKouUyu; expires=Wed, 15 Dec 2027 13:22:32
         GMT; Max-Age=31449600; Path=/; SameSite=Lax
-      - openforms_sessionid=xa35ewz538ycqedylkg8mm9wb9i448er; expires=Thu, 03 Dec
-        2026 09:20:23 GMT; HttpOnly; Max-Age=900; Path=/; SameSite=Lax
+      - openforms_sessionid=j0ruzusxf1en9ottac8ucr3wn55w0bdq; expires=Wed, 16 Dec
+        2026 13:37:32 GMT; HttpOnly; Max-Age=900; Path=/; SameSite=Lax
       Vary:
       - Cookie, origin, Accept-Language
       X-CSRFToken:
-      - 4uwEGIxD1sW2fcgRGNb7mTLhGQ039Js9gpP5GHli0eebfXgmTPPoVwB6ndsSZya3
+      - J92Hk3JnoYL77Jpxp6Kt221YUQR3egwUkwknimF4e4lhgjJN2SBQwf7uoDrhy0Ue
       X-Content-Type-Options:
       - nosniff
       X-Frame-Options:
