@@ -6,6 +6,7 @@ from __future__ import annotations
 
 import inspect
 from collections.abc import Callable, Mapping, Sequence
+from contextlib import contextmanager
 from functools import update_wrapper, wraps
 from typing import (
     TYPE_CHECKING,
@@ -16,11 +17,20 @@ from typing import (
 
 import msgspec
 from ape_pie import EndpointMethod, URLPath, endpoint
-from requests import HTTPError, Response
+from requests import HTTPError, RequestException, Response, URLRequired
+from requests.exceptions import (
+    InvalidHeader,
+    InvalidSchema,
+    InvalidURL,
+    MissingSchema,
+    RetryError,
+    StreamConsumedError,
+    UnrewindableBodyError,
+)
 from typing_extensions import TypeForm
 
 from .error_handling import ErrorClassesConfiguration, get_error_class
-from .exceptions import ClientDecodeError
+from .exceptions import ClientDecodeError, ClientIOError, ProgrammerError
 from .resources import BaseResource
 
 if TYPE_CHECKING:
@@ -72,6 +82,40 @@ def process_response[T](
         ) from exc
 
 
+@contextmanager
+def catch_and_reraise_non_http_errors():
+    """
+    Trap requests' related exceptions and wrap in our own IO-related error.
+
+    Client callers should not have to handle exceptions raised by requests, but instead
+    catch exception types that are part of our own public API. We intercept the HTTP
+    transport library exceptions (:mod:`requests` for now) and wrap them in our own
+    IO-related error type when applicable.
+    """
+    try:
+        yield
+    except HTTPError:  # pragma: no cover
+        # HTTP errors are semantic errors and should not be wrapped. Ideally this
+        # wouldn't happen here at all, but it's possible an operation implementation
+        # calls :meth:`Response.raise_for_status`.
+        raise
+    except (
+        InvalidURL,
+        MissingSchema,
+        InvalidSchema,
+        InvalidHeader,
+        URLRequired,
+        StreamConsumedError,
+        RetryError,
+        UnrewindableBodyError,
+    ) as exc:
+        # these are all programmer errors
+        raise ProgrammerError(str(exc)) from exc
+    except RequestException as exc:
+        # we treat any other requests exception as IO-related
+        raise ClientIOError(str(exc)) from exc
+
+
 type HttpCallFunc[T, **P] = Callable[P, tuple[Response, OutputShape[T]]]
 """
 A funtion or method that returns an HTTP response and the struct to decode it into.
@@ -97,8 +141,8 @@ class Operation[T, **P]:
         # used by introspection tooling
         update_wrapper(self, f, updated=())
 
+    @catch_and_reraise_non_http_errors()
     def __call__(self, *args: P.args, **kwargs: P.kwargs) -> T:
-        # TODO: wrap to catch requests exceptions and handle them (IOError e.g.)
         response, output_shape = self.f(*args, **kwargs)
         return process_response(
             response, into=output_shape, error_classes=self.error_classes
