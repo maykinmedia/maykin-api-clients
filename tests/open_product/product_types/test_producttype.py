@@ -9,7 +9,7 @@ from maykin_api_clients.contrib.open_product import (
     ProductTypeParams,
     ProductTypeUpdate,
 )
-from maykin_api_clients.core.exceptions import ClientResourceNotFoundError
+from maykin_api_clients.core.exceptions import ClientHTTPResponseError
 
 from ..helpers import _create_content_label_in_admin, _create_producttype
 
@@ -56,10 +56,13 @@ def test_retrieve_product_type(
 
 @pytest.mark.vcr
 def test_missing_product_type(op_client: OpenProductClient):
-    with pytest.raises(ClientResourceNotFoundError):
+    with pytest.raises(ClientHTTPResponseError) as exc_info:
         op_client.ProductType.retrieve(
             uuid=UUID("cbbae448-42fb-4046-bd38-465563b6527d")
         )
+
+    error = exc_info.value
+    assert error.status_code == 404
 
 
 @pytest.mark.vcr
