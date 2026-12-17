@@ -15,9 +15,10 @@ Run in dev using:
 
 from datetime import UTC, datetime
 from typing import Annotated
-from uuid import UUID
+from uuid import UUID, uuid4
 
 from fastapi import FastAPI, HTTPException, Query
+from fastapi.responses import JSONResponse, PlainTextResponse
 
 app = FastAPI()
 
@@ -58,3 +59,20 @@ def read_todo(
     if todo is None:
         raise HTTPException(status_code=404, detail="Not found.")
     return todo
+
+
+@app.get("/errors/{error_code}")
+def error_page(
+    error_code: int, as_text: Annotated[bool, Query(alias="asText")] = False
+):
+    description = f"Error {error_code}"
+    if as_text:
+        return PlainTextResponse(description, status_code=error_code)
+    return JSONResponse(
+        content={
+            "description": description,
+            "statusCode": error_code,
+            "ref": str(uuid4()),
+        },
+        status_code=error_code,
+    )
