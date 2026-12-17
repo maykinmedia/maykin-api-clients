@@ -22,8 +22,6 @@ from maykin_api_clients.core import (
     operation,
 )
 
-pytestmark = [pytest.mark.vcr]
-
 #
 # Client implementation to use for the tests
 #
@@ -118,7 +116,7 @@ class APIClient(BaseClient):
 
 
 #
-# Tests
+# Tests - error responses returned by the server
 #
 
 
@@ -132,6 +130,7 @@ def api_client():
     "status_code",
     [400, 401, 402, 403, 404, 405, 406, 500, 501, 502, 503, 504],
 )
+@pytest.mark.vcr
 def test_error_response_is_caught_and_wrapped(
     api_client: APIClient, status_code: ErrorStatus
 ):
@@ -157,6 +156,7 @@ def test_error_response_is_caught_and_wrapped(
     "status_code",
     [400, 401, 402, 403, 404, 405, 406, 500, 501, 502, 503, 504],
 )
+@pytest.mark.vcr
 def test_error_response_is_caught_and_wrapped_even_if_not_json(
     api_client: APIClient, status_code: ErrorStatus
 ):
@@ -177,6 +177,7 @@ def test_error_response_is_caught_and_wrapped_even_if_not_json(
     assert exception.__cause__.response.text == f"Error {status_code}"
 
 
+@pytest.mark.vcr
 def test_error_is_json_but_decoding_fails(api_client: APIClient):
     # when the API responds with an error shape not matching the documentation, this
     # should fail with decoding errors rather than falling back to 'unknown content
@@ -193,6 +194,7 @@ def test_error_is_json_but_decoding_fails(api_client: APIClient):
     assert isinstance(exception.__cause__.response, requests.Response)
 
 
+@pytest.mark.vcr
 def test_most_specific_error_class_is_raised(api_client: APIClient):
     with pytest.raises(PermissionDenied) as exc_info:
         api_client.Error.trigger(status_code=403)
@@ -201,6 +203,7 @@ def test_most_specific_error_class_is_raised(api_client: APIClient):
     assert isinstance(exc_info.value.response_data, ErrorShape)
 
 
+@pytest.mark.vcr
 def test_unconfigured_error_falls_back_to_base_class():
     class UnconfiguredClient(APIClient):
         ERROR_CLASSES: ClassVar = {}
@@ -217,6 +220,7 @@ def test_unconfigured_error_falls_back_to_base_class():
     assert not exc_info.value.has_decode_error
 
 
+@pytest.mark.vcr
 def test_error_shape_derived_from_type_parameter():
     class ApiError[T: BaseSchemaStruct](ClientHTTPResponseError[T]):
         pass
@@ -250,6 +254,7 @@ def test_error_shape_derived_from_type_parameter():
         (504, CustomGenericError, True),
     ],
 )
+@pytest.mark.vcr
 def test_operation_specific_overrides_are_used(
     api_client: APIClient,
     status_code: ErrorStatus,
@@ -264,3 +269,8 @@ def test_operation_specific_overrides_are_used(
         assert isinstance(error, CustomPermissionDenied | CustomGenericError)
         assert error.response_data is not None
         assert error.response_data.custom_attribute == "custom"
+
+
+#
+# Tests - errors encountered while trying to make a request
+#
