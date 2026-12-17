@@ -52,6 +52,27 @@ class TriggerErrorParams(BaseQueryParams, rename="camel"):
     as_text: bool | UnsetType = UNSET
 
 
+class SomeKnownHTTPResponseError(ClientHTTPResponseError[ErrorShape]):
+    pass
+
+
+class PermissionDenied(SomeKnownHTTPResponseError):
+    pass
+
+
+class CustomErrorShape(BaseSchemaStruct, rename="camel"):
+    description: str
+    custom_attribute: str = "custom"
+
+
+class CustomPermissionDenied(ClientHTTPResponseError[CustomErrorShape]):
+    pass
+
+
+class CustomKnownHTTPResponseError(ClientHTTPResponseError[CustomErrorShape]):
+    pass
+
+
 class ErrorResource(BaseResource["APIClient"]):
     @operation("errors/{status_code}")
     def trigger(
@@ -66,13 +87,24 @@ class ErrorResource(BaseResource["APIClient"]):
             DummyStruct,
         )
 
-
-class SomeKnownHTTPResponseError(ClientHTTPResponseError[ErrorShape]):
-    pass
-
-
-class PermissionDenied(SomeKnownHTTPResponseError):
-    pass
+    @operation(
+        "errors/{status_code}",
+        error_classes={
+            403: CustomPermissionDenied,
+            "5xx": CustomKnownHTTPResponseError,
+        },
+    )
+    def trigger_custom(
+        self,
+        _url_path: str,
+        *,
+        status_code: ErrorStatus,
+        params: TriggerErrorParams | None = None,
+    ):
+        return (
+            self.http_client.get(_url_path, params=as_params(params)),
+            DummyStruct,
+        )
 
 
 class APIClient(BaseClient):
@@ -200,3 +232,35 @@ def test_error_shape_derived_from_type_parameter():
     assert SomeKnownHTTPResponseError.__error_shape__ is ErrorShape
     assert NotFound.__error_shape__ is ErrorShape
     assert SpecificNotFound.__error_shape__ is ErrorShape
+
+
+@pytest.mark.parametrize(
+    "status_code,expected_error_cls,test_custom_attribute",
+    [
+        # fall back to client default
+        (400, SomeKnownHTTPResponseError, False),
+        (401, SomeKnownHTTPResponseError, False),
+        (404, SomeKnownHTTPResponseError, False),
+        # use operation-specific override
+        (403, CustomPermissionDenied, True),
+        (500, CustomKnownHTTPResponseError, True),
+        (501, CustomKnownHTTPResponseError, True),
+        (502, CustomKnownHTTPResponseError, True),
+        (503, CustomKnownHTTPResponseError, True),
+        (504, CustomKnownHTTPResponseError, True),
+    ],
+)
+def test_operation_specific_overrides_are_used(
+    api_client: APIClient,
+    status_code: ErrorStatus,
+    expected_error_cls: type[ClientHTTPResponseError],
+    test_custom_attribute: bool,
+):
+    with pytest.raises(expected_error_cls) as exc_info:
+        api_client.Error.trigger_custom(status_code=status_code)
+
+    error = exc_info.value
+    if test_custom_attribute:
+        assert isinstance(error, CustomPermissionDenied | CustomKnownHTTPResponseError)
+        assert error.response_data is not None
+        assert error.response_data.custom_attribute == "custom"
