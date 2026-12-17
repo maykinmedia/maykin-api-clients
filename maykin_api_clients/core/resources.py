@@ -4,12 +4,12 @@ import copy
 import logging
 from typing import Self, final
 
-from ape_pie import APIClient
+from .client import BaseClient
 
 logger = logging.getLogger(__name__)
 
 
-class BaseResource[C: APIClient]:
+class BaseResource[C: BaseClient]:
     """
     Base resource class wrapping the HTTP transport and msgspec conversion patterns.
 
