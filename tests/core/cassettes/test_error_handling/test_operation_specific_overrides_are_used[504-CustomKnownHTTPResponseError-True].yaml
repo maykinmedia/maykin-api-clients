@@ -1,0 +1,30 @@
+interactions:
+- request:
+    body: null
+    headers:
+      Accept:
+      - application/json
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      User-Agent:
+      - python-requests/2.34.2
+    method: GET
+    uri: http://localhost:8000/errors/504
+  response:
+    body:
+      string: '{"description":"Error 504","statusCode":504,"ref":"3359edb8-93be-40f4-9856-c10176181f74"}'
+    headers:
+      content-length:
+      - '89'
+      content-type:
+      - application/json
+      date:
+      - Wed, 23 Dec 2026 10:48:27 GMT
+      server:
+      - uvicorn
+    status:
+      code: 504
+      message: Gateway Timeout
+version: 1
