@@ -1,14 +1,14 @@
 import jwt
 import pytest
 
-from maykin_api_clients.contrib.zgw import CatalogiClient
+from maykin_api_clients.contrib.zgw import CatalogiClient, ZakenClient
 from maykin_api_clients.contrib.zgw.client import ZGWClient
 from maykin_api_clients.core import TokenAuth, ZGWAuth
 
 BASE_URL = "http://example.com/zaken/api/v1/"
 # long enough for HS256, see RFC 7518 section 3.2
 SECRET = "a-secret-of-at-least-32-bytes-long"
-CLIENTS = [CatalogiClient]
+CLIENTS = [CatalogiClient, ZakenClient]
 
 
 @pytest.mark.parametrize("client_class", CLIENTS)
