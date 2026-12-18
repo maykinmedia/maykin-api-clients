@@ -18,12 +18,12 @@ from maykin_api_clients.core import (
     BaseResource,
     BaseSchemaStruct,
     ClientHTTPResponseError,
+    ClientIOError,
     ProgrammerError,
     UnsetType,
     as_params,
     operation,
 )
-from maykin_api_clients.core.exceptions import ClientIOError
 
 #
 # Client implementation to use for the tests

@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
 from typing import Annotated, Literal
 
@@ -7,6 +9,9 @@ from .exceptions import ClientHTTPResponseError
 from .structs import BaseSchemaStruct
 
 type ErrorCode = Literal["4xx", "5xx"] | Annotated[int, msgspec.Meta(gt=399, lt=600)]
+"""
+Supported error codes: integers between [400, 599], or categories like ``4xx``/``5xx``.
+"""
 
 type ErrorClassesConfiguration = Mapping[
     ErrorCode, type[ClientHTTPResponseError[BaseSchemaStruct]]

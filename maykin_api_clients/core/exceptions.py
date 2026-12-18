@@ -20,6 +20,8 @@ class ClientError(Exception):
     HTTP 503 errors are transient in nature and thus suitable for automatic retries,
     while HTTP 400 errors typically indicate a client error that won't go away with
     blind retries.
+
+    .. todo:: Currently unused.
     """
 
 
@@ -61,6 +63,17 @@ class ClientDecodeError(ClientError):
 
     The raw response (specific to the HTTP transport library used) and underlying error
     are tracked to facilitate debugging.
+    """
+
+    http_client_response: requests.Response
+    """The underlying HTTP transport library response."""
+
+    error: msgspec.DecodeError
+    """
+    The underlying (msgspec) decode error.
+
+    This covers :class:`msgspec.ValidationError` too, which is raised when the response
+    content is valid JSON, but could not be decoded into the target type.
     """
 
     def __init__(
