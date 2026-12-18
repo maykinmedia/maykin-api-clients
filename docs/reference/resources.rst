@@ -68,6 +68,31 @@ looks like:
     todos = client.ToDo.list.returning(MutableSequence[ToDoOverride])()
     assert_type(todos, MutableSequence[ToDoOverride])
 
+The output type doesn't have to be a class. Any type expression is accepted, including
+unions and type aliases:
+
+.. code-block:: python
+
+    type MaybeToDo = ToDoOverride | None
+
+    todo = client.ToDo.retrieve.returning(MaybeToDo)(id=1)
+    assert_type(todo, ToDoOverride | None)
+
+.. note:: When an operation *defines* a type alias as its output shape, pyright infers
+   the bare alias in the (unannotated) return value as ``TypeAliasType``, losing the
+   type. Annotate the method's return type with a ``TypeForm``:
+
+   .. code-block:: python
+
+       from requests import Response
+       from typing_extensions import TypeForm
+
+       @operation("todos/{id}")
+       def retrieve(
+           self, _url_path: str, *, id: int
+       ) -> tuple[Response, TypeForm[MaybeToDo]]:
+           return self.http_client.get(_url_path), MaybeToDo
+
 
 **Advantages**
 
