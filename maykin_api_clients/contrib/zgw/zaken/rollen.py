@@ -4,6 +4,7 @@ from typing import Annotated, ClassVar, Literal, dataclass_transform
 from uuid import UUID
 
 import msgspec
+from requests import Response
 from typing_extensions import TypeForm
 
 from maykin_api_clients.core import (
@@ -122,10 +123,6 @@ type Rol = (
     | OrganisatorischeEenheidRol
 )
 
-# Pyright infers a bare ``Rol`` in an operation's (unannotated) return value as
-# ``TypeAliasType``, which loses the union. Annotating it as a ``TypeForm`` keeps it.
-_ROL: TypeForm[Rol] = Rol
-
 
 class MedewerkerRolCreate(
     ZGWSchemaStruct, tag_field="betrokkeneType", tag="medewerker"
@@ -173,14 +170,16 @@ class RolResource(BaseResource):
         )
 
     @operation("rollen/{uuid}")
-    def retrieve(self, _url_path: str, *, uuid: UUID):
-        return self.http_client.get(_url_path), _ROL
+    def retrieve(self, _url_path: str, *, uuid: UUID) -> tuple[Response, TypeForm[Rol]]:
+        return self.http_client.get(_url_path), Rol
 
     @operation("rollen")
-    def create(self, _url_path: str, *, payload: MedewerkerRolCreate):
+    def create(
+        self, _url_path: str, *, payload: MedewerkerRolCreate
+    ) -> tuple[Response, TypeForm[Rol]]:
         """
         Create a "rol" (role) for an employee on a "zaak" (case).
 
         Only employee roles for now.
         """
-        return self.http_client.post(_url_path, json=as_json(payload)), _ROL
+        return self.http_client.post(_url_path, json=as_json(payload)), Rol

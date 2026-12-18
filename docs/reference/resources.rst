@@ -80,17 +80,18 @@ unions and type aliases:
 
 .. note:: When an operation *defines* a type alias as its output shape, pyright infers
    the bare alias in the (unannotated) return value as ``TypeAliasType``, losing the
-   type. Declare it as a ``TypeForm`` first:
+   type. Annotate the method's return type with a ``TypeForm``:
 
    .. code-block:: python
 
+       from requests import Response
        from typing_extensions import TypeForm
 
-       _MAYBE_TODO: TypeForm[MaybeToDo] = MaybeToDo
-
        @operation("todos/{id}")
-       def retrieve(self, _url_path: str, *, id: int):
-           return self.http_client.get(_url_path), _MAYBE_TODO
+       def retrieve(
+           self, _url_path: str, *, id: int
+       ) -> tuple[Response, TypeForm[MaybeToDo]]:
+           return self.http_client.get(_url_path), MaybeToDo
 
 
 **Advantages**

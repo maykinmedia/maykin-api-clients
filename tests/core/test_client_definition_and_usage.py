@@ -11,6 +11,7 @@ from typing import TYPE_CHECKING, Generic, assert_type
 from uuid import UUID
 
 import pytest
+from requests import Response
 from typing_extensions import TypeForm, TypeVar
 
 from maykin_api_clients.core import (
@@ -78,13 +79,14 @@ class TodoResource(BaseResource["APIClient"], Generic[TD]):
 
 
 type MaybeToDo = ToDo | None
-_MAYBE_TODO: TypeForm[MaybeToDo] = MaybeToDo
 
 
 class AliasResource(BaseResource["APIClient"]):
     @operation("todos/{uuid}")
-    def retrieve(self, _url_path: str, *, uuid: UUID | str):
-        return self.http_client.get(_url_path), _MAYBE_TODO
+    def retrieve(
+        self, _url_path: str, *, uuid: UUID | str
+    ) -> tuple[Response, TypeForm[MaybeToDo]]:
+        return self.http_client.get(_url_path), MaybeToDo
 
 
 class APIClient(BaseClient):
