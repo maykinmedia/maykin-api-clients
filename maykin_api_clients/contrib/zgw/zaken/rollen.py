@@ -121,6 +121,7 @@ type Rol = (
     | OrganisatorischeEenheidRol
 )
 
+# TODO: pass Rol directly once operations support type aliases (see #43)
 _ROL: type[Rol] = Rol  # pyright: ignore[reportAssignmentType]
 
 
