@@ -6,6 +6,8 @@ from ape_pie.typing import RequestKwargs
 from requests.models import PreparedRequest, Request
 from requests.structures import CaseInsensitiveDict
 
+from .error_handling import ErrorClassesConfiguration
+
 JSON_ENCODER = msgspec.json.Encoder()
 """
 Encoder instance that can be re-used multiple times for minimal overhead.
@@ -27,6 +29,16 @@ class BaseClient(APIClient):
 
     Defaults to ``application/json`` - you may want to override this if specific
     subtypes like ``application/hal+json`` are required.
+    """
+
+    ERROR_CLASSES: ClassVar[ErrorClassesConfiguration] = {}
+    """
+    Client-default configuration of the exceptions to raise for error responses.
+
+    The exception classes describe the shape of the error response bodies, see
+    :data:`maykin_api_clients.core.error_handling.ErrorClassesConfiguration`.
+
+    Can be overridden per operation, if necessary.
     """
 
     def __init__(

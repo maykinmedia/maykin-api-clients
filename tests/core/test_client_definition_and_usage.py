@@ -7,6 +7,7 @@ from __future__ import annotations
 from collections.abc import Sequence
 from dataclasses import dataclass
 from datetime import datetime
+from decimal import Decimal
 from typing import TYPE_CHECKING, Generic, assert_type
 from uuid import UUID
 
@@ -24,6 +25,7 @@ from maykin_api_clients.core import (
     as_params,
     operation,
 )
+from maykin_api_clients.core.exceptions import ClientDecodeError
 
 pytestmark = [pytest.mark.vcr]
 
@@ -224,3 +226,13 @@ def test_can_take_plain_dataclasses():
     # string, not deserialized into UUID (!)
     assert todo.uuid == "05442685-15d4-49a6-abd9-2ed0a4bbe73e"
     assert todo.custom_property == "custom"
+
+
+def test_it_raises_decode_error_for_invalid_struct_definitions(api_client: APIClient):
+    class BrokenStruct(BaseSchemaStruct):
+        non_existent_property: Decimal
+
+    with pytest.raises(ClientDecodeError):
+        api_client.ToDo.retrieve.returning(BrokenStruct)(
+            uuid="05442685-15d4-49a6-abd9-2ed0a4bbe73e"
+        )
