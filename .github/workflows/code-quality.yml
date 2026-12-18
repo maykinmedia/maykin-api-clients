@@ -35,6 +35,7 @@ jobs:
       - run: tox
         env:
           TOXENV: ${{ matrix.toxenv }}
+          FORCE_COLOR: '1'
 
   zizmor:
     name: GitHub Actions Security Analysis with zizmor 🌈

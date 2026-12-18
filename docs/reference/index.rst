@@ -8,5 +8,6 @@ Python API reference
    :maxdepth: 2
 
    defining-clients
+   error-handling
    data-types
    resources
