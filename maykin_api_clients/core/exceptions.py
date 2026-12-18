@@ -74,7 +74,7 @@ class ClientDecodeError(ClientError):
     are tracked to facilitate debugging.
     """
 
-    http_client_response: requests.Response
+    response: requests.Response
     """The underlying HTTP transport library response."""
 
     error: msgspec.DecodeError
