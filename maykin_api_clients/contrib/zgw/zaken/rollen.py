@@ -4,6 +4,7 @@ from typing import Annotated, ClassVar, Literal, dataclass_transform
 from uuid import UUID
 
 import msgspec
+from typing_extensions import TypeForm
 
 from maykin_api_clients.core import (
     UNSET,
@@ -121,8 +122,9 @@ type Rol = (
     | OrganisatorischeEenheidRol
 )
 
-# TODO: pass Rol directly once operations support type aliases (see #43)
-_ROL: type[Rol] = Rol  # pyright: ignore[reportAssignmentType]
+# Pyright infers a bare ``Rol`` in an operation's (unannotated) return value as
+# ``TypeAliasType``, which loses the union. Annotating it as a ``TypeForm`` keeps it.
+_ROL: TypeForm[Rol] = Rol
 
 
 class MedewerkerRolCreate(

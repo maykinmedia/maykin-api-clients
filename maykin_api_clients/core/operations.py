@@ -20,6 +20,7 @@ import msgspec
 import requests
 from ape_pie import EndpointMethod, URLPath, endpoint
 from requests import Response
+from typing_extensions import TypeForm
 
 from .exceptions import ClientResourceNotFoundError, ClientResponseError
 from .resources import BaseResource
@@ -28,7 +29,18 @@ if TYPE_CHECKING:
     from _typeshed import DataclassInstance
 
 
-def process_response[T](response: Response, into: type[T]) -> T:
+type OutputShape[T] = TypeForm[T] | type[T]
+"""
+The shape to process a response into: a class, or a type expression like a type alias.
+
+``type[T]`` alone only accepts classes, so it rejects a union type alias such as
+``type Rol = MedewerkerRol | NatuurlijkPersoonRol``. ``TypeForm[T]`` accepts any type
+expression, but pyright infers ``object`` instead of ``T`` for a ``type[T]`` value
+where ``T`` is a type variable, which the union with ``type[T]`` restores.
+"""
+
+
+def process_response[T](response: Response, into: OutputShape[T]) -> T:
     """
     Process the :class:`requests.Response` into structured data.
 
@@ -64,7 +76,7 @@ def process_response[T](response: Response, into: type[T]) -> T:
         raise ClientResponseError("Response JSON could not be decoded") from exc
 
 
-type HttpCallFunc[T, **P] = Callable[P, tuple[Response, type[T]]]
+type HttpCallFunc[T, **P] = Callable[P, tuple[Response, OutputShape[T]]]
 """
 A funtion or method that returns an HTTP response and the struct to decode it into.
 """
@@ -89,7 +101,7 @@ class Operation[T, **P]:
         response, output_shape = self.f(*args, **kwargs)
         return process_response(response, into=output_shape)
 
-    def returning[R](self, returns: type[R]) -> Operation[R, P]:
+    def returning[R](self, returns: OutputShape[R]) -> Operation[R, P]:
         """
         Derive the same operation, but processing the response into ``returns``.
 
@@ -102,7 +114,7 @@ class Operation[T, **P]:
         @wraps(self, updated=())  # same consideration as update_wrapper in __init__
         def call_with_override(
             *args: P.args, **kwargs: P.kwargs
-        ) -> tuple[Response, type[R]]:
+        ) -> tuple[Response, OutputShape[R]]:
             response, _ = f(*args, **kwargs)
             return response, returns
 
@@ -116,7 +128,9 @@ class _OperationMethod[S: BaseResource, **P, T]:
 
     _name: str = ""
 
-    def __init__(self, e: EndpointMethod[S, P, tuple[Response, type[T]]]) -> None:
+    def __init__(
+        self, e: EndpointMethod[S, P, tuple[Response, OutputShape[T]]]
+    ) -> None:
         self.e = e
         # Wrap the unbound endpoint, so the descriptor introspects like a plain
         # method (signature includes ``self``, but not ``_url_path``). Skips copying
@@ -186,7 +200,7 @@ class operation:
 
     def __call__[S: BaseResource, **P, T](
         self,
-        f: Callable[Concatenate[S, URLPath, P], tuple[Response, type[T]]],
+        f: Callable[Concatenate[S, URLPath, P], tuple[Response, OutputShape[T]]],
         /,
     ) -> _OperationMethod[S, P, T]:
         if __debug__:

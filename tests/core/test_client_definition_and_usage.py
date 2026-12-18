@@ -11,7 +11,7 @@ from typing import TYPE_CHECKING, Generic, assert_type
 from uuid import UUID
 
 import pytest
-from typing_extensions import TypeVar
+from typing_extensions import TypeForm, TypeVar
 
 from maykin_api_clients.core import (
     UNSET,
@@ -77,8 +77,19 @@ class TodoResource(BaseResource["APIClient"], Generic[TD]):
         )
 
 
+type MaybeToDo = ToDo | None
+_MAYBE_TODO: TypeForm[MaybeToDo] = MaybeToDo
+
+
+class AliasResource(BaseResource["APIClient"]):
+    @operation("todos/{uuid}")
+    def retrieve(self, _url_path: str, *, uuid: UUID | str):
+        return self.http_client.get(_url_path), _MAYBE_TODO
+
+
 class APIClient(BaseClient):
     ToDo = TodoResource()
+    AliasedToDo = AliasResource()
 
 
 class _MyToDo(ToDo):
@@ -189,6 +200,19 @@ def test_custom_return_type_struct(api_client: APIClient):
     assert todo.title == "Write tests"
     assert not hasattr(todo, "done")
     assert todo.imaginary_attribute == "I do not exist"
+
+
+def test_type_alias_output_shape(api_client: APIClient):
+    if TYPE_CHECKING:
+        # an operation can declare a type alias as its output shape
+        assert_type(api_client.AliasedToDo.retrieve(uuid="..."), ToDo | None)
+        # and a type alias can be passed directly to .returning
+        assert_type(
+            api_client.ToDo.retrieve.returning(MaybeToDo)(uuid="..."), ToDo | None
+        )
+        assert_type(
+            api_client.ToDo.retrieve.returning(ToDo | None)(uuid="..."), ToDo | None
+        )
 
 
 def test_client_resource_customization():
