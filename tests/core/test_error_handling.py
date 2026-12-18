@@ -4,6 +4,7 @@ Test the pluggable error handling for a client against the dummy API service.
 
 from __future__ import annotations
 
+from types import NoneType
 from typing import ClassVar, Literal, assert_type
 from uuid import UUID
 
@@ -17,12 +18,12 @@ from maykin_api_clients.core import (
     BaseResource,
     BaseSchemaStruct,
     ClientHTTPResponseError,
+    ProgrammerError,
     UnsetType,
     as_params,
     operation,
 )
-
-pytestmark = [pytest.mark.vcr]
+from maykin_api_clients.core.exceptions import ClientIOError
 
 #
 # Client implementation to use for the tests
@@ -107,6 +108,12 @@ class ErrorResource(BaseResource["APIClient"]):
         )
 
 
+class DummyResource(BaseResource["APIClient"]):
+    @operation("irrelevant")
+    def make_http_request(self, _url_path: str, **kwargs):
+        return (self.http_client.get(_url_path), NoneType)
+
+
 class APIClient(BaseClient):
     ERROR_CLASSES: ClassVar = {
         "4xx": GenericError,
@@ -115,10 +122,11 @@ class APIClient(BaseClient):
     }
 
     Error = ErrorResource()
+    Dummy = DummyResource()
 
 
 #
-# Tests
+# Tests - error responses returned by the server
 #
 
 
@@ -132,6 +140,7 @@ def api_client():
     "status_code",
     [400, 401, 402, 403, 404, 405, 406, 500, 501, 502, 503, 504],
 )
+@pytest.mark.vcr
 def test_error_response_is_caught_and_wrapped(
     api_client: APIClient, status_code: ErrorStatus
 ):
@@ -157,6 +166,7 @@ def test_error_response_is_caught_and_wrapped(
     "status_code",
     [400, 401, 402, 403, 404, 405, 406, 500, 501, 502, 503, 504],
 )
+@pytest.mark.vcr
 def test_error_response_is_caught_and_wrapped_even_if_not_json(
     api_client: APIClient, status_code: ErrorStatus
 ):
@@ -177,6 +187,7 @@ def test_error_response_is_caught_and_wrapped_even_if_not_json(
     assert exception.__cause__.response.text == f"Error {status_code}"
 
 
+@pytest.mark.vcr
 def test_error_is_json_but_decoding_fails(api_client: APIClient):
     # when the API responds with an error shape not matching the documentation, this
     # should fail with decoding errors rather than falling back to 'unknown content
@@ -193,6 +204,7 @@ def test_error_is_json_but_decoding_fails(api_client: APIClient):
     assert isinstance(exception.__cause__.response, requests.Response)
 
 
+@pytest.mark.vcr
 def test_most_specific_error_class_is_raised(api_client: APIClient):
     with pytest.raises(PermissionDenied) as exc_info:
         api_client.Error.trigger(status_code=403)
@@ -201,6 +213,7 @@ def test_most_specific_error_class_is_raised(api_client: APIClient):
     assert isinstance(exc_info.value.response_data, ErrorShape)
 
 
+@pytest.mark.vcr
 def test_unconfigured_error_falls_back_to_base_class():
     class UnconfiguredClient(APIClient):
         ERROR_CLASSES: ClassVar = {}
@@ -217,6 +230,7 @@ def test_unconfigured_error_falls_back_to_base_class():
     assert not exc_info.value.has_decode_error
 
 
+@pytest.mark.vcr
 def test_error_shape_derived_from_type_parameter():
     class ApiError[T: BaseSchemaStruct](ClientHTTPResponseError[T]):
         pass
@@ -250,6 +264,7 @@ def test_error_shape_derived_from_type_parameter():
         (504, CustomGenericError, True),
     ],
 )
+@pytest.mark.vcr
 def test_operation_specific_overrides_are_used(
     api_client: APIClient,
     status_code: ErrorStatus,
@@ -264,3 +279,40 @@ def test_operation_specific_overrides_are_used(
         assert isinstance(error, CustomPermissionDenied | CustomGenericError)
         assert error.response_data is not None
         assert error.response_data.custom_attribute == "custom"
+
+
+#
+# Tests - errors encountered while trying to make a request
+#
+
+
+# This test deliberately does not use VCR
+def test_it_raises_own_library_error_for_dns_failures():
+    client = APIClient(base_url="http://api.invalid:1337")
+    with client, pytest.raises(ClientIOError) as exc_info:
+        client.Dummy.make_http_request()
+
+    error = exc_info.value
+    assert error.__cause__ is not None
+    assert isinstance(error.__cause__, requests.ConnectionError)
+
+
+# This test deliberately does not use VCR
+def test_programmer_mistakes_get_raised_with_programmer_error():
+    # missing protocol, invalid port number -> requests chokes and throws an error
+    client = APIClient(base_url="api.invalid:9999999999")
+    with client, pytest.raises(ProgrammerError) as exc_info:
+        client.Dummy.make_http_request()
+
+    error = exc_info.value
+    assert error.__cause__ is not None
+    assert isinstance(error.__cause__, requests.exceptions.InvalidSchema)
+
+
+def test_it_bubbles_plain_os_errors():
+    # host is not relevant, the .verify path is accessed before a connection attempt is
+    # even made
+    client = APIClient(base_url="https://not-relevant")
+    client.verify = "/tmp/path-does-not-exist/259ef66f-749a-4084-8ddf-5f4bb5ba5a01"
+    with client, pytest.raises(OSError):
+        client.Dummy.make_http_request()
