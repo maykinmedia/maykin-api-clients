@@ -1,6 +1,6 @@
 from collections.abc import Sequence
 from datetime import date, datetime
-from typing import Annotated, ClassVar, Literal
+from typing import Annotated, ClassVar, Literal, dataclass_transform
 from uuid import UUID
 
 import msgspec
@@ -13,6 +13,7 @@ from maykin_api_clients.core import (
     as_params,
     operation,
 )
+from maykin_api_clients.core.structs import SchemaStructMeta
 
 from ..common import PaginatedResponseBody, PaginationParams, ZGWSchemaStruct
 from ..typing import URL, RolOmschrijvingGeneriek
@@ -44,7 +45,22 @@ class MedewerkerIdentificatie(ZGWSchemaStruct):
 #
 
 
-class BaseRol(ZGWSchemaStruct, tag_field="betrokkeneType"):
+@dataclass_transform(kw_only_default=True)
+class RolMeta(SchemaStructMeta):
+    """
+    Expose the tag of each role struct as its ``betrokkene_type``.
+    """
+
+    def __new__(mcls, name, bases, namespace, **struct_config):
+        tag: BetrokkeneType | None = struct_config.get("tag")
+        cls = super().__new__(mcls, name, bases, namespace, **struct_config)
+        if tag:
+            assert issubclass(cls, BaseRol)
+            cls.betrokkene_type = tag
+        return cls
+
+
+class BaseRol(ZGWSchemaStruct, metaclass=RolMeta, tag_field="betrokkeneType"):
     """
     Base class for the roles, one subclass per ``betrokkeneType``.
 
@@ -54,6 +70,10 @@ class BaseRol(ZGWSchemaStruct, tag_field="betrokkeneType"):
     """
 
     url: URL
+    betrokkene_type: ClassVar[BetrokkeneType]
+    """
+    The type of the person or organisation, which decides the role's subclass.
+    """
     uuid: UUID
     zaak: URL
     betrokkene: URLOrEmpty = ""
@@ -71,13 +91,6 @@ class BaseRol(ZGWSchemaStruct, tag_field="betrokkeneType"):
     statussen: Sequence[URL]
     begin_geldigheid: date | None = None
     einde_geldigheid: date | None = None
-
-    @property
-    def betrokkene_type(self) -> BetrokkeneType:
-        """
-        The type of the person or organisation, which decides the role's subclass.
-        """
-        return self.__struct_config__.tag  # pyright: ignore[reportReturnType]
 
 
 class MedewerkerRol(BaseRol, tag="medewerker"):
