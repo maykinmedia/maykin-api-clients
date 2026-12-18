@@ -188,6 +188,62 @@ HTTP transport in the resources, and ability to swap out which output type is us
 while inheritance with targeted overrides is also an option. This will likely get
 another iteration when the error handling is explored.
 
+Inheritance is for reuse, not for substitution
+==============================================
+
+Status: realized in the core architecture. Some type checkers need a targeted ignore.
+
+Projects customize a client by subclassing it and overriding the resources whose
+output types don't fit, see :ref:`reference_resources`. The subclass inherits all the
+other resources and operations, so the project only writes what's different.
+
+The replacement output types are not limited to subclasses of the shipped structs. To
+deal with misbehaving vendors, or to decode only the data a project needs, a
+replacement may:
+
+* add fields;
+* narrow the type of a field, e.g. make it required;
+* remove fields;
+* widen the type of a field, e.g. accept a ``str`` where the API specification
+  documents a ``UUID``.
+
+Only adding fields keeps the replacement a subtype of the shipped struct (narrowing
+does too, but only for frozen structs). Any other change means that code written
+against the shipped client can break when it's given the customized client - the
+customized client is **not** a drop-in substitute for the original, in the sense of the
+Liskov substitution principle.
+
+This is deliberate. The library cannot know what a project and the APIs it talks to
+need, and the ability to narrow, remove and widen is the whole point of the swappable
+output types. The subclass is a new client that happens to share most of its
+implementation with the original. In practice:
+
+* write project code against the customized client, not against the client shipped in
+  the library;
+* don't pass a customized client to code that expects the shipped client.
+
+Type checkers that check overrides against inferred types (like ty) report the
+overridden resource as an incompatible override. Pyright doesn't, because it only
+checks overrides against declared types. Suppress the error on the override itself,
+rather than for the whole project, so that the ignore marks the place where the
+contract of the shipped client is broken on purpose:
+
+.. code-block:: python
+
+    class CustomClient(ToDoClient):
+        ToDo = ToDoResource(todo=ToDoOverride)  # ty: ignore[incompatible-attribute-override]
+
+Two alternatives were considered and rejected:
+
+* **Configure output types at construction**, by making the client generic over its
+  output types and passing them to its constructor. This passes type checkers without
+  ignores, but needs a type variable and constructor parameter for every swappable
+  output type, and replaces the declarative resources on the class with attributes set
+  per instance.
+* **Sibling classes** that share a base class which doesn't declare the swappable
+  resources. This requires the library to decide upfront which resources can be
+  swapped, while any resource should be overridable when a project needs it.
+
 No leaky abstractions
 =====================
 
