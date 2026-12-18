@@ -36,3 +36,8 @@ intersphinx_mapping = {
         None,
     ),
 }
+
+linkcheck_anchors_ignore_for_url = [
+    # org, repo, git ref, file path
+    r"^https://github\.com/[\w.-]+/[\w.-]+/blob/[^/]+/.*",
+]
