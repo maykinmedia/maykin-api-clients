@@ -1,0 +1,30 @@
+interactions:
+- request:
+    body: null
+    headers:
+      Accept:
+      - application/json
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      User-Agent:
+      - python-requests/2.34.2
+    method: GET
+    uri: http://localhost:8000/errors/501
+  response:
+    body:
+      string: '{"description":"Error 501","statusCode":501,"ref":"6810b51f-5827-46ea-bc30-ceb1d47968b3"}'
+    headers:
+      content-length:
+      - '89'
+      content-type:
+      - application/json
+      date:
+      - Thu, 17 Dec 2026 18:22:20 GMT
+      server:
+      - uvicorn
+    status:
+      code: 501
+      message: Not Implemented
+version: 1

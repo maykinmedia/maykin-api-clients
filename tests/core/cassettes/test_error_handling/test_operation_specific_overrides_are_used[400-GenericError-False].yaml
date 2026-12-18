@@ -1,0 +1,30 @@
+interactions:
+- request:
+    body: null
+    headers:
+      Accept:
+      - application/json
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      User-Agent:
+      - python-requests/2.34.2
+    method: GET
+    uri: http://localhost:8000/errors/400
+  response:
+    body:
+      string: '{"description":"Error 400","statusCode":400,"ref":"4b37f5f7-b734-4ce5-b4ca-f5b7964c1ca5"}'
+    headers:
+      content-length:
+      - '89'
+      content-type:
+      - application/json
+      date:
+      - Thu, 17 Dec 2026 18:22:20 GMT
+      server:
+      - uvicorn
+    status:
+      code: 400
+      message: Bad Request
+version: 1

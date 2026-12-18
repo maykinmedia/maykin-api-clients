@@ -1,0 +1,30 @@
+interactions:
+- request:
+    body: null
+    headers:
+      Accept:
+      - application/json
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      User-Agent:
+      - python-requests/2.34.2
+    method: GET
+    uri: http://localhost:8000/errors/500
+  response:
+    body:
+      string: '{"description":"Error 500","statusCode":500,"ref":"233ed055-7766-4288-869f-9b34fe0a535e"}'
+    headers:
+      content-length:
+      - '89'
+      content-type:
+      - application/json
+      date:
+      - Thu, 17 Dec 2026 18:22:20 GMT
+      server:
+      - uvicorn
+    status:
+      code: 500
+      message: Internal Server Error
+version: 1
