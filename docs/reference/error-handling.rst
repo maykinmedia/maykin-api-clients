@@ -284,10 +284,141 @@ Other status codes are handled with the client-level configuration.
 As a client user
 ================
 
+Handling semantic errors
+------------------------
+
+Usually clients will come with their own set of specific exception classes for semantic
+errors received by the API service, for example:
+
+.. code-block:: python
+
+    from maykin_api_clients.contrib.some_client import (
+        AuthenticationFailed,
+        PermissionDenied,
+        NotFound,
+        ServiceUnavailable,
+    )
+
+They *should* be defined with a type annotation that documents the shape of the
+:attr:`maykin_api_clients.core.ClientHTTPResponseError.response_data` attribute, which
+integrates well with LSP's and type checkers.
+
+When making calls with the clients and you anticipate particular errors and are planning
+on handling them, be as specific as possible:
+
+.. code-block:: python
+
+    try:
+        ...  # call API with client operation
+    except PermissionDenied:
+        # handle 403s...
+        ...
+    except ServiceUnavailable:
+        # handle 503s...
+        raise Retry(seconds=20)  # if you have those semantics implemented
+
+Alternatively, you can catch :class:`maykin_api_clients.core.ClientHTTPResponseError`
+and use pattern matching on exception class.
+
+.. note:: It's possible that ``response_data`` is empty:
+
+    * there was no specific error class specified with decoding information, so the
+      library doesn't know how to decode the response data.
+    * decoding failed, e.g. because the response was not JSON or the response data
+      didn't match the expected structure.
+
+    See :ref:`reference_error_handling_client_user_debugging` on how to deal with this.
+
+.. _reference_error_handling_client_user_debugging:
+
+Handling IO-related errors
+--------------------------
+
+Your project that's using the client knows best to handle intermittent errors like
+IO-errors - you may want/need to retry the call, or simply letting it show up in error
+monitoring/logging and retrying manually could also be viable.
+
+If you want to handle IO errors, you should catch
+:class:`maykin_api_clients.core.ClientIOError` errors. The root cause / underlying error
+(which contains implementation details, such as the HTTP transport library used) is
+available in :attr:`:class:`maykin_api_clients.core.ClientIOError.__cause__`.
+
+Handling programming errors
+---------------------------
+
+It's recommended to not handle :class:`maykin_api_clients.core.ProgrammerError` errors
+at all. If you encounter them, it's likely a pointer towards a bug in your project,
+or your configuration management can be improved.
+
+Examples that would cause this, and the proper solution:
+
+=============================== ========================================================
+Underlying problem              What your project should do
+=============================== ========================================================
+Invalid header name encountered Validate (user input) if the header names come from user
+                                input, or fix the bug in your code if it's hardcoded.
+Invalid URL schema (http/https) Don't allow configuration without a supported schema,
+                                validate runtime/env configuration when it's entered.
+Invalid URL                     Validate user input first to ensure it will be a valid
+                                URL.
+=============================== ========================================================
 
 Debugging errors
 ----------------
 
+You will eventually encounter an error, hopefully only during development and not in
+production. For production, use a proper error monitoring solution like Sentry that
+captures all the context from stack traces.
+
+The library takes great care in passing along the necessary context from the underlying
+exception that caused us to raise our own errors. The :attr:`Exception.__cause__` is
+always supposed to be populated - we set it explicitly.
+
+:attr:`Exception.__context__` may provide additional information about the exception
+being handled when we raised our own error.
+
+**Guidelines per error type**
+
+:class:`maykin_api_clients.core.ClientHTTPResponseError`
+    Created from error responses.
+
+    :attr:`maykin_api_clients.core.ClientHTTPResponseError.status_code` contains the
+    received HTTP response status code.
+
+    :attr:`maykin_api_clients.core.ClientHTTPResponseError.response_data` usually
+    contains the error details from the API, but this may be missing for generic errors
+    or when decoding errors are encountered. If there was a decoding error, it's
+    available in :attr:`maykin_api_clients.core.ClientHTTPResponseError.decode_error`.
+
+    :attr:`maykin_api_clients.core.ClientHTTPResponseError.response` contains the raw
+    underlying HTTP response object you can use for further debugging.
+
+    :attr:`maykin_api_clients.core.ClientHTTPResponseError.__cause__` contains the
+    raw underlying HTTP transport library exception.
+
+:class:`maykin_api_clients.core.ClientIOError`
+    Raised when resource operations are executed and errors encountered.
+
+    :attr:`maykin_api_clients.core.ClientIOError.__cause__` contains the raw underlying
+    HTTP transport library exception.
+
+:class:`maykin_api_clients.core.ProgrammerError`
+    Raised when resource operations are executed and errors encountered.
+
+    :attr:`maykin_api_clients.core.ProgrammerError.__cause__` contains the raw underlying
+    HTTP transport library exception.
+
+:class:`maykin_api_clients.core.ClientDecodeError`
+    Raised when the response data cannot be decoded, either because it's not JSON or
+    because the provided decoding type doesn't match the received data. It can be
+    raised standalone, for successful HTTP responses (2xx) or be part of the HTTP error
+    response context if the error reponse fails to decode.
+
+    :attr:`maykin_api_clients.core.ClientDecodeError.error` contains the raw underlying
+    conversion library (in this case, msgspec) error.
+
+    :attr:`maykin_api_clients.core.ClientDecodeError.response` contains the raw
+    underlying HTTP response object you can use for further debugging.
 
 Reference
 =========
