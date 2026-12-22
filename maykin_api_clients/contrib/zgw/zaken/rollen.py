@@ -4,6 +4,8 @@ from typing import Annotated, ClassVar, Literal, dataclass_transform
 from uuid import UUID
 
 import msgspec
+from requests import Response
+from typing_extensions import TypeForm
 
 from maykin_api_clients.core import (
     UNSET,
@@ -121,9 +123,6 @@ type Rol = (
     | OrganisatorischeEenheidRol
 )
 
-# TODO: pass Rol directly once operations support type aliases (see #43)
-_ROL: type[Rol] = Rol  # pyright: ignore[reportAssignmentType]
-
 
 class MedewerkerRolCreate(
     ZGWSchemaStruct, tag_field="betrokkeneType", tag="medewerker"
@@ -171,14 +170,16 @@ class RolResource(BaseResource):
         )
 
     @operation("rollen/{uuid}")
-    def retrieve(self, _url_path: str, *, uuid: UUID):
-        return self.http_client.get(_url_path), _ROL
+    def retrieve(self, _url_path: str, *, uuid: UUID) -> tuple[Response, TypeForm[Rol]]:
+        return self.http_client.get(_url_path), Rol
 
     @operation("rollen")
-    def create(self, _url_path: str, *, payload: MedewerkerRolCreate):
+    def create(
+        self, _url_path: str, *, payload: MedewerkerRolCreate
+    ) -> tuple[Response, TypeForm[Rol]]:
         """
         Create a "rol" (role) for an employee on a "zaak" (case).
 
         Only employee roles for now.
         """
-        return self.http_client.post(_url_path, json=as_json(payload)), _ROL
+        return self.http_client.post(_url_path, json=as_json(payload)), Rol

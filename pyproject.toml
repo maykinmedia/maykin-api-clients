@@ -30,7 +30,7 @@ dependencies = [
     "ape-pie>=0.3.0",
     "msgspec>=0.22.0",
     "pyjwt",
-    "typing-extensions",
+    "typing-extensions>=4.13.0",
 ]
 
 [project.urls]
