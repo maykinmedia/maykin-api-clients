@@ -26,14 +26,14 @@ Bugs / configuration errors
     categorized as "programming errors". These are represented by
     :class:`maykin_api_clients.core.CallerError`.
 
-There are two two distinct perspectives for error handling:
+There are two distinct perspectives for error handling:
 
 1. You're developing a client for an API. To provide the best possible experience to the
    users of this client, you set up a translation layer for the possible error responses
    returned by the API. We classify these as *semantic errors*. See
    :ref:`reference_error_handling_client_author`.
 
-2. You're using a client (that someone else or yourself) implemented which is
+2. You're using a client (that someone else or yourself implemented) which is
    distributed in this package. While making HTTP requests, you may encounter *semantic
    errors*, which the client author provided an abstraction for, but you may also
    encounter *IO-related errors*, such as TLS-verification issues, DNS problems... See
@@ -242,7 +242,7 @@ the 400, 401, 403 and 404 will have their ``error.response_data`` property popul
 (barring any decoding failures).
 
 Bare :class:`maykin_api_clients.core.ClientHTTPResponseError` can be used, but the
-``response_data`` will be ``None``, so this is not very useful and should be avoid.
+``response_data`` will be ``None``, so this is not very useful and should be avoided.
 
 
 Operation-specific overrides
@@ -276,9 +276,9 @@ the ``Custom404Shape`` struct rather than the ``GenericErrorShape`` struct from 
 
 Other status codes are handled with the client-level configuration.
 
-.. tip:: The most specific match still wins - so if the client defines an error class
-   for 404 and the operation overrides the ``"4xx"`` class, the client-level
-   configuration will be used.
+.. tip:: The operation-specific match wins if there's a match, even if the operation
+   overrides the ``"4xx"`` or ``"5xx"`` class and an exact status code match exists
+   on the client configuration.
 
 .. _reference_error_handling_client_user:
 
@@ -413,7 +413,7 @@ being handled when we raised our own error.
     Raised when the response data cannot be decoded, either because it's not JSON or
     because the provided decoding type doesn't match the received data. It can be
     raised standalone, for successful HTTP responses (2xx) or be part of the HTTP error
-    response context if the error reponse fails to decode.
+    response context if the error response fails to decode.
 
     :attr:`maykin_api_clients.core.ClientDecodeError.error` contains the raw underlying
     conversion library (in this case, msgspec) error.
