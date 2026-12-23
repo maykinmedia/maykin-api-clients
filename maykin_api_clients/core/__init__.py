@@ -8,11 +8,11 @@ Keep API-specific code out of this package - instead create a subpackage in
 from .auth import TokenAuth, ZGWAuth
 from .client import BaseClient
 from .exceptions import (
+    CallerError,
     ClientDecodeError,
     ClientError,
     ClientHTTPResponseError,
     ClientIOError,
-    ProgrammerError,
 )
 from .operations import as_json, operation
 from .query_params import ArrayStyle, BaseQueryParams, QueryParams, as_params
@@ -26,11 +26,11 @@ __all__ = [
     "BaseQueryParams",
     "BaseResource",
     "BaseSchemaStruct",
+    "CallerError",
     "ClientDecodeError",
     "ClientError",
     "ClientHTTPResponseError",
     "ClientIOError",
-    "ProgrammerError",
     "QueryParams",
     "TokenAuth",
     "UnsetType",

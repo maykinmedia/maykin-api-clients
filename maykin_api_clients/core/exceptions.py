@@ -35,7 +35,7 @@ class ClientIOError(ClientError):
     """
 
 
-class ProgrammerError(ClientError):
+class CallerError(ClientError):
     """
     Errors encountered because of programming or configuration mistakes.
 

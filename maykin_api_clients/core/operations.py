@@ -30,7 +30,7 @@ from requests.exceptions import (
 from typing_extensions import TypeForm
 
 from .error_handling import ErrorClassesConfiguration, get_error_class
-from .exceptions import ClientDecodeError, ClientIOError, ProgrammerError
+from .exceptions import CallerError, ClientDecodeError, ClientIOError
 from .resources import BaseResource
 
 if TYPE_CHECKING:
@@ -109,8 +109,8 @@ def catch_and_reraise_non_http_errors():
         RetryError,
         UnrewindableBodyError,
     ) as exc:
-        # these are all programmer errors
-        raise ProgrammerError(str(exc)) from exc
+        # these are all caller errors
+        raise CallerError(str(exc)) from exc
     except RequestException as exc:
         # we treat any other requests exception as IO-related
         raise ClientIOError(str(exc)) from exc

@@ -18,9 +18,9 @@ from maykin_api_clients.core import (
     BaseQueryParams,
     BaseResource,
     BaseSchemaStruct,
+    CallerError,
     ClientHTTPResponseError,
     ClientIOError,
-    ProgrammerError,
     UnsetType,
     as_params,
     operation,
@@ -409,11 +409,11 @@ def test_it_raises_own_library_error_for_dns_failures():
 
 
 # This test deliberately does not use VCR
-def test_programmer_mistakes_get_raised_with_programmer_error():
+def test_caller_mistakes_get_raised_with_caller_error():
     # missing protocol, invalid port number -> requests chokes and throws an error
     client = APIClient(base_url="api.invalid:9999999999")
 
-    with client, pytest.raises(ProgrammerError) as exc_info:
+    with client, pytest.raises(CallerError) as exc_info:
         client.Dummy.trigger_http_request()
 
     error = exc_info.value
