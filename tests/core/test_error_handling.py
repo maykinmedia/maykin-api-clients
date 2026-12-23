@@ -106,6 +106,22 @@ class ErrorResource(BaseResource["APIClient"]):
             DummyStruct,
         )
 
+    @operation(
+        "errors/{status_code}",
+        error_classes={"4xx": CustomKnownHTTPResponseError},
+    )
+    def trigger_custom_category(
+        self,
+        _url_path: str,
+        *,
+        status_code: ErrorStatus,
+        params: TriggerErrorParams | None = None,
+    ):
+        return (
+            self.http_client.get(_url_path, params=as_params(params)),
+            DummyStruct,
+        )
+
 
 class APIClient(BaseClient):
     ERROR_CLASSES: ClassVar = {
@@ -264,3 +280,13 @@ def test_operation_specific_overrides_are_used(
         assert isinstance(error, CustomPermissionDenied | CustomKnownHTTPResponseError)
         assert error.response_data is not None
         assert error.response_data.custom_attribute == "custom"
+
+
+def test_operation_specific_4xx_or_5xx_override_is_favoured_over_client_403(
+    api_client: APIClient,
+):
+    # sanity check for test pre-condition
+    assert 403 in api_client.ERROR_CLASSES
+
+    with pytest.raises(CustomKnownHTTPResponseError):
+        api_client.Error.trigger_custom_category(status_code=403)

@@ -1,0 +1,30 @@
+interactions:
+- request:
+    body: null
+    headers:
+      Accept:
+      - application/json
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      User-Agent:
+      - python-requests/2.34.2
+    method: GET
+    uri: http://localhost:8000/errors/403
+  response:
+    body:
+      string: '{"description":"Error 403","statusCode":403,"ref":"4c723dc8-253a-4843-b645-213917c46b45"}'
+    headers:
+      content-length:
+      - '89'
+      content-type:
+      - application/json
+      date:
+      - Wed, 23 Dec 2026 11:06:05 GMT
+      server:
+      - uvicorn
+    status:
+      code: 403
+      message: Forbidden
+version: 1
