@@ -9,6 +9,7 @@ from uuid import UUID
 
 import pytest
 import requests
+from hypothesis import given, strategies as st
 
 from maykin_api_clients.core import (
     UNSET,
@@ -20,6 +21,10 @@ from maykin_api_clients.core import (
     UnsetType,
     as_params,
     operation,
+)
+from maykin_api_clients.core.error_handling import (
+    ErrorClassesConfiguration,
+    get_error_class,
 )
 
 pytestmark = [pytest.mark.vcr]
@@ -290,3 +295,82 @@ def test_operation_specific_4xx_or_5xx_override_is_favoured_over_client_403(
 
     with pytest.raises(CustomKnownHTTPResponseError):
         api_client.Error.trigger_custom_category(status_code=403)
+
+
+@given(
+    category=...,
+    status_code=st.integers(min_value=400, max_value=599),
+)
+def test_multiple_mappings_first_hit_is_favoured(
+    category: Literal["4xx", "5xx"],
+    status_code: int,
+):
+    class HighPrioError(ClientHTTPResponseError):
+        pass
+
+    class LowPrioError(ClientHTTPResponseError):
+        pass
+
+    high_prio: ErrorClassesConfiguration = {category: HighPrioError}
+    low_prio: ErrorClassesConfiguration = {status_code: LowPrioError}
+    matches_category = f"{status_code // 100}xx" == category
+
+    error_cls = get_error_class(status_code, (high_prio, low_prio))
+
+    if matches_category:
+        assert error_cls is HighPrioError
+    else:
+        assert error_cls is LowPrioError
+
+
+@given(status_code=st.integers(min_value=400, max_value=599))
+def test_multiple_mappings_match_category_from_low_prio(status_code: int):
+    category = f"{status_code // 100}xx"
+    assert category in ("4xx", "5xx")
+
+    class LowPrioError(ClientHTTPResponseError):
+        pass
+
+    high_prio: ErrorClassesConfiguration = {}
+    low_prio: ErrorClassesConfiguration = {category: LowPrioError}
+
+    error_cls = get_error_class(status_code, (high_prio, low_prio))
+
+    assert error_cls is LowPrioError
+
+
+@given(status_code=st.integers(min_value=400, max_value=599))
+def test_multiple_mappings_favour_exact_hit_from_high_prio(status_code: int):
+    class HighPrioError(ClientHTTPResponseError):
+        pass
+
+    class LowPrioError(ClientHTTPResponseError):
+        pass
+
+    high_prio: ErrorClassesConfiguration = {status_code: HighPrioError}
+    low_prio: ErrorClassesConfiguration = {status_code: LowPrioError}
+
+    error_cls = get_error_class(status_code, (high_prio, low_prio))
+
+    assert error_cls is HighPrioError
+
+
+@given(status_code=st.integers(min_value=400, max_value=599))
+def test_multiple_mappings_falls_back_to_generic_error_without_match(status_code: int):
+    class HighPrioError(ClientHTTPResponseError):
+        pass
+
+    class LowPrioError(ClientHTTPResponseError):
+        pass
+
+    # configure with stuff that does not match the status code
+    category = f"{status_code // 100}xx"
+    high_prio: ErrorClassesConfiguration = {status_code + 1: HighPrioError}
+    low_prio: ErrorClassesConfiguration = {
+        # swap the category to *not* get a match
+        "5xx" if category == "4xx" else "4xx": LowPrioError,
+    }
+
+    error_cls = get_error_class(status_code, (high_prio, low_prio))
+
+    assert error_cls is ClientHTTPResponseError
