@@ -154,6 +154,11 @@ class Zaak(ZGWSchemaStruct):
         """
         return self.einddatum is not None
 
+    @property
+    def zaaktype_uuid(self) -> UUID:
+        """The UUID of the case type, taken from the end of its URL."""
+        return UUID(self.zaaktype.rstrip("/").rsplit("/", 1)[-1])
+
 
 class ZaakCreate(ZGWSchemaStruct):
     zaaktype: URL
