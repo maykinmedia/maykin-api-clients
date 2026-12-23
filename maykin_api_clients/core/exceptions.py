@@ -35,6 +35,15 @@ class ClientIOError(ClientError):
     """
 
 
+class ClientTimeoutError(ClientIOError):
+    """
+    Timeout-related errors encountered while making requests.
+
+    The underlying error (specific to the HTTP transport library used) is available in
+    :attr:`__cause__`, if it's known.
+    """
+
+
 class CallerError(ClientError):
     """
     Errors encountered because of programming or configuration mistakes.

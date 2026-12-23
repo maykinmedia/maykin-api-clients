@@ -4,6 +4,7 @@ Test the pluggable error handling for a client against the dummy API service.
 
 from __future__ import annotations
 
+import socket
 from types import NoneType
 from typing import ClassVar, Literal, assert_type
 from uuid import UUID
@@ -11,6 +12,8 @@ from uuid import UUID
 import pytest
 import requests
 from hypothesis import given, strategies as st
+from requests.adapters import HTTPAdapter
+from urllib3.util.retry import Retry
 
 from maykin_api_clients.core import (
     UNSET,
@@ -21,6 +24,7 @@ from maykin_api_clients.core import (
     CallerError,
     ClientHTTPResponseError,
     ClientIOError,
+    ClientTimeoutError,
     UnsetType,
     as_params,
     operation,
@@ -428,3 +432,20 @@ def test_it_bubbles_plain_os_errors():
     client.verify = "/tmp/path-does-not-exist/259ef66f-749a-4084-8ddf-5f4bb5ba5a01"
     with client, pytest.raises(OSError):
         client.Dummy.trigger_http_request()
+
+
+# This test deliberately does not use VCR
+@pytest.mark.parametrize("max_retries", [0, 1])
+def test_read_timeouts_get_raised_with_timeout_error(max_retries: int):
+    # the kernel accepts the connection, but nobody ever replies
+    with (
+        socket.create_server(("127.0.0.1", 0)) as server,
+        APIClient(
+            base_url=f"http://127.0.0.1:{server.getsockname()[1]}",
+            request_kwargs={"timeout": 0.05},
+        ) as client,
+    ):
+        retry = Retry(total=max_retries, backoff_factor=0)
+        client.mount("http://", HTTPAdapter(max_retries=retry))
+        with pytest.raises(ClientTimeoutError):
+            client.Dummy.trigger_http_request()

@@ -19,18 +19,26 @@ import msgspec
 from ape_pie import EndpointMethod, URLPath, endpoint
 from requests import HTTPError, RequestException, Response, URLRequired
 from requests.exceptions import (
+    ConnectionError,
     InvalidHeader,
     InvalidSchema,
     InvalidURL,
     MissingSchema,
     RetryError,
     StreamConsumedError,
+    Timeout,
     UnrewindableBodyError,
 )
 from typing_extensions import TypeForm
+from urllib3.exceptions import MaxRetryError, ReadTimeoutError
 
 from .error_handling import ErrorClassesConfiguration, get_error_class
-from .exceptions import CallerError, ClientDecodeError, ClientIOError
+from .exceptions import (
+    CallerError,
+    ClientDecodeError,
+    ClientIOError,
+    ClientTimeoutError,
+)
 from .resources import BaseResource
 
 if TYPE_CHECKING:
@@ -111,6 +119,16 @@ def catch_and_reraise_non_http_errors():
     ) as exc:
         # these are all caller errors
         raise CallerError(str(exc)) from exc
+    except Timeout as exc:
+        raise ClientTimeoutError(str(exc)) from exc
+    except ConnectionError as exc:
+        # requests only raises ReadTimeout while waiting for the headers, without
+        # retries. Otherwise the urllib3 timeout is wrapped in a ConnectionError.
+        match exc.args:
+            case [ReadTimeoutError() | MaxRetryError(reason=ReadTimeoutError())]:
+                raise ClientTimeoutError(str(exc)) from exc
+            case _:
+                raise ClientIOError(str(exc)) from exc
     except RequestException as exc:
         # we treat any other requests exception as IO-related
         raise ClientIOError(str(exc)) from exc

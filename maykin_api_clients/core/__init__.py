@@ -13,6 +13,7 @@ from .exceptions import (
     ClientError,
     ClientHTTPResponseError,
     ClientIOError,
+    ClientTimeoutError,
 )
 from .operations import as_json, operation
 from .query_params import ArrayStyle, BaseQueryParams, QueryParams, as_params
@@ -31,6 +32,7 @@ __all__ = [
     "ClientError",
     "ClientHTTPResponseError",
     "ClientIOError",
+    "ClientTimeoutError",
     "QueryParams",
     "TokenAuth",
     "UnsetType",
