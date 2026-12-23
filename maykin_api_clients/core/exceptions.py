@@ -123,6 +123,15 @@ class ClientHTTPResponseError[T: BaseSchemaStruct](ClientError):
             # an intermediate generic subclass passes on its own type parameter - the
             # shape is only known once a subclass of it provides a concrete struct
             if not isinstance(arg := args[0], TypeVar):
+                # check it here rather than at the first error response, e.g. a string
+                # forward reference can't be decoded into
+                if not (inspect.isclass(arg) and issubclass(arg, BaseSchemaStruct)):
+                    # XXX: this may be a non-issue on Python 3.13+, check it once we
+                    # drop support for Python 3.12
+                    raise TypeError(
+                        f"{cls.__module__}.{cls.__qualname__}: the error shape must be "
+                        f"a BaseSchemaStruct subclass, got {arg!r}."
+                    )
                 cls.__error_shape__ = arg
             break
 
