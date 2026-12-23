@@ -57,7 +57,12 @@ def process_response[T](
 
     # response does not have content
     if response.status_code in (204, 205, 304):
-        return msgspec.convert(None, type=into)
+        try:
+            return msgspec.convert(None, type=into)
+        except msgspec.DecodeError as exc:  # also catches msgspec.ValidationError
+            raise ClientDecodeError(
+                "Response JSON could not be decoded", response=response, error=exc
+            ) from exc
 
     try:
         return msgspec.json.decode(response.content, type=into)
