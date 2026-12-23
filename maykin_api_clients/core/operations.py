@@ -41,7 +41,7 @@ where ``T`` is a type variable, which the union with ``type[T]`` restores.
 def process_response[T](
     response: Response,
     into: OutputShape[T],
-    error_classes: ErrorClassesConfiguration,
+    error_classes: Sequence[ErrorClassesConfiguration],
 ) -> T:
     """
     Process the :class:`requests.Response` into structured data.
@@ -88,7 +88,7 @@ class Operation[T, **P]:
     def __init__(
         self,
         f: HttpCallFunc[T, P],
-        error_classes: ErrorClassesConfiguration,
+        error_classes: Sequence[ErrorClassesConfiguration],
     ) -> None:
         self.f = f
         self.error_classes = error_classes
@@ -162,14 +162,12 @@ class _OperationMethod[S: BaseResource, **P, T]:
         if resource is None:
             return self
 
-        merged_error_classes = {
-            **resource.http_client.ERROR_CLASSES,
-            **self._error_class_overrides,
-        }
-
         operation = Operation(
             self.e.__get__(resource, owner),
-            merged_error_classes,
+            error_classes=(
+                self._error_class_overrides,
+                resource.http_client.ERROR_CLASSES,
+            ),
         )
         # Cache on the resource. Because this is a non-data descriptor
         # (no __set__), the resource attribute now shadows it, so later
@@ -210,9 +208,13 @@ class operation:
       being decorated must declare the path parameters as keyword arguments.
     :param error_classes: optional override of the client error classes configuration,
       allowing specific error types/response shapes to be handled for a single
-      operation. The overrides are merged into the client-level configuration. Note that
-      a ``4xx`` or ``5xx`` override does not overrule a more specific handler - you must
-      override the specific handler.
+      operation. If a status code is not found in the operation overrides, it will fall
+      back to the client-level configuration.
+
+      Overrides always have higher priority than the client-level configuration,
+      including the ``4xx`` and ``5xx`` category mappings. For example, if the client
+      has a mapping for ``403``, but the operation override specifies ``4xx`` without
+      also specifying ``403``, then the ``4xx`` error class from the operation is used.
     """
 
     def __init__(
