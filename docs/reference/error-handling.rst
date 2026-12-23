@@ -342,6 +342,9 @@ If you want to handle IO errors, you should catch
 (which contains implementation details, such as the HTTP transport library used) is
 available in :attr:`:class:`maykin_api_clients.core.ClientIOError.__cause__`.
 
+.. tip:: :class:`maykin_api_clients.core.ClientTimeoutError` specifically covers
+   timeout-related errors.
+
 Handling programming errors
 ---------------------------
 
@@ -437,6 +440,9 @@ Exceptions
     :members:
 
 .. autoclass:: maykin_api_clients.core.ClientIOError
+    :members:
+
+.. autoclass:: maykin_api_clients.core.ClientTimeoutError
     :members:
 
 .. autoclass:: maykin_api_clients.core.CallerError
