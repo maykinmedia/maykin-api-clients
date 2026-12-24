@@ -29,6 +29,29 @@ class ClientIOError(ClientError):
 
     These errors typically cover generic HTTP-transport errors like DNS issues, SSL
     issues or broken streams etc. Usually downstream projects can't do much about these.
+
+    The underlying error (specific to the HTTP transport library used) is available in
+    :attr:`__cause__`, if it's known.
+    """
+
+
+class ClientTimeoutError(ClientIOError):
+    """
+    Timeout-related errors encountered while making requests.
+
+    The underlying error (specific to the HTTP transport library used) is available in
+    :attr:`__cause__`, if it's known.
+    """
+
+
+class CallerError(ClientError):
+    """
+    Errors encountered because of programming or configuration mistakes.
+
+    Examples are misspelled schema's, invalid header names, invalid URLs.
+
+    The underlying error (specific to the HTTP transport library used) is available in
+    :attr:`__cause__`, if it's known.
     """
 
 
