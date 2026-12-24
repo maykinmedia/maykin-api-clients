@@ -16,7 +16,7 @@ from typing import (
 )
 
 import msgspec
-from ape_pie import EndpointMethod, URLPath, endpoint
+from ape_pie import EndpointMethod, InvalidURLError, URLPath, endpoint
 from requests import HTTPError, RequestException, Response, URLRequired
 from requests.exceptions import (
     ConnectionError,
@@ -24,7 +24,6 @@ from requests.exceptions import (
     InvalidSchema,
     InvalidURL,
     MissingSchema,
-    RetryError,
     StreamConsumedError,
     Timeout,
     UnrewindableBodyError,
@@ -109,12 +108,12 @@ def catch_and_reraise_non_http_errors():
         raise
     except (
         InvalidURL,
+        InvalidURLError,
         MissingSchema,
         InvalidSchema,
         InvalidHeader,
         URLRequired,
         StreamConsumedError,
-        RetryError,
         UnrewindableBodyError,
     ) as exc:
         # these are all caller errors
