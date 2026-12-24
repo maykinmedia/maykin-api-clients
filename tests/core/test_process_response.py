@@ -156,3 +156,10 @@ def test_unresolvable_error_shape_fails_at_class_creation():
 
         class NotFound(ClientHTTPResponseError["Body"]):
             pass
+
+
+def test_misconfigured_error_class_fails_at_class_creation():
+    with pytest.raises(TypeError):
+
+        class NotFound(ClientHTTPResponseError[Body, Body]):  # pyright: ignore[reportInvalidTypeArguments]
+            pass
