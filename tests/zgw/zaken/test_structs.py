@@ -83,3 +83,8 @@ def test_rollen_other_than_medewerkers_are_accepted():
     assert isinstance(rol, NatuurlijkPersoonRol)
     assert rol.betrokkene_type == "natuurlijk_persoon"
     assert rol.betrokkene_identificatie == {"inpBsn": "111222333"}
+
+
+def test_zaak_zaaktype_uuid_from_the_url(zaak: Zaak):
+    zaak.zaaktype = "http://example.com/catalogi/api/v1/zaaaktypen/6f3e2b1a-9c8d-4e7f-a6b5-c4d3e2f1a0b9"
+    assert zaak.zaaktype_uuid == UUID("6f3e2b1a-9c8d-4e7f-a6b5-c4d3e2f1a0b9")
