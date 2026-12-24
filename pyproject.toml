@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "maykin-api-clients"
-version = "0.1.1"
+version = "0.2.0"
 description = "Clients for APIs in the Dutch government API landscape"
 authors = [
     {name = "Maykin", email = "support@maykinmedia.nl"}
@@ -72,7 +72,7 @@ markers = [
 ]
 
 [tool.bumpversion]
-current_version = "0.1.1"
+current_version = "0.2.0"
 files = [
     {filename = "pyproject.toml"},
 ]

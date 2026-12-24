@@ -2,6 +2,36 @@
 Changelog
 =========
 
+0.2.0 (2026-12-24)
+==================
+
+Feature release.
+
+**New features**
+
+* Query parameters now have stricter and safer (typing-wise) handling.
+* [#4] Implement API clients for the ZGW Catalogi and Zaken APIs.
+* [#24] Implemented generic error handling for request failures.
+
+**Bugfixes**
+
+* [#5] Deleted the ``ProductType.acties`` nested resource due to less-than-ideal API
+  design causing msgspec decoding errors, while there are no known users of this
+  functionality.
+* Fixed the test service manager fixtures to prepare the service stacks *before* the
+  VCR cassette recording is activated.
+* [#43] Fixed support for type aliases as the output shape of an operation, in
+  particular for tagged unions.
+
+**Project maintenance**
+
+* Extended documentation:
+
+  - Documented the available clients (first pass).
+  - Added documentation for error handling from client author and client user
+    perspectives.
+  - Added quickstart documentation.
+
 0.1.1 (2026-12-08)
 ==================
 
