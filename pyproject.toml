@@ -51,6 +51,7 @@ tests = [
     "beautifulsoup4",  # HTML form processing for admin interactions
     "fastapi",  # for the dummy API service
     "fastapi-cli",
+    "hypothesis",
 ]
 docs = [
     "sphinx",

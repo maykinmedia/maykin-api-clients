@@ -1,7 +1,5 @@
 """
 Provide declarative, statically typed API operations boilerplate.
-
-.. todo:: update docs :)
 """
 
 from __future__ import annotations
@@ -17,12 +15,12 @@ from typing import (
 )
 
 import msgspec
-import requests
 from ape_pie import EndpointMethod, URLPath, endpoint
-from requests import Response
+from requests import HTTPError, Response
 from typing_extensions import TypeForm
 
-from .exceptions import ClientResourceNotFoundError, ClientResponseError
+from .error_handling import ErrorClassesConfiguration, get_error_class
+from .exceptions import ClientDecodeError
 from .resources import BaseResource
 
 if TYPE_CHECKING:
@@ -40,40 +38,38 @@ where ``T`` is a type variable, which the union with ``type[T]`` restores.
 """
 
 
-def process_response[T](response: Response, into: OutputShape[T]) -> T:
+def process_response[T](
+    response: Response,
+    into: OutputShape[T],
+    error_classes: ErrorClassesConfiguration,
+) -> T:
     """
     Process the :class:`requests.Response` into structured data.
 
-    .. todo:: Implement default error handling here & discern between IO and semantic
-      errors.
+    Error responses raise the most specific exception class from ``error_classes``,
+    which decodes the response body into its declared error shape.
     """
-
-    # TODO - error handling. Inspect status code & compose with error handler callback,
-    # since different APIs will have different error response shapes.
-    # TODO: - error handling: best-effort parse into documented shapes, but fall back
-    # to malformed handlers in case an intermediate proxy returns the same error code
-    # but with a different content type (e.g. 503 with HTML instead of JSON).
-
-    # for now: assume no errors :)
-    # response.raise_for_status()
-
-    # resource is missing
-    if response.status_code == 404:
-        raise ClientResourceNotFoundError("Resource not found")
+    try:
+        response.raise_for_status()
+    except HTTPError as exc:
+        exc_cls = get_error_class(response.status_code, error_classes)
+        raise exc_cls.from_response(response) from exc
 
     # response does not have content
     if response.status_code in (204, 205, 304):
-        response_data = None
-    else:
         try:
-            response_data = response.json()
-        except requests.JSONDecodeError as exc:
-            raise ClientResponseError("Response JSON could not be decoded") from exc
+            return msgspec.convert(None, type=into)
+        except msgspec.DecodeError as exc:  # also catches msgspec.ValidationError
+            raise ClientDecodeError(
+                "Response JSON could not be decoded", response=response, error=exc
+            ) from exc
 
     try:
-        return msgspec.convert(response_data, type=into)
-    except msgspec.ValidationError as exc:
-        raise ClientResponseError("Response JSON could not be decoded") from exc
+        return msgspec.json.decode(response.content, type=into)
+    except msgspec.DecodeError as exc:  # also catches msgspec.ValidationError
+        raise ClientDecodeError(
+            "Response JSON could not be decoded", response=response, error=exc
+        ) from exc
 
 
 type HttpCallFunc[T, **P] = Callable[P, tuple[Response, OutputShape[T]]]
@@ -89,17 +85,24 @@ class Operation[T, **P]:
     Calling it makes the HTTP call and processes the response into ``T``.
     """
 
-    def __init__(self, f: HttpCallFunc[T, P]) -> None:
+    def __init__(
+        self,
+        f: HttpCallFunc[T, P],
+        error_classes: ErrorClassesConfiguration,
+    ) -> None:
         self.f = f
+        self.error_classes = error_classes
         # don't copy the wrapped ape_pie._Endpoint.__dict__ into our own - it contains a
         # lot of internal state and would mess with self.__signature__ too, which is
         # used by introspection tooling
         update_wrapper(self, f, updated=())
 
     def __call__(self, *args: P.args, **kwargs: P.kwargs) -> T:
-        # TODO: wrap to catch requests exceptions and handle them
+        # TODO: wrap to catch requests exceptions and handle them (IOError e.g.)
         response, output_shape = self.f(*args, **kwargs)
-        return process_response(response, into=output_shape)
+        return process_response(
+            response, into=output_shape, error_classes=self.error_classes
+        )
 
     def returning[R](self, returns: OutputShape[R]) -> Operation[R, P]:
         """
@@ -118,7 +121,7 @@ class Operation[T, **P]:
             response, _ = f(*args, **kwargs)
             return response, returns
 
-        return Operation(call_with_override)
+        return Operation(call_with_override, error_classes=self.error_classes)
 
 
 class _OperationMethod[S: BaseResource, **P, T]:
@@ -156,7 +159,10 @@ class _OperationMethod[S: BaseResource, **P, T]:
         if resource is None:
             return self
 
-        operation = Operation(self.e.__get__(resource, owner))
+        operation = Operation(
+            self.e.__get__(resource, owner),
+            resource.http_client.ERROR_CLASSES,  # TODO: make overrideable per-operation
+        )
         # Cache on the resource. Because this is a non-data descriptor
         # (no __set__), the resource attribute now shadows it, so later
         # accesses skip __get__ and return the same bound resource.

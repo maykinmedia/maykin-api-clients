@@ -1,0 +1,202 @@
+"""
+Test the pluggable error handling for a client against the dummy API service.
+"""
+
+from __future__ import annotations
+
+from typing import ClassVar, Literal, assert_type
+from uuid import UUID
+
+import pytest
+import requests
+
+from maykin_api_clients.core import (
+    UNSET,
+    BaseClient,
+    BaseQueryParams,
+    BaseResource,
+    BaseSchemaStruct,
+    ClientHTTPResponseError,
+    UnsetType,
+    as_params,
+    operation,
+)
+
+pytestmark = [pytest.mark.vcr]
+
+#
+# Client implementation to use for the tests
+#
+type ErrorStatus = Literal[400, 401, 402, 403, 404, 405, 406, 500, 501, 502, 503, 504]
+
+
+class DummyStruct(BaseSchemaStruct):
+    """
+    A dummy struct - only used for type assertions in the client.
+
+    The dummy API never returns non-error responses.
+    """
+
+
+class ErrorShape(BaseSchemaStruct, rename="camel"):
+    """
+    Shape of dummy service error response, when it replies with JSON.
+    """
+
+    description: str
+    status_code: ErrorStatus
+    ref: UUID
+
+
+class TriggerErrorParams(BaseQueryParams, rename="camel"):
+    as_text: bool | UnsetType = UNSET
+
+
+class ErrorResource(BaseResource["APIClient"]):
+    @operation("errors/{status_code}")
+    def trigger(
+        self,
+        _url_path: str,
+        *,
+        status_code: ErrorStatus,
+        params: TriggerErrorParams | None = None,
+    ):
+        return (
+            self.http_client.get(_url_path, params=as_params(params)),
+            DummyStruct,
+        )
+
+
+class SomeKnownHTTPResponseError(ClientHTTPResponseError[ErrorShape]):
+    pass
+
+
+class PermissionDenied(SomeKnownHTTPResponseError):
+    pass
+
+
+class APIClient(BaseClient):
+    ERROR_CLASSES: ClassVar = {
+        "4xx": SomeKnownHTTPResponseError,
+        403: PermissionDenied,
+        "5xx": SomeKnownHTTPResponseError,
+    }
+
+    Error = ErrorResource()
+
+
+#
+# Tests
+#
+
+
+@pytest.fixture(scope="session")
+def api_client():
+    with APIClient(base_url="http://localhost:8000") as client:
+        yield client
+
+
+@pytest.mark.parametrize(
+    "status_code",
+    [400, 401, 402, 403, 404, 405, 406, 500, 501, 502, 503, 504],
+)
+def test_error_response_is_caught_and_wrapped(
+    api_client: APIClient, status_code: ErrorStatus
+):
+    # error responses (that can be parsed as JSON) should be caught in our own exception
+    # wrapper
+    with pytest.raises(SomeKnownHTTPResponseError) as exc_info:
+        result = api_client.Error.trigger(status_code=status_code)
+
+        assert_type(result, DummyStruct)
+
+    exception = exc_info.value
+    assert_type(exception.response_data, ErrorShape | None)
+    assert isinstance(exception.response_data, ErrorShape)
+    assert exception.response_data.status_code == status_code
+    assert exception.is_http_error
+    assert not exception.has_decode_error
+    # ensure we can still access the raw underlying response
+    assert isinstance(exception.__cause__, requests.HTTPError)
+    assert isinstance(exception.__cause__.response, requests.Response)
+
+
+@pytest.mark.parametrize(
+    "status_code",
+    [400, 401, 402, 403, 404, 405, 406, 500, 501, 502, 503, 504],
+)
+def test_error_response_is_caught_and_wrapped_even_if_not_json(
+    api_client: APIClient, status_code: ErrorStatus
+):
+    # error responses (that can be parsed as JSON) should be caught in our own exception
+    # wrapper
+    with pytest.raises(SomeKnownHTTPResponseError) as exc_info:
+        api_client.Error.trigger(
+            status_code=status_code, params=TriggerErrorParams(as_text=True)
+        )
+
+    exception = exc_info.value
+    assert exception.response_data is None
+    assert exception.is_http_error
+    assert exception.has_decode_error
+    # ensure we can still access the raw underlying response content
+    assert isinstance(exception.__cause__, requests.HTTPError)
+    assert isinstance(exception.__cause__.response, requests.Response)
+    assert exception.__cause__.response.text == f"Error {status_code}"
+
+
+def test_error_is_json_but_decoding_fails(api_client: APIClient):
+    # when the API responds with an error shape not matching the documentation, this
+    # should fail with decoding errors rather than falling back to 'unknown content
+    # type' handling. We pick an 'unsupported' status code here that msgspec will fail
+    # on.
+    with pytest.raises(SomeKnownHTTPResponseError) as exc_info:
+        api_client.Error.trigger(status_code=499)  # pyright: ignore[reportArgumentType]
+
+    exception = exc_info.value
+    assert exception.response_data is None
+    assert exception.is_http_error
+    assert exception.has_decode_error
+    assert isinstance(exception.__cause__, requests.HTTPError)
+    assert isinstance(exception.__cause__.response, requests.Response)
+
+
+def test_most_specific_error_class_is_raised(api_client: APIClient):
+    with pytest.raises(PermissionDenied) as exc_info:
+        api_client.Error.trigger(status_code=403)
+
+    assert_type(exc_info.value.response_data, ErrorShape | None)
+    assert isinstance(exc_info.value.response_data, ErrorShape)
+
+
+def test_unconfigured_error_falls_back_to_base_class():
+    class UnconfiguredClient(APIClient):
+        ERROR_CLASSES: ClassVar = {}
+
+    with (
+        UnconfiguredClient(base_url="http://localhost:8000") as client,
+        pytest.raises(ClientHTTPResponseError) as exc_info,
+    ):
+        client.Error.trigger(status_code=404)
+
+    assert type(exc_info.value) is ClientHTTPResponseError
+    assert exc_info.value.response_data is None
+    assert exc_info.value.is_http_error
+    assert not exc_info.value.has_decode_error
+
+
+def test_error_shape_derived_from_type_parameter():
+    class ApiError[T: BaseSchemaStruct](ClientHTTPResponseError[T]):
+        pass
+
+    class NotFound(ApiError[ErrorShape]):
+        pass
+
+    class SpecificNotFound(NotFound):
+        pass
+
+    assert ClientHTTPResponseError.__error_shape__ is None
+    assert ApiError.__error_shape__ is None
+    assert SomeKnownHTTPResponseError.__error_shape__ is ErrorShape
+    assert NotFound.__error_shape__ is ErrorShape
+    assert SpecificNotFound.__error_shape__ is ErrorShape
