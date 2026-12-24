@@ -9,6 +9,7 @@ from uuid import UUID
 
 import pytest
 import requests
+from hypothesis import given, strategies as st
 
 from maykin_api_clients.core import (
     UNSET,
@@ -20,6 +21,10 @@ from maykin_api_clients.core import (
     UnsetType,
     as_params,
     operation,
+)
+from maykin_api_clients.core.error_handling import (
+    ErrorClassesConfiguration,
+    get_error_class,
 )
 
 pytestmark = [pytest.mark.vcr]
@@ -52,6 +57,27 @@ class TriggerErrorParams(BaseQueryParams, rename="camel"):
     as_text: bool | UnsetType = UNSET
 
 
+class SomeKnownHTTPResponseError(ClientHTTPResponseError[ErrorShape]):
+    pass
+
+
+class PermissionDenied(SomeKnownHTTPResponseError):
+    pass
+
+
+class CustomErrorShape(BaseSchemaStruct, rename="camel"):
+    description: str
+    custom_attribute: str = "custom"
+
+
+class CustomPermissionDenied(ClientHTTPResponseError[CustomErrorShape]):
+    pass
+
+
+class CustomKnownHTTPResponseError(ClientHTTPResponseError[CustomErrorShape]):
+    pass
+
+
 class ErrorResource(BaseResource["APIClient"]):
     @operation("errors/{status_code}")
     def trigger(
@@ -66,13 +92,40 @@ class ErrorResource(BaseResource["APIClient"]):
             DummyStruct,
         )
 
+    @operation(
+        "errors/{status_code}",
+        error_classes={
+            403: CustomPermissionDenied,
+            "5xx": CustomKnownHTTPResponseError,
+        },
+    )
+    def trigger_custom(
+        self,
+        _url_path: str,
+        *,
+        status_code: ErrorStatus,
+        params: TriggerErrorParams | None = None,
+    ):
+        return (
+            self.http_client.get(_url_path, params=as_params(params)),
+            DummyStruct,
+        )
 
-class SomeKnownHTTPResponseError(ClientHTTPResponseError[ErrorShape]):
-    pass
-
-
-class PermissionDenied(SomeKnownHTTPResponseError):
-    pass
+    @operation(
+        "errors/{status_code}",
+        error_classes={"4xx": CustomKnownHTTPResponseError},
+    )
+    def trigger_custom_category(
+        self,
+        _url_path: str,
+        *,
+        status_code: ErrorStatus,
+        params: TriggerErrorParams | None = None,
+    ):
+        return (
+            self.http_client.get(_url_path, params=as_params(params)),
+            DummyStruct,
+        )
 
 
 class APIClient(BaseClient):
@@ -200,3 +253,124 @@ def test_error_shape_derived_from_type_parameter():
     assert SomeKnownHTTPResponseError.__error_shape__ is ErrorShape
     assert NotFound.__error_shape__ is ErrorShape
     assert SpecificNotFound.__error_shape__ is ErrorShape
+
+
+@pytest.mark.parametrize(
+    "status_code,expected_error_cls,test_custom_attribute",
+    [
+        # fall back to client default
+        (400, SomeKnownHTTPResponseError, False),
+        (401, SomeKnownHTTPResponseError, False),
+        (404, SomeKnownHTTPResponseError, False),
+        # use operation-specific override
+        (403, CustomPermissionDenied, True),
+        (500, CustomKnownHTTPResponseError, True),
+        (501, CustomKnownHTTPResponseError, True),
+        (502, CustomKnownHTTPResponseError, True),
+        (503, CustomKnownHTTPResponseError, True),
+        (504, CustomKnownHTTPResponseError, True),
+    ],
+)
+def test_operation_specific_overrides_are_used(
+    api_client: APIClient,
+    status_code: ErrorStatus,
+    expected_error_cls: type[ClientHTTPResponseError],
+    test_custom_attribute: bool,
+):
+    with pytest.raises(expected_error_cls) as exc_info:
+        api_client.Error.trigger_custom(status_code=status_code)
+
+    error = exc_info.value
+    if test_custom_attribute:
+        assert isinstance(error, CustomPermissionDenied | CustomKnownHTTPResponseError)
+        assert error.response_data is not None
+        assert error.response_data.custom_attribute == "custom"
+
+
+def test_operation_specific_4xx_or_5xx_override_is_favoured_over_client_403(
+    api_client: APIClient,
+):
+    # sanity check for test pre-condition
+    assert 403 in api_client.ERROR_CLASSES
+
+    with pytest.raises(CustomKnownHTTPResponseError):
+        api_client.Error.trigger_custom_category(status_code=403)
+
+
+@given(
+    category=...,
+    status_code=st.integers(min_value=400, max_value=599),
+)
+def test_multiple_mappings_first_hit_is_favoured(
+    category: Literal["4xx", "5xx"],
+    status_code: int,
+):
+    class HighPrioError(ClientHTTPResponseError):
+        pass
+
+    class LowPrioError(ClientHTTPResponseError):
+        pass
+
+    high_prio: ErrorClassesConfiguration = {category: HighPrioError}
+    low_prio: ErrorClassesConfiguration = {status_code: LowPrioError}
+    matches_category = f"{status_code // 100}xx" == category
+
+    error_cls = get_error_class(status_code, (high_prio, low_prio))
+
+    if matches_category:
+        assert error_cls is HighPrioError
+    else:
+        assert error_cls is LowPrioError
+
+
+@given(status_code=st.integers(min_value=400, max_value=599))
+def test_multiple_mappings_match_category_from_low_prio(status_code: int):
+    category = f"{status_code // 100}xx"
+    assert category in ("4xx", "5xx")
+
+    class LowPrioError(ClientHTTPResponseError):
+        pass
+
+    high_prio: ErrorClassesConfiguration = {}
+    low_prio: ErrorClassesConfiguration = {category: LowPrioError}
+
+    error_cls = get_error_class(status_code, (high_prio, low_prio))
+
+    assert error_cls is LowPrioError
+
+
+@given(status_code=st.integers(min_value=400, max_value=599))
+def test_multiple_mappings_favour_exact_hit_from_high_prio(status_code: int):
+    class HighPrioError(ClientHTTPResponseError):
+        pass
+
+    class LowPrioError(ClientHTTPResponseError):
+        pass
+
+    high_prio: ErrorClassesConfiguration = {status_code: HighPrioError}
+    low_prio: ErrorClassesConfiguration = {status_code: LowPrioError}
+
+    error_cls = get_error_class(status_code, (high_prio, low_prio))
+
+    assert error_cls is HighPrioError
+
+
+@given(status_code=st.integers(min_value=400, max_value=599))
+def test_multiple_mappings_falls_back_to_generic_error_without_match(status_code: int):
+    class HighPrioError(ClientHTTPResponseError):
+        pass
+
+    class LowPrioError(ClientHTTPResponseError):
+        pass
+
+    # configure with stuff that does not match the status code
+    category = f"{status_code // 100}xx"
+    high_prio: ErrorClassesConfiguration = {status_code + 1: HighPrioError}
+    low_prio: ErrorClassesConfiguration = {
+        # swap the category to *not* get a match
+        "5xx" if category == "4xx" else "4xx": LowPrioError,
+    }
+
+    error_cls = get_error_class(status_code, (high_prio, low_prio))
+
+    assert error_cls is ClientHTTPResponseError

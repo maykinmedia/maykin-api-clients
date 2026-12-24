@@ -1,0 +1,30 @@
+interactions:
+- request:
+    body: null
+    headers:
+      Accept:
+      - application/json
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      User-Agent:
+      - python-requests/2.34.2
+    method: GET
+    uri: http://localhost:8000/errors/503
+  response:
+    body:
+      string: '{"description":"Error 503","statusCode":503,"ref":"54ad6964-05cb-4b21-a087-12fbe1b20ffa"}'
+    headers:
+      content-length:
+      - '89'
+      content-type:
+      - application/json
+      date:
+      - Wed, 23 Dec 2026 10:48:27 GMT
+      server:
+      - uvicorn
+    status:
+      code: 503
+      message: Service Unavailable
+version: 1

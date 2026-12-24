@@ -106,7 +106,7 @@ def test_error_response_raises_most_specific_class(
     response = make_response(status, content)
 
     with pytest.raises(ClientHTTPResponseError) as exc_info:
-        process_response(response, into=Body, error_classes=config)
+        process_response(response, into=Body, error_classes=(config,))
 
     exc = exc_info.value
     assert type(exc) is expected_class(status, config)
@@ -131,7 +131,7 @@ def test_error_response_raises_most_specific_class(
 def test_only_own_exceptions_leave_the_library(status: int, content: bytes):
     try:
         result = process_response(
-            make_response(status, content), into=Body, error_classes={}
+            make_response(status, content), into=Body, error_classes=({},)
         )
     except ClientError:
         return
@@ -148,7 +148,7 @@ def test_success_response_with_documented_body_decodes(
     content, decoded = body
     response = make_response(status, content)
 
-    assert process_response(response, into=Body, error_classes={}) == decoded
+    assert process_response(response, into=Body, error_classes=({},)) == decoded
 
 
 def test_unresolvable_error_shape_fails_at_class_creation():

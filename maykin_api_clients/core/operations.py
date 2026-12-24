@@ -41,7 +41,7 @@ where ``T`` is a type variable, which the union with ``type[T]`` restores.
 def process_response[T](
     response: Response,
     into: OutputShape[T],
-    error_classes: ErrorClassesConfiguration,
+    error_classes: Sequence[ErrorClassesConfiguration],
 ) -> T:
     """
     Process the :class:`requests.Response` into structured data.
@@ -88,7 +88,7 @@ class Operation[T, **P]:
     def __init__(
         self,
         f: HttpCallFunc[T, P],
-        error_classes: ErrorClassesConfiguration,
+        error_classes: Sequence[ErrorClassesConfiguration],
     ) -> None:
         self.f = f
         self.error_classes = error_classes
@@ -130,11 +130,15 @@ class _OperationMethod[S: BaseResource, **P, T]:
     """
 
     _name: str = ""
+    _error_class_overrides: ErrorClassesConfiguration
 
     def __init__(
-        self, e: EndpointMethod[S, P, tuple[Response, OutputShape[T]]]
+        self,
+        e: EndpointMethod[S, P, tuple[Response, OutputShape[T]]],
+        error_classes: ErrorClassesConfiguration | None = None,
     ) -> None:
         self.e = e
+        self._error_class_overrides = error_classes or {}
         # Wrap the unbound endpoint, so the descriptor introspects like a plain
         # method (signature includes ``self``, but not ``_url_path``). Skips copying
         # __dict__, which holds the endpoint's internals.
@@ -154,14 +158,16 @@ class _OperationMethod[S: BaseResource, **P, T]:
     def __get__(
         self, resource: S | None, owner: type[object] | None = None
     ) -> Self | Operation[T, P]:
-
         # class attribute access
         if resource is None:
             return self
 
         operation = Operation(
             self.e.__get__(resource, owner),
-            resource.http_client.ERROR_CLASSES,  # TODO: make overrideable per-operation
+            error_classes=(
+                self._error_class_overrides,
+                resource.http_client.ERROR_CLASSES,
+            ),
         )
         # Cache on the resource. Because this is a non-data descriptor
         # (no __set__), the resource attribute now shadows it, so later
@@ -197,12 +203,27 @@ class operation:
             def retrieve(self, url_path: str, /, uuid: UUID):
                 return self.http_client.get(url_path), ToDo
 
-    .. todo:: accept arguments, e.g. to override the (default) process_response
-      callable. This must support composition.
+    :param path: the relative path to the client base URL. It's a format string that
+      accepts path parameters in curly braces, e.g. ``my/path/{parameter}``. The method
+      being decorated must declare the path parameters as keyword arguments.
+    :param error_classes: optional override of the client error classes configuration,
+      allowing specific error types/response shapes to be handled for a single
+      operation. If a status code is not found in the operation overrides, it will fall
+      back to the client-level configuration.
+
+      Overrides always have higher priority than the client-level configuration,
+      including the ``4xx`` and ``5xx`` category mappings. For example, if the client
+      has a mapping for ``403``, but the operation override specifies ``4xx`` without
+      also specifying ``403``, then the ``4xx`` error class from the operation is used.
     """
 
-    def __init__(self, path: str) -> None:
+    def __init__(
+        self,
+        path: str,
+        error_classes: ErrorClassesConfiguration | None = None,
+    ) -> None:
         self._endpoint = endpoint(path)
+        self._error_classes = error_classes
 
     def __call__[S: BaseResource, **P, T](
         self,
@@ -211,7 +232,7 @@ class operation:
     ) -> _OperationMethod[S, P, T]:
         if __debug__:
             _check_signature(f)
-        return _OperationMethod(self._endpoint(f))
+        return _OperationMethod(self._endpoint(f), error_classes=self._error_classes)
 
 
 def _check_signature(method: Callable[..., object]) -> None:
