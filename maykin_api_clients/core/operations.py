@@ -31,7 +31,7 @@ from requests.exceptions import (
 from typing_extensions import TypeForm
 from urllib3.exceptions import MaxRetryError, ReadTimeoutError
 
-from .error_handling import ErrorClassesConfiguration, get_error_class
+from .error_handling import ErrorClassesConfiguration, resolve_error_class_for_status
 from .exceptions import (
     CallerError,
     ClientDecodeError,
@@ -69,7 +69,7 @@ def process_response[T](
     try:
         response.raise_for_status()
     except HTTPError as exc:
-        exc_cls = get_error_class(response.status_code, error_classes)
+        exc_cls = resolve_error_class_for_status(response.status_code, error_classes)
         raise exc_cls.from_response(response) from exc
 
     # response does not have content

@@ -36,19 +36,18 @@ Error shapes must inherit from :class:`~maykin_api_clients.core.BaseSchemaStruct
 """
 
 
-def get_error_class(
+def resolve_error_class_for_status(
     status_code: int, configs: Sequence[ErrorClassesConfiguration]
 ) -> type[ClientHTTPResponseError[BaseSchemaStruct]]:
     """
-    Look up the most specific exception class for the status code.
+    Look up the exception class for the status code.
 
-    Each error class configuration in the configs is tried in order. Whenever a match
-    is found, it is returned. The configs must be ordered with the preferred mapping
-    first and fallbacks last.
+    The configs are tried in order and the first match is returned, so they must be
+    ordered with the preferred mapping first and fallbacks last. Within a config, an
+    exact status code match takes precedence over a category match (e.g. ``4xx``).
 
-    Note that if a status code matches a category mapping like 4xx or 5xx in a higher
-    priority config matches while an exact status-code match in a lower piority mapping
-    is present, the former will be used.
+    Note that a category match (e.g. ``4xx``) in a higher-priority config overrides an
+    exact status code match in a lower-priority one.
 
     Falls back to :class:`ClientHTTPResponseError`, which does not decode the response
     body.
