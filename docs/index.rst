@@ -18,7 +18,7 @@ Features
 * Only import what you need - zero overhead for unused clients.
 * Batteries included and extensible.
 * Familiarity of :mod:`requests` for client developers.
-* Composes with :mod:`zgw_consumers`.
+* Composes with :doc:`zgw_consumers <zgw_consumers:index>`.
 
 .. toctree::
    :maxdepth: 2

@@ -39,11 +39,11 @@ will be returned.
         completed_on: datetime | None
 
 
-Note that this class looks *a lot* like plain Python dataclasses! :mod:`msgspec` takes
-this class and uses it to validate the incoming data from the API while converting it
-into plain Python objects. The API's ``completedOn`` datetime string will be converted
-into a real :class:`datetime.datetime` object. Additionally, msgspec handles the
-"camelCase-to-snake_case" conversion.
+Note that this class looks *a lot* like plain Python dataclasses!
+:doc:`msgspec <msgspec:index>` takes this class and uses it to validate the incoming
+data from the API while converting it into plain Python objects. The API's
+``completedOn`` datetime string will be converted into a real :class:`datetime.datetime`
+object. Additionally, msgspec handles the "camelCase-to-snake_case" conversion.
 
 The convention is to name the primary resource shape without any suffix, e.g. ``ToDo``
 rather than ``ToDoResponse`` or some such, as in most REST'ish APIs, each operation for
@@ -206,7 +206,7 @@ Defining the client itself
 
 The client is the starting point for any API interaction that the client was built for.
 It's a container for the resources that are exposed, and provides the HTTP transport
-library (currently this is :mod:`ape_pie` / :mod:`requests`).
+library (currently this is :doc:`ape_pie <ape_pie:index>` / :mod:`requests`).
 
 .. code-block:: python
 
@@ -286,3 +286,46 @@ To use the client, instantiate it and access its resources:
             payload=CreateToDo(name="release library version")
         )
         assert_type(new_todo, ToDo)
+
+Reference
+=========
+
+Implementing clients
+--------------------
+
+.. autoclass:: maykin_api_clients.core.BaseClient
+    :members:
+
+.. autoclass:: maykin_api_clients.core.BaseResource
+    :members:
+
+.. autoclass:: maykin_api_clients.core.operation
+    :members:
+
+.. autoclass:: maykin_api_clients.core.BaseSchemaStruct
+    :members:
+
+.. autodata:: maykin_api_clients.core.UNSET
+
+.. autodata:: maykin_api_clients.core.UnsetType
+
+.. autoclass:: maykin_api_clients.core.BaseQueryParams
+    :members:
+
+.. autoclass:: maykin_api_clients.core.ArrayStyle
+    :members:
+
+.. autofunction:: maykin_api_clients.core.as_json
+
+.. autofunction:: maykin_api_clients.core.as_params
+
+.. autotype:: maykin_api_clients.core.query_params.QueryParams
+
+Auth support
+------------
+
+.. autoclass:: maykin_api_clients.core.TokenAuth
+    :members:
+
+.. autoclass:: maykin_api_clients.core.ZGWAuth
+    :members:

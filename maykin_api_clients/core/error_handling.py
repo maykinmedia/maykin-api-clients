@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 from collections.abc import Mapping, Sequence
 from typing import Annotated, Literal
 
@@ -7,6 +9,9 @@ from .exceptions import ClientHTTPResponseError
 from .structs import BaseSchemaStruct
 
 type ErrorCode = Literal["4xx", "5xx"] | Annotated[int, msgspec.Meta(gt=399, lt=600)]
+"""
+Supported error codes: integers between [400, 599], or categories like ``4xx``/``5xx``.
+"""
 
 type ErrorClassesConfiguration = Mapping[
     ErrorCode, type[ClientHTTPResponseError[BaseSchemaStruct]]
@@ -20,14 +25,14 @@ will be used.
 
 The exception class declares the shape of the error response body through its type
 parameter, so catching it documents the type of
-:attr:`ClientHTTPResponseError.response_data`:
+:attr:`~maykin_api_clients.core.ClientHTTPResponseError.response_data`:
 
 .. code-block:: python
 
     class PermissionDenied(ClientHTTPResponseError[ErrorShape]):
         pass
 
-Error shapes must inherit from :class:`BaseSchemaStruct`.
+Error shapes must inherit from :class:`~maykin_api_clients.core.BaseSchemaStruct`.
 """
 
 

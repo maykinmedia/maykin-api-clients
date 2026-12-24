@@ -59,6 +59,14 @@ class BaseClient(APIClient):
             self.headers["Accept"] = self.DEFAULT_ACCEPT_HEADER
 
     def prepare_request(self, request: Request) -> PreparedRequest:
+        """
+        Prepare the request for transmission, encoding JSON payloads with msgspec.
+
+        A ``json`` payload (without ``data``) is encoded to bytes, and the
+        ``Content-Type`` header defaults to :attr:`DEFAULT_JSON_CONTENT_TYPE_HEADER`
+        unless the request already sets one. Everything else is handled by
+        :meth:`requests.Session.prepare_request`.
+        """
         if not request.data and (json := request.json) is not None:
             request.data = JSON_ENCODER.encode(json)
             assert isinstance(request.data, bytes)

@@ -20,6 +20,8 @@ class ClientError(Exception):
     HTTP 503 errors are transient in nature and thus suitable for automatic retries,
     while HTTP 400 errors typically indicate a client error that won't go away with
     blind retries.
+
+    .. todo:: Currently unused.
     """
 
 
@@ -31,7 +33,7 @@ class ClientIOError(ClientError):
     issues or broken streams etc. Usually downstream projects can't do much about these.
 
     The underlying error (specific to the HTTP transport library used) is available in
-    :attr:`__cause__`, if it's known.
+    :attr:`BaseException.__cause__`, if it's known.
     """
 
 
@@ -40,7 +42,7 @@ class ClientTimeoutError(ClientIOError):
     Timeout-related errors encountered while making requests.
 
     The underlying error (specific to the HTTP transport library used) is available in
-    :attr:`__cause__`, if it's known.
+    :attr:`BaseException.__cause__`, if it's known.
     """
 
 
@@ -51,7 +53,7 @@ class CallerError(ClientError):
     Examples are misspelled schema's, invalid header names, invalid URLs.
 
     The underlying error (specific to the HTTP transport library used) is available in
-    :attr:`__cause__`, if it's known.
+    :attr:`BaseException.__cause__`, if it's known.
     """
 
 
@@ -70,6 +72,17 @@ class ClientDecodeError(ClientError):
 
     The raw response (specific to the HTTP transport library used) and underlying error
     are tracked to facilitate debugging.
+    """
+
+    response: requests.Response
+    """The underlying HTTP transport library response."""
+
+    error: msgspec.DecodeError
+    """
+    The underlying (msgspec) decode error.
+
+    This covers :class:`msgspec.ValidationError` too, which is raised when the response
+    content is valid JSON, but could not be decoded into the target type.
     """
 
     def __init__(
@@ -92,7 +105,7 @@ class ClientHTTPResponseError[T: BaseSchemaStruct](ClientError):
     errors because of bugs (in either client or server).
 
     The underlying exception (specific to the HTTP transport library used) that caused
-    it is available in :attr:`__cause__`.
+    it is available in :attr:`BaseException.__cause__`.
 
     The shape of the error response body is declared through the type parameter.
     Subclasses parametrized with a concrete struct decode the response body into that
@@ -124,6 +137,22 @@ class ClientHTTPResponseError[T: BaseSchemaStruct](ClientError):
     Derived from the type parameter at class creation - don't set it yourself. It is
     ``None`` for classes that are not (yet) parametrized with a concrete struct, in
     which case the response body is not decoded.
+    """
+
+    detail: str
+    """Human-readable description of the error."""
+
+    response: requests.Response
+    """The underlying HTTP transport library response."""
+
+    status_code: int
+    """The HTTP status code of the error response."""
+
+    decode_error: ClientDecodeError | None
+    """
+    The error encountered while decoding the response body, if any.
+
+    See :attr:`has_decode_error`.
     """
 
     def __init_subclass__(cls, **kwargs: object) -> None:
