@@ -25,14 +25,14 @@ will be used.
 
 The exception class declares the shape of the error response body through its type
 parameter, so catching it documents the type of
-:attr:`ClientHTTPResponseError.response_data`:
+:attr:`~maykin_api_clients.core.ClientHTTPResponseError.response_data`:
 
 .. code-block:: python
 
     class PermissionDenied(ClientHTTPResponseError[ErrorShape]):
         pass
 
-Error shapes must inherit from :class:`BaseSchemaStruct`.
+Error shapes must inherit from :class:`~maykin_api_clients.core.BaseSchemaStruct`.
 """
 
 

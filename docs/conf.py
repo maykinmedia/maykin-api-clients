@@ -19,6 +19,10 @@ root_doc = "index"
 todo_include_todos = True
 
 intersphinx_mapping = {
+    "python": (
+        "https://docs.python.org/3/",
+        None,
+    ),
     "ape_pie": (
         "https://ape-pie.readthedocs.io/en/latest/",
         None,
@@ -40,4 +44,10 @@ intersphinx_mapping = {
 linkcheck_anchors_ignore_for_url = [
     # org, repo, git ref, file path
     r"^https://github\.com/[\w.-]+/[\w.-]+/blob/[^/]+/.*",
+]
+
+nitpick_ignore = [
+    # PEP 695 type parameters (e.g. ``class ClientHTTPResponseError[T]``) end up in
+    # signatures, but are not documented objects that can be cross-referenced
+    ("py:class", "T"),
 ]

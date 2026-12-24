@@ -340,7 +340,8 @@ monitoring/logging and retrying manually could also be viable.
 If you want to handle IO errors, you should catch
 :class:`maykin_api_clients.core.ClientIOError` errors. The root cause / underlying error
 (which contains implementation details, such as the HTTP transport library used) is
-available in :attr:`:class:`maykin_api_clients.core.ClientIOError.__cause__`.
+available in
+:attr:`maykin_api_clients.core.ClientIOError.__cause__ <BaseException.__cause__>`.
 
 .. tip:: :class:`maykin_api_clients.core.ClientTimeoutError` specifically covers
    timeout-related errors.
@@ -375,10 +376,10 @@ production. For production, use a proper error monitoring solution like Sentry t
 captures all the context from stack traces.
 
 The library takes great care in passing along the necessary context from the underlying
-exception that caused us to raise our own errors. The :attr:`Exception.__cause__` is
+exception that caused us to raise our own errors. The :attr:`Exception.__cause__ <BaseException.__cause__>` is
 always supposed to be populated - we set it explicitly.
 
-:attr:`Exception.__context__` may provide additional information about the exception
+:attr:`Exception.__context__ <BaseException.__context__>` may provide additional information about the exception
 being handled when we raised our own error.
 
 **Guidelines per error type**
@@ -397,20 +398,20 @@ being handled when we raised our own error.
     :attr:`maykin_api_clients.core.ClientHTTPResponseError.response` contains the raw
     underlying HTTP response object you can use for further debugging.
 
-    :attr:`maykin_api_clients.core.ClientHTTPResponseError.__cause__` contains the
-    raw underlying HTTP transport library exception.
+    :attr:`maykin_api_clients.core.ClientHTTPResponseError.__cause__ <BaseException.__cause__>`
+    contains the raw underlying HTTP transport library exception.
 
 :class:`maykin_api_clients.core.ClientIOError`
     Raised when resource operations are executed and errors encountered.
 
-    :attr:`maykin_api_clients.core.ClientIOError.__cause__` contains the raw underlying
-    HTTP transport library exception.
+    :attr:`maykin_api_clients.core.ClientIOError.__cause__ <BaseException.__cause__>`
+    contains the raw underlying HTTP transport library exception.
 
 :class:`maykin_api_clients.core.CallerError`
     Raised when resource operations are executed and errors encountered.
 
-    :attr:`maykin_api_clients.core.CallerError.__cause__` contains the raw underlying
-    HTTP transport library exception.
+    :attr:`maykin_api_clients.core.CallerError.__cause__ <BaseException.__cause__>`
+    contains the raw underlying HTTP transport library exception.
 
 :class:`maykin_api_clients.core.ClientDecodeError`
     Raised when the response data cannot be decoded, either because it's not JSON or
@@ -438,6 +439,7 @@ Exceptions
 
 .. autoclass:: maykin_api_clients.core.ClientHTTPResponseError
     :members:
+    :special-members: __error_shape__
 
 .. autoclass:: maykin_api_clients.core.ClientIOError
     :members:
