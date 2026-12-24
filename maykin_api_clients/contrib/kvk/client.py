@@ -1,15 +1,25 @@
-from typing import NotRequired
+from typing import ClassVar
 
-from ape_pie import APIClient
-from requests.structures import CaseInsensitiveDict
-from requests.utils import default_headers
-from typing_extensions import TypedDict
+from ape_pie.typing import RequestKwargs
+from requests.utils import default_user_agent
 
+from maykin_api_clients.core import BaseClient
+from maykin_api_clients.core.error_handling import ErrorClassesConfiguration
+
+from .__version__ import __version__
 from .basisprofiel import (
     BasisprofielResource,
     EigenaarResource,
     HoofdvestigingResource,
     VestigingenResource,
+)
+from .exceptions import (
+    AuthenticationFailed,
+    KvKResponseError,
+    NotAcceptable,
+    NotFound,
+    PermissionDenied,
+    ValidationError,
 )
 from .naamgeving import NaamgevingResource
 from .vestigingsprofiel import VestigingsprofielResource
@@ -24,15 +34,23 @@ KVK_TEST_URL = "https://api.kvk.nl/test/api/"
 # certificate chain, which is not in the certifi bundle. Pass ``verify=...`` via
 # ``request_kwargs``.
 
-
-class RequestKwargs(TypedDict, extra_items=object):
-    headers: NotRequired[CaseInsensitiveDict[str]]
+_requests_default_user_agent = default_user_agent()
 
 
-class KvKClient(APIClient):
+class KvKClient(BaseClient):
     """
     Client for the KvK APIs.
     """
+
+    ERROR_CLASSES: ClassVar[ErrorClassesConfiguration] = {
+        400: ValidationError,
+        401: AuthenticationFailed,
+        403: PermissionDenied,
+        404: NotFound,
+        406: NotAcceptable,
+        "4xx": KvKResponseError,
+        "5xx": KvKResponseError,
+    }
 
     # Basisprofiel API
     Basisprofiel = BasisprofielResource()
@@ -49,29 +67,13 @@ class KvKClient(APIClient):
     def __init__(
         self,
         base_url: str = KVK_PRODUCTION_URL,
+        request_kwargs: RequestKwargs | None = None,
         *,
         api_key: str,
-        request_kwargs: RequestKwargs | None = None,
         **kwargs,
     ):
-        request_kwargs = request_kwargs or {}
-        self._set_default_headers(request_kwargs=request_kwargs, api_key=api_key)
+        super().__init__(base_url=base_url, request_kwargs=request_kwargs, **kwargs)
 
-        # FIXME: fix up type in ape-pie (together with context manager depth tracking)
-        super().__init__(
-            base_url=base_url,
-            request_kwargs=request_kwargs,  # pyright: ignore[reportArgumentType]
-            **kwargs,
-        )
-
-    def _set_default_headers(  # mutates the request_kwargs (!)
-        self,
-        *,
-        request_kwargs: RequestKwargs,
-        api_key: str,
-    ) -> None:
-        if "headers" not in request_kwargs:
-            request_kwargs["headers"] = default_headers()
-            request_kwargs["headers"]["User-Agent"] = "KvKClient"
-
-        request_kwargs["headers"]["apikey"] = api_key
+        self.headers["apikey"] = api_key
+        if self.headers.get("User-Agent") == _requests_default_user_agent:
+            self.headers["User-Agent"] = f"{type(self).__name__}/{__version__}"

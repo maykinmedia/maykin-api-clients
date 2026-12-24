@@ -7,8 +7,8 @@ Record cassettes with ``pytest tests/kvk --record-mode=once``.
 import msgspec
 import pytest
 
-from maykin_api_clients.contrib.kvk import KvKClient, Naamgeving
-from maykin_api_clients.core import UNSET, ClientResponseError
+from maykin_api_clients.contrib.kvk import KvKClient, Naamgeving, NotFound
+from maykin_api_clients.core import UNSET
 
 from .data import ERROR_KVK_NUMMERS, VALID_KVK_NUMMERS, not_deliverable_error_factory
 
@@ -52,12 +52,12 @@ def test_retrieve_naamgeving_for_legal_form(kvk_client: KvKClient, kvk_nummer: s
 @pytest.mark.vcr
 @pytest.mark.parametrize("kvk_nummer", ERROR_KVK_NUMMERS)
 def test_retrieve_naamgeving_error(kvk_client: KvKClient, kvk_nummer: str):
-    with pytest.raises(ClientResponseError) as exc_info:
+    with pytest.raises(NotFound) as exc_info:
         kvk_client.Naamgeving.retrieve(kvk_nummer=kvk_nummer)
 
     exc = exc_info.value
     assert exc.status_code == 404
-    assert exc.body == not_deliverable_error_factory(kvk_nummer)
+    assert exc.response_data == not_deliverable_error_factory(kvk_nummer)
 
 
 @pytest.mark.parametrize(

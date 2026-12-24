@@ -9,12 +9,12 @@ import pytest
 
 from maykin_api_clients.contrib.kvk import (
     KvKClient,
+    NotFound,
     ZoekenParams,
     ZoekenPostcodeHuisnummerParams,
     ZoekenPostcodePostbusParams,
 )
-from maykin_api_clients.contrib.kvk.common import as_kvk_params
-from maykin_api_clients.core import UNSET, ClientResponseError
+from maykin_api_clients.core import UNSET, as_params
 
 from .data import ERROR_KVK_NUMMERS, VALID_KVK_NUMMERS, no_results_error_factory
 
@@ -71,24 +71,24 @@ def test_search_pagination(kvk_client: KvKClient):
 @pytest.mark.vcr
 def test_search_without_results(kvk_client: KvKClient):
     # the spec documents a 404 (rather than an empty result) when nothing matches
-    with pytest.raises(ClientResponseError) as exc_info:
+    with pytest.raises(NotFound) as exc_info:
         kvk_client.Zoeken.list(params=ZoekenParams(naam="bestaat-niet-xyzzy"))
 
     exc = exc_info.value
     assert exc.status_code == 404
-    assert exc.body == no_results_error_factory()
+    assert exc.response_data == no_results_error_factory()
 
 
 @pytest.mark.vcr
 @pytest.mark.parametrize("kvk_nummer", ERROR_KVK_NUMMERS)
 def test_search_by_error_kvk_nummer(kvk_client: KvKClient, kvk_nummer: str):
     # unlike the other APIs, Zoeken treats these as "no results" rather than IPD0005
-    with pytest.raises(ClientResponseError) as exc_info:
+    with pytest.raises(NotFound) as exc_info:
         kvk_client.Zoeken.list(params=ZoekenParams(kvk_nummer=kvk_nummer))
 
     exc = exc_info.value
     assert exc.status_code == 404
-    assert exc.body == no_results_error_factory()
+    assert exc.response_data == no_results_error_factory()
 
 
 def test_params_serialization():
@@ -99,12 +99,13 @@ def test_params_serialization():
         resultaten_per_pagina=50,
     )
 
-    assert as_kvk_params(params) == {
-        "naam": "test",
-        "type": ["hoofdvestiging", "rechtspersoon"],
-        "inclusiefInactieveRegistraties": "true",
-        "resultatenPerPagina": 50,
-    }
+    assert as_params(params) == [
+        ("naam", "test"),
+        ("type", "hoofdvestiging"),
+        ("type", "rechtspersoon"),
+        ("inclusiefInactieveRegistraties", "true"),
+        ("resultatenPerPagina", "50"),
+    ]
 
 
 def test_postcode_huisnummer_params_serialization():
@@ -115,18 +116,18 @@ def test_postcode_huisnummer_params_serialization():
         type=["hoofdvestiging"],
     )
 
-    assert as_kvk_params(params) == {
-        "postcode": "3511BT",
-        "huisnummer": 300,
-        "huisletter": "D",
-        "type": ["hoofdvestiging"],
-    }
+    assert as_params(params) == [
+        ("type", "hoofdvestiging"),
+        ("postcode", "3511BT"),
+        ("huisnummer", "300"),
+        ("huisletter", "D"),
+    ]
 
 
 def test_postcode_postbus_params_serialization():
     params = ZoekenPostcodePostbusParams(postcode="3511BT", postbusnummer=9292)
 
-    assert as_kvk_params(params) == {"postcode": "3511BT", "postbusnummer": 9292}
+    assert as_params(params) == [("postcode", "3511BT"), ("postbusnummer", "9292")]
 
 
 # The ``pyright: ignore`` comments double as static assertions: the project config

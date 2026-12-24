@@ -142,9 +142,9 @@ combination:
         print(item.kvk_nummer, item.naam)
 
 .. warning:: When nothing matches, the API does **not** return an empty result, but
-   responds with a ``404`` and error code ``IPD5200`` - which raises a
-   ``ClientResponseError`` (see :ref:`clients_kvk_errors`). Handle it where "no
-   results" is a normal outcome.
+   responds with a ``404`` and error code ``IPD5200`` - which raises
+   :class:`~maykin_api_clients.contrib.kvk.NotFound` (see :ref:`clients_kvk_errors`).
+   Handle it where "no results" is a normal outcome.
 
    Check the error code rather than only the status code: a ``404`` can also mean a
    misconfigured base URL or a proxy error, which you don't want to mistake for an
@@ -152,17 +152,16 @@ combination:
 
    .. code-block:: python
 
-       from maykin_api_clients.contrib.kvk.common import ErrorResponseBody
-       from maykin_api_clients.core import UNSET, ClientResponseError
+       from maykin_api_clients.contrib.kvk import NotFound
+       from maykin_api_clients.core import UNSET
 
        try:
            resultaat = client.Zoeken.list(params=ZoekenParams(naam="Bestaat niet"))
-       except ClientResponseError as exc:
+       except NotFound as exc:
            no_results = (
-               exc.status_code == 404
-               and isinstance(exc.body, ErrorResponseBody)
-               and exc.body.fout is not UNSET
-               and any(fout.code == "IPD5200" for fout in exc.body.fout)
+               (response_data := exc.response_data) is not None
+               and response_data.fout is not UNSET
+               and any(fout.code == "IPD5200" for fout in response_data.fout)
            )
            if not no_results:
                raise
@@ -213,22 +212,36 @@ unknown parts:
 Errors
 ------
 
-Error responses raise :class:`maykin_api_clients.core.ClientResponseError`, with the
-KvK error body decoded in ``exc.body``. Network-level problems raise
-:class:`maykin_api_clients.core.ClientIOError`.
+Error responses raise an exception class per status code, which all derive from
+:class:`~maykin_api_clients.contrib.kvk.KvKResponseError`:
+
+=========== ======================================================================
+Status code Exception class
+=========== ======================================================================
+400         :class:`~maykin_api_clients.contrib.kvk.ValidationError`
+401         :class:`~maykin_api_clients.contrib.kvk.AuthenticationFailed`
+403         :class:`~maykin_api_clients.contrib.kvk.PermissionDenied`
+404         :class:`~maykin_api_clients.contrib.kvk.NotFound`
+406         :class:`~maykin_api_clients.contrib.kvk.NotAcceptable`
+other       :class:`~maykin_api_clients.contrib.kvk.KvKResponseError`
+=========== ======================================================================
+
+The KvK error body is decoded into
+:class:`~maykin_api_clients.contrib.kvk.ErrorResponseBody` and available as
+``exc.response_data``. See :ref:`reference_error_handling_client_user` for the other
+errors, like network-level problems.
 
 .. code-block:: python
 
-    from maykin_api_clients.contrib.kvk.common import ErrorResponseBody
-    from maykin_api_clients.core import ClientResponseError
+    from maykin_api_clients.contrib.kvk import NotFound
 
     try:
         hoofdvestiging = client.Hoofdvestiging.retrieve(kvk_nummer="90004760")
-    except ClientResponseError as exc:
-        if exc.status_code != 404:
-            raise
-        if isinstance(exc.body, ErrorResponseBody) and exc.body.fout is not UNSET:
-            for fout in exc.body.fout:
+    except NotFound as exc:
+        if (response_data := exc.response_data) is not None and (
+            response_data.fout is not UNSET
+        ):
+            for fout in response_data.fout:
                 print(fout.code, fout.omschrijving)
 
 Note that the API responds with a 404 in some situations you might not expect:
@@ -237,7 +250,8 @@ Note that the API responds with a 404 in some situations you might not expect:
 * :meth:`Hoofdvestiging.retrieve` for registrations without vestigingen (e.g. a
   stichting without an onderneming).
 
-A ``401`` (e.g. an invalid API key) has an empty body, so ``exc.body`` is ``None``.
+A ``401`` (e.g. an invalid API key) has an empty body, so ``exc.response_data`` is
+``None``.
 
 Using your own types
 ====================
@@ -257,3 +271,10 @@ call. See :ref:`reference_resources` for more customization options.
 
 
     naam = client.Basisprofiel.retrieve.returning(Naam)(kvk_nummer="68750110")
+
+Python reference
+================
+
+.. automodule:: maykin_api_clients.contrib.kvk
+    :members:
+    :undoc-members:

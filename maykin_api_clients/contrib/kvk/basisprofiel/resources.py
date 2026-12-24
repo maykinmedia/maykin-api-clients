@@ -6,9 +6,9 @@ The API exposes the basisprofiel and its sub-resources (``/eigenaar``,
 client reads as ``client.<resource>.<operation>``.
 """
 
-from maykin_api_clients.core import operation
+from maykin_api_clients.core import as_params, operation
 
-from ..common import KvKResource, as_kvk_params
+from ..common import KvKResource
 from .parameters import BasisprofielParams
 from .structs import Basisprofiel, Eigenaar, Vestiging, VestigingList
 
@@ -25,7 +25,7 @@ class BasisprofielResource(KvKResource):
         params: BasisprofielParams | None = None,
     ):
         return (
-            self.http_client.get(_url_path, params=as_kvk_params(params)),
+            self.http_client.get(_url_path, params=as_params(params)),
             Basisprofiel,
         )
 
@@ -40,7 +40,7 @@ class EigenaarResource(KvKResource):
         params: BasisprofielParams | None = None,
     ):
         return (
-            self.http_client.get(_url_path, params=as_kvk_params(params)),
+            self.http_client.get(_url_path, params=as_params(params)),
             Eigenaar,
         )
 
@@ -55,7 +55,7 @@ class HoofdvestigingResource(KvKResource):
         params: BasisprofielParams | None = None,
     ):
         return (
-            self.http_client.get(_url_path, params=as_kvk_params(params)),
+            self.http_client.get(_url_path, params=as_params(params)),
             Vestiging,
         )
 

@@ -1,7 +1,7 @@
 from maykin_api_clients.core import UNSET, UnsetType
 
-from ..common import KvKStruct
+from ..common import KvKQueryParams
 
 
-class BasisprofielParams(KvKStruct):
+class BasisprofielParams(KvKQueryParams):
     geo_data: bool | UnsetType = UNSET

@@ -5,20 +5,18 @@ The KvK APIs (Basisprofiel, Vestigingsprofiel, Zoeken...) share a number of
 components, like addresses, links and the error shape. They're defined once here.
 """
 
-from collections.abc import Mapping, Sequence
-from typing import TYPE_CHECKING, Annotated, ClassVar
+from collections.abc import Sequence
+from typing import TYPE_CHECKING, Annotated
 
 import msgspec
 
 from maykin_api_clients.core import (
     UNSET,
+    BaseQueryParams,
     BaseResource,
     BaseSchemaStruct,
-    ErrorMap,
     UnsetType,
-    as_params,
 )
-from maykin_api_clients.core.operations import ParamValue
 
 from .dates import PartialDate, parse_optional
 
@@ -85,23 +83,13 @@ class KvKStruct(BaseSchemaStruct, rename="camel"):
     """
 
 
-def as_kvk_params(params: KvKStruct | None) -> Mapping[str, ParamValue] | None:
+class KvKQueryParams(BaseQueryParams, rename="camel"):
     """
-    Prepare KvK query parameters for :mod:`requests` - with JSON-style booleans.
+    Base class for KvK query parameters - the API uses camelCase parameter names.
 
-    requests serializes ``True`` as ``"True"``, while the spec declares a JSON
-    boolean -> send ``true``/``false``.
-
-    .. todo:: consider handling this generically in
-       :func:`maykin_api_clients.core.as_params`.
+    Sequences are sent as repeated query parameters (``?type=a&type=b``), the default
+    array style.
     """
-    query = as_params(params)
-    if query is None:
-        return None
-    return {
-        key: (str(value).lower() if isinstance(value, bool) else value)
-        for key, value in query.items()
-    }
 
 
 class Link(KvKStruct):
@@ -220,7 +208,10 @@ class Fout(KvKStruct):
 
 class ErrorResponseBody(KvKStruct):
     """
-    Error body for 4xx/5xx responses.
+    Error body for 4xx/5xx responses, shared by all KvK APIs.
+
+    See :mod:`maykin_api_clients.contrib.kvk.exceptions` for the exception classes
+    that decode into it.
     """
 
     fout: Sequence[Fout] | UnsetType = UNSET
@@ -228,11 +219,5 @@ class ErrorResponseBody(KvKStruct):
 
 class KvKResource(BaseResource["KvKClient"]):
     """
-    Base resource for all KvK APIs - they share the same error response shape.
-
-    Note that a 401 has an empty body, which results in ``exc.body`` being ``None``.
+    Base resource for all KvK APIs.
     """
-
-    # DISCUSSION: a first sketch of declaring the error responses, this needs
-    # a more fleshed out example. See ``maykin_api_clients/core/errors.py``.
-    errors: ClassVar[ErrorMap] = {"default": ErrorResponseBody}

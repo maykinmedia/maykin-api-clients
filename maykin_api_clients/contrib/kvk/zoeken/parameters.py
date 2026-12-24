@@ -3,7 +3,7 @@ from typing import Literal
 
 from maykin_api_clients.core import UNSET, UnsetType
 
-from ..common import KvKStruct
+from ..common import KvKQueryParams
 
 type ZoekType = Literal["hoofdvestiging", "nevenvestiging", "rechtspersoon"]
 
@@ -11,7 +11,7 @@ type ZoekType = Literal["hoofdvestiging", "nevenvestiging", "rechtspersoon"]
 # DISCUSSION: the postcode variants force the caller to choose. Defensible
 # (and the pattern docs/reference/data-types.rst recommends), but we're encoding API
 # behaviour the spec doesn't express structurally - it's only described in prose.
-class ZoekenParams(KvKStruct):
+class ZoekenParams(KvKQueryParams):
     """
     Search parameters that can be combined freely.
 

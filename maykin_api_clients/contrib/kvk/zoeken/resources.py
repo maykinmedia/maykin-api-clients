@@ -1,6 +1,6 @@
-from maykin_api_clients.core import operation
+from maykin_api_clients.core import as_params, operation
 
-from ..common import KvKResource, as_kvk_params
+from ..common import KvKResource
 from .parameters import ZoekenQuery
 from .structs import Resultaat
 
@@ -13,6 +13,6 @@ class ZoekenResource(KvKResource):
     @operation("v2/zoeken")
     def list(self, _url_path: str, *, params: ZoekenQuery):
         return (
-            self.http_client.get(_url_path, params=as_kvk_params(params)),
+            self.http_client.get(_url_path, params=as_params(params)),
             Resultaat,
         )

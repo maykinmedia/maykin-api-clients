@@ -1,6 +1,6 @@
-from maykin_api_clients.core import operation
+from maykin_api_clients.core import as_params, operation
 
-from ..common import KvKResource, Vestiging, as_kvk_params
+from ..common import KvKResource, Vestiging
 from .parameters import VestigingsprofielParams
 
 
@@ -14,6 +14,6 @@ class VestigingsprofielResource(KvKResource):
         params: VestigingsprofielParams | None = None,
     ):
         return (
-            self.http_client.get(_url_path, params=as_kvk_params(params)),
+            self.http_client.get(_url_path, params=as_params(params)),
             Vestiging,
         )
