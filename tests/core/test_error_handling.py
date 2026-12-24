@@ -31,7 +31,7 @@ from maykin_api_clients.core import (
 )
 from maykin_api_clients.core.error_handling import (
     ErrorClassesConfiguration,
-    get_error_class,
+    resolve_error_class_for_status,
 )
 
 #
@@ -335,7 +335,7 @@ def test_multiple_mappings_first_hit_is_favoured(
     low_prio: ErrorClassesConfiguration = {status_code: LowPrioError}
     matches_category = f"{status_code // 100}xx" == category
 
-    error_cls = get_error_class(status_code, (high_prio, low_prio))
+    error_cls = resolve_error_class_for_status(status_code, (high_prio, low_prio))
 
     if matches_category:
         assert error_cls is HighPrioError
@@ -354,7 +354,7 @@ def test_multiple_mappings_match_category_from_low_prio(status_code: int):
     high_prio: ErrorClassesConfiguration = {}
     low_prio: ErrorClassesConfiguration = {category: LowPrioError}
 
-    error_cls = get_error_class(status_code, (high_prio, low_prio))
+    error_cls = resolve_error_class_for_status(status_code, (high_prio, low_prio))
 
     assert error_cls is LowPrioError
 
@@ -370,7 +370,7 @@ def test_multiple_mappings_favour_exact_hit_from_high_prio(status_code: int):
     high_prio: ErrorClassesConfiguration = {status_code: HighPrioError}
     low_prio: ErrorClassesConfiguration = {status_code: LowPrioError}
 
-    error_cls = get_error_class(status_code, (high_prio, low_prio))
+    error_cls = resolve_error_class_for_status(status_code, (high_prio, low_prio))
 
     assert error_cls is HighPrioError
 
@@ -391,7 +391,7 @@ def test_multiple_mappings_falls_back_to_generic_error_without_match(status_code
         "5xx" if category == "4xx" else "4xx": LowPrioError,
     }
 
-    error_cls = get_error_class(status_code, (high_prio, low_prio))
+    error_cls = resolve_error_class_for_status(status_code, (high_prio, low_prio))
 
     assert error_cls is ClientHTTPResponseError
 
