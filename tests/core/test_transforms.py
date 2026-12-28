@@ -20,3 +20,9 @@ def test_transforms_support_durations(duration: str):
 
     duration_str = msgspec.to_builtins(delta, enc_hook=enc_hook)
     assert isinstance(duration_str, str)
+
+
+@pytest.mark.parametrize("value", ["", "not-a-duration", "P1DT", 123, None])
+def test_transorm_rejects_invalid_durations(value: str | int | None):
+    with pytest.raises(msgspec.ValidationError):
+        msgspec.convert(value, type=relativedelta, dec_hook=dec_hook)

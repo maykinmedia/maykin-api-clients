@@ -8,8 +8,10 @@ APIs.
 
 from dateutil.relativedelta import relativedelta
 
+from .durations import parse_iso8601_duration, serialize_to_iso8601_duration
 
-def dec_hook(type: type[object], val: object) -> object:
+
+def dec_hook(type_: type[object], val: object) -> object:
     """
     Hook called to transform encoded/serialized value into the desired ``type``.
     """
@@ -27,7 +29,6 @@ def enc_hook(val: object) -> object:
     """
     match val:
         case relativedelta():
-            breakpoint()
-            return str(val)
+            return serialize_to_iso8601_duration(val)
         case _:  # pragma: no cover
             raise TypeError(f"Type {type(val)} is not supported")
