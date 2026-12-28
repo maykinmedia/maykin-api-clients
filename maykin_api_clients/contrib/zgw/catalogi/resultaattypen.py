@@ -4,6 +4,7 @@ from typing import Annotated, Literal
 from uuid import UUID
 
 import msgspec
+from dateutil.relativedelta import relativedelta
 
 from maykin_api_clients.core import (
     UNSET,
@@ -76,7 +77,7 @@ class BrondatumArchiefprocedure(ZGWSchemaStruct):
     ``product`` is an Open Zaak addition, it's not in the VNG standard.
     """
     registratie: Annotated[str, msgspec.Meta(max_length=80)] = ""
-    procestermijn: str | None = None  # ISO 8601 duration, see #35
+    procestermijn: relativedelta | None = None  # ISO 8601 duration
 
 
 #
@@ -105,14 +106,14 @@ class ResultaatType(ZGWSchemaStruct):
     """
     toelichting: str = ""
     archiefnominatie: Archiefnominatie = ""
-    archiefactietermijn: str | None = None  # ISO 8601 duration, see #35
+    archiefactietermijn: relativedelta | None = None  # ISO 8601 duration
     brondatum_archiefprocedure: BrondatumArchiefprocedure | None = None
     procesobjectaard: Annotated[str, msgspec.Meta(max_length=200)] | None = None
     indicatie_specifiek: bool | None = None
     """
     Deprecated in the Catalogi API 1.4.0.
     """
-    procestermijn: str | None = None  # ISO 8601 duration, see #35
+    procestermijn: relativedelta | None = None  # ISO 8601 duration
     catalogus: URL | None = None
     """
     Deprecated in the Catalogi API 1.4.0.
@@ -159,7 +160,7 @@ class ResultaatTypeCreate(ZGWSchemaStruct):
     """
     toelichting: str | UnsetType = UNSET
     archiefnominatie: Archiefnominatie | UnsetType = UNSET
-    archiefactietermijn: str | None | UnsetType = UNSET  # ISO 8601 duration, see #35
+    archiefactietermijn: relativedelta | None | UnsetType = UNSET  # ISO 8601 duration
     brondatum_archiefprocedure: BrondatumArchiefprocedure | None | UnsetType = UNSET
     procesobjectaard: (
         Annotated[str, msgspec.Meta(max_length=200)] | None | UnsetType
@@ -168,7 +169,7 @@ class ResultaatTypeCreate(ZGWSchemaStruct):
     """
     Deprecated in the Catalogi API 1.4.0.
     """
-    procestermijn: str | None | UnsetType = UNSET  # ISO 8601 duration, see #35
+    procestermijn: relativedelta | None | UnsetType = UNSET  # ISO 8601 duration
     besluittypen: Sequence[URL] | UnsetType = UNSET
     informatieobjecttypen: Sequence[URL] | UnsetType = UNSET
     begin_geldigheid: date | None | UnsetType = UNSET

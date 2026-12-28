@@ -4,6 +4,7 @@ from typing import Annotated
 from uuid import UUID
 
 import msgspec
+from dateutil.relativedelta import relativedelta
 
 from maykin_api_clients.core import (
     UNSET,
@@ -45,7 +46,7 @@ class StatusType(ZGWSchemaStruct):
     volgnummer: Annotated[int, msgspec.Meta(ge=1, le=9999)]
     is_eindstatus: bool
     informeren: bool = False
-    doorlooptijd: str | None = None  # ISO 8601 duration, see #35
+    doorlooptijd: relativedelta | None = None  # ISO 8601 duration
     toelichting: Annotated[str, msgspec.Meta(max_length=1000)] | None = None
     checklistitem_statustype: Sequence[CheckListItem] = ()
     catalogus: URL
@@ -84,7 +85,7 @@ class StatusTypeCreate(ZGWSchemaStruct):
     )
     statustekst: Annotated[str, msgspec.Meta(max_length=1000)] | UnsetType = UNSET
     informeren: bool | UnsetType = UNSET
-    doorlooptijd: str | None | UnsetType = UNSET  # ISO 8601 duration, see #35
+    doorlooptijd: relativedelta | None | UnsetType = UNSET  # ISO 8601 duration
     toelichting: Annotated[str, msgspec.Meta(max_length=1000)] | None | UnsetType = (
         UNSET
     )

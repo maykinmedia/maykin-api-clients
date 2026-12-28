@@ -1,4 +1,5 @@
 import pytest
+from dateutil.relativedelta import relativedelta
 
 from maykin_api_clients.contrib.zgw import CatalogiClient
 from maykin_api_clients.contrib.zgw.catalogi import (
@@ -42,6 +43,7 @@ def test_list_zaaktypen(catalogi_client: CatalogiClient, baseline_catalogus: Cat
     page = catalogi_client.ZaakType.list()
     assert page.count == 1
     assert page.results[0].url == published.url
+    assert page.results[0].doorlooptijd == relativedelta(days=30)
 
     page = catalogi_client.ZaakType.list(params=ZaakTypeParams(status="concept"))
     assert [zaaktype.url for zaaktype in page.results] == [concept.url]

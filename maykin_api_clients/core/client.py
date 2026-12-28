@@ -7,8 +7,9 @@ from requests.models import PreparedRequest, Request
 from requests.structures import CaseInsensitiveDict
 
 from .error_handling import ErrorClassesConfiguration
+from .transforms import enc_hook
 
-JSON_ENCODER = msgspec.json.Encoder()
+JSON_ENCODER = msgspec.json.Encoder(enc_hook=enc_hook)
 """
 Encoder instance that can be re-used multiple times for minimal overhead.
 """

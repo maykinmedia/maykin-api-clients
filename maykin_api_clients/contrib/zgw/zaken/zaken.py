@@ -4,6 +4,7 @@ from typing import Annotated, Literal
 from uuid import UUID
 
 import msgspec
+from dateutil.relativedelta import relativedelta
 
 from maykin_api_clients.core import (
     UNSET,
@@ -57,7 +58,7 @@ class ZaakKenmerk(ZGWSchemaStruct):
 
 class Verlenging(ZGWSchemaStruct):
     reden: Annotated[str, msgspec.Meta(max_length=200)]
-    duur: str  # ISO 8601 duration, see #35
+    duur: relativedelta  # ISO 8601 duration
 
 
 class Opschorting(ZGWSchemaStruct):
