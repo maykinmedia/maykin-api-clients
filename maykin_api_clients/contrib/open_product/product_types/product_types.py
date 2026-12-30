@@ -205,46 +205,33 @@ class ContentParams(OpenProductQueryParams):
 
 
 class ProductTypeResource(BaseResource):
-    @operation("producttypen/api/v1/producttypen")
+    @operation(
+        "producttypen/api/v1/producttypen", returns=PaginatedResponseBody[ProductType]
+    )
     def list(self, _url_path: str, *, params: ProductTypeParams | None = None):
-        return (
-            self.http_client.get(_url_path, params=as_params(params)),
-            PaginatedResponseBody[ProductType],
-        )
+        return self.http_client.get(_url_path, params=as_params(params))
 
-    @operation("producttypen/api/v1/producttypen/{uuid}")
+    @operation("producttypen/api/v1/producttypen/{uuid}", returns=ProductType)
     def retrieve(self, _url_path: str, *, uuid: UUID):
-        return (
-            self.http_client.get(_url_path),
-            ProductType,
-        )
+        return self.http_client.get(_url_path)
 
-    @operation("producttypen/api/v1/producttypen")
+    @operation("producttypen/api/v1/producttypen", returns=ProductType)
     def create(self, _url_path: str, *, payload: ProductTypeCreate):
-        return (
-            self.http_client.post(_url_path, json=as_json(payload)),
-            ProductType,
-        )
+        return self.http_client.post(_url_path, json=as_json(payload))
 
-    @operation("producttypen/api/v1/producttypen/{uuid}")
+    @operation("producttypen/api/v1/producttypen/{uuid}", returns=ProductType)
     def update(self, _url_path: str, *, uuid: UUID, payload: ProductTypeUpdate):
-        return (
-            self.http_client.put(_url_path, json=as_json(payload)),
-            ProductType,
-        )
+        return self.http_client.put(_url_path, json=as_json(payload))
 
-    @operation("producttypen/api/v1/producttypen/{uuid}")
+    @operation("producttypen/api/v1/producttypen/{uuid}", returns=NoneType)
     def destroy(self, _url_path: str, *, uuid: UUID):
-        return (
-            self.http_client.delete(_url_path),
-            NoneType,
-        )
+        return self.http_client.delete(_url_path)
 
-    @operation("producttypen/api/v1/producttypen/{uuid}/content")
+    @operation(
+        "producttypen/api/v1/producttypen/{uuid}/content",
+        returns=Sequence[ProductTypeContent],
+    )
     def list_content(
         self, _url_path, *, uuid: UUID, params: ContentParams | None = None
     ):
-        return (
-            self.http_client.get(_url_path, params=as_params(params)),
-            Sequence[ProductTypeContent],
-        )
+        return self.http_client.get(_url_path, params=as_params(params))

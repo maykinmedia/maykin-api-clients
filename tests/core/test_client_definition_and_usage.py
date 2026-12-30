@@ -8,12 +8,11 @@ from collections.abc import Sequence
 from dataclasses import dataclass
 from datetime import datetime
 from decimal import Decimal
-from typing import TYPE_CHECKING, Generic, assert_type
+from typing import TYPE_CHECKING, Generic, assert_type, overload
 from uuid import UUID
 
 import pytest
-from requests import Response
-from typing_extensions import TypeForm, TypeVar
+from typing_extensions import TypeVar
 
 from maykin_api_clients.core import (
     UNSET,
@@ -21,6 +20,7 @@ from maykin_api_clients.core import (
     BaseQueryParams,
     BaseResource,
     BaseSchemaStruct,
+    TypeParam,
     UnsetType,
     as_json,
     as_params,
@@ -46,49 +46,51 @@ class TodoParams(BaseQueryParams, rename="camel"):
     optional_query: str | UnsetType = UNSET
 
 
-TD = TypeVar("TD", default=ToDo)
+# the name is the key for bind_type_params, keep it short
+TD = TypeVar("TD", default=ToDo, covariant=True)  # noqa: PLC0105
 """
 The ToDo struct of a resource, which API dialects can replace with a subclass.
+
+Covariant, so that a client subclass can override the resource with
+``TodoResource(todo=MyToDo)``.
 """
 
 
 class TodoResource(BaseResource["APIClient"], Generic[TD]):
-    def __init__(self, todo: type[TD] = ToDo) -> None:
-        self.todo = todo
+    @overload
+    def __init__(self: TodoResource[ToDo]) -> None: ...
 
-    @operation("todos")
+    @overload
+    def __init__(self, todo: type[TD]) -> None: ...
+
+    def __init__(self, todo: type[object] = ToDo) -> None:
+        self.bind_type_params(TD=todo)
+
+    @operation("todos", returns=Sequence[TD])
     def list(self, _url_path: str, *, params: TodoParams | None = None, **kwargs):
         """
         Get the collection of todos from the API.
         """
-        return (
-            self.http_client.get(_url_path, params=as_params(params)),
-            Sequence[self.todo],
-        )
+        return self.http_client.get(_url_path, params=as_params(params))
 
-    @operation("todos/{uuid}")
+    @operation("todos/{uuid}", returns=TypeParam[TD])
     def retrieve(
         self, _url_path: str, *, uuid: UUID | str, params: TodoParams | None = None
     ):
-        return (self.http_client.get(_url_path, params=as_params(params)), self.todo)
+        return self.http_client.get(_url_path, params=as_params(params))
 
-    @operation("todos")
+    @operation("todos", returns=TypeParam[TD])
     def create(self, _url_path: str, *, payload: ToDo):
-        return (
-            self.http_client.post(_url_path, json=as_json(payload)),
-            self.todo,
-        )
+        return self.http_client.post(_url_path, json=as_json(payload))
 
 
 type MaybeToDo = ToDo | None
 
 
 class AliasResource(BaseResource["APIClient"]):
-    @operation("todos/{uuid}")
-    def retrieve(
-        self, _url_path: str, *, uuid: UUID | str
-    ) -> tuple[Response, TypeForm[MaybeToDo]]:
-        return self.http_client.get(_url_path), MaybeToDo
+    @operation("todos/{uuid}", returns=MaybeToDo)
+    def retrieve(self, _url_path: str, *, uuid: UUID | str):
+        return self.http_client.get(_url_path)
 
 
 class APIClient(BaseClient):

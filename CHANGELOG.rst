@@ -2,6 +2,25 @@
 Changelog
 =========
 
+Unreleased
+==========
+
+**Breaking changes**
+
+* Operations declare their output type on the decorator,
+  ``@operation(path, returns=ToDo)``, and the method returns only the HTTP response.
+  Type checkers that don't infer the return type of unannotated functions (ty, mypy)
+  now infer the result of operations too.
+* Resources are read-only on client instances, so client subclasses can override them
+  with a subtype. Override a resource in a client subclass instead of assigning it.
+
+**New features**
+
+* Generic resources give their type parameters a value with
+  ``BaseResource.bind_type_params``, for API dialects. Operations use them in their
+  output type, e.g. ``returns=Sequence[TD]``, or ``returns=TypeParam[TD]`` for a bare
+  type parameter.
+
 0.2.0 (2026-12-24)
 ==================
 

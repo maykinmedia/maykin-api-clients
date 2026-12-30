@@ -85,17 +85,14 @@ class RolTypeParams(PaginationParams):
 
 
 class RolTypeResource(BaseResource):
-    @operation("roltypen")
+    @operation("roltypen", returns=PaginatedResponseBody[RolType])
     def list(self, _url_path: str, *, params: RolTypeParams | None = None):
-        return (
-            self.http_client.get(_url_path, params=as_params(params)),
-            PaginatedResponseBody[RolType],
-        )
+        return self.http_client.get(_url_path, params=as_params(params))
 
-    @operation("roltypen/{uuid}")
+    @operation("roltypen/{uuid}", returns=RolType)
     def retrieve(self, _url_path: str, *, uuid: UUID):
-        return self.http_client.get(_url_path), RolType
+        return self.http_client.get(_url_path)
 
-    @operation("roltypen")
+    @operation("roltypen", returns=RolType)
     def create(self, _url_path: str, *, payload: RolTypeCreate):
-        return self.http_client.post(_url_path, json=as_json(payload)), RolType
+        return self.http_client.post(_url_path, json=as_json(payload))

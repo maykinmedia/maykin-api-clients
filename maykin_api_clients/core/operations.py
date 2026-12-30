@@ -7,11 +7,13 @@ from __future__ import annotations
 import inspect
 from collections.abc import Callable, Mapping, Sequence
 from contextlib import contextmanager
-from functools import update_wrapper, wraps
+from functools import update_wrapper
 from typing import (
     TYPE_CHECKING,
     Concatenate,
+    Final,
     Self,
+    TypeVar,
     overload,
 )
 
@@ -28,7 +30,7 @@ from requests.exceptions import (
     Timeout,
     UnrewindableBodyError,
 )
-from typing_extensions import TypeForm
+from typing_extensions import NoDefault, TypeForm
 from urllib3.exceptions import MaxRetryError, ReadTimeoutError
 
 from .error_handling import ErrorClassesConfiguration, resolve_error_class_for_status
@@ -133,10 +135,64 @@ def catch_and_reraise_non_http_errors():
         raise ClientIOError(str(exc)) from exc
 
 
-type HttpCallFunc[T, **P] = Callable[P, tuple[Response, OutputShape[T]]]
-"""
-A funtion or method that returns an HTTP response and the struct to decode it into.
-"""
+class TypeParam[T]:
+    """
+    Use a type parameter of the resource as the output shape of an operation.
+
+    Resources that let API dialects replace a struct are generic over it. Pass the type
+    parameter wrapped in ``TypeParam`` to :class:`operation`, and the resource instance
+    supplies its value at runtime, see :meth:`BaseResource.bind_type_params`:
+
+    .. code-block:: python
+
+        TD = TypeVar("TD", default=ToDo, covariant=True)
+
+        class TodoResource(BaseResource["APIClient"], Generic[TD]):
+            def __init__(self, todo: type[object] = ToDo) -> None:
+                # add overloads for type checkers, see the resources documentation
+                self.bind_type_params(TD=todo)
+
+            @operation("todos/{uuid}", returns=TypeParam[TD])
+            def retrieve(self, _url_path: str, /, *, uuid: UUID):
+                return self.http_client.get(_url_path)
+
+    Type parameters nested in a generic output shape, like ``Sequence[TD]``, don't need
+    the wrapper. It only exists because pyright doesn't specialize a bare type parameter
+    passed as a value when the operation is accessed through a resource instance.
+    """
+
+
+def resolve_type_params[T](
+    shape: OutputShape[T] | type[TypeParam[T]], type_args: Mapping[str, object]
+) -> OutputShape[T]:
+    """
+    Replace the type parameters in an output shape with their values in ``type_args``.
+
+    Unbound type parameters fall back to their default, e.g. ``ToDo`` for
+    ``TypeVar("TD", default=ToDo)``. The values specialize ``T`` the same way the type
+    checker does when the operation is accessed through the resource.
+    """
+    resolved = _resolve(shape, type_args)
+    return resolved  # pyright: ignore[reportReturnType]  # ty: ignore[invalid-type-form]
+
+
+def _resolve(shape: object, type_args: Mapping[str, object]) -> object:
+    if getattr(shape, "__origin__", None) is TypeParam:
+        (shape,) = shape.__args__  # pyright: ignore[reportAttributeAccessIssue]  # ty: ignore[missing-attribute]
+    if isinstance(shape, TypeVar):
+        if shape.__name__ in type_args:
+            return type_args[shape.__name__]
+        if (default := getattr(shape, "__default__", NoDefault)) is not NoDefault:
+            return default
+        raise TypeError(
+            f"Type parameter {shape.__name__} has no value - pass it to "
+            "BaseResource.bind_type_params."
+        )
+    if parameters := getattr(shape, "__parameters__", ()):
+        # a generic alias like Sequence[TD] or TD | None
+        args = tuple(_resolve(param, type_args) for param in parameters)
+        return shape[args]  # pyright: ignore[reportIndexIssue]  # ty: ignore[not-subscriptable]
+    return shape
 
 
 class Operation[T, **P]:
@@ -148,11 +204,15 @@ class Operation[T, **P]:
 
     def __init__(
         self,
-        f: HttpCallFunc[T, P],
+        f: Callable[P, Response],
+        returns: OutputShape[T],
         error_classes: Sequence[ErrorClassesConfiguration],
     ) -> None:
-        self.f = f
-        self.error_classes = error_classes
+        # Final, so that T is covariant: an operation returning a subclass of ToDo can
+        # stand in for one returning ToDo
+        self.f: Final = f
+        self.returns: Final = returns
+        self.error_classes: Final = error_classes
         # don't copy the wrapped ape_pie._Endpoint.__dict__ into our own - it contains a
         # lot of internal state and would mess with self.__signature__ too, which is
         # used by introspection tooling
@@ -160,9 +220,9 @@ class Operation[T, **P]:
 
     @catch_and_reraise_non_http_errors()
     def __call__(self, *args: P.args, **kwargs: P.kwargs) -> T:
-        response, output_shape = self.f(*args, **kwargs)
+        response = self.f(*args, **kwargs)
         return process_response(
-            response, into=output_shape, error_classes=self.error_classes
+            response, into=self.returns, error_classes=self.error_classes
         )
 
     def returning[R](self, returns: OutputShape[R]) -> Operation[R, P]:
@@ -173,16 +233,7 @@ class Operation[T, **P]:
 
             todo = client.ToDo.retrieve.returning(CustomToDo)(uuid=...)
         """
-        f = self.f
-
-        @wraps(self, updated=())  # same consideration as update_wrapper in __init__
-        def call_with_override(
-            *args: P.args, **kwargs: P.kwargs
-        ) -> tuple[Response, OutputShape[R]]:
-            response, _ = f(*args, **kwargs)
-            return response, returns
-
-        return Operation(call_with_override, error_classes=self.error_classes)
+        return Operation(self.f, returns=returns, error_classes=self.error_classes)
 
 
 class _OperationMethod[S: BaseResource, **P, T]:
@@ -195,10 +246,12 @@ class _OperationMethod[S: BaseResource, **P, T]:
 
     def __init__(
         self,
-        e: EndpointMethod[S, P, tuple[Response, OutputShape[T]]],
+        e: EndpointMethod[S, P, Response],
+        returns: OutputShape[T] | type[TypeParam[T]],
         error_classes: ErrorClassesConfiguration | None = None,
     ) -> None:
         self.e = e
+        self.returns = returns
         self._error_class_overrides = error_classes or {}
         # Wrap the unbound endpoint, so the descriptor introspects like a plain
         # method (signature includes ``self``, but not ``_url_path``). Skips copying
@@ -223,8 +276,11 @@ class _OperationMethod[S: BaseResource, **P, T]:
         if resource is None:
             return self
 
+        # fill in the type parameters of the resource, e.g. the struct of a dialect
+        returns = resolve_type_params(self.returns, resource.type_args)
         operation = Operation(
             self.e.__get__(resource, owner),
+            returns=returns,
             error_classes=(
                 self._error_class_overrides,
                 resource.http_client.ERROR_CLASSES,
@@ -247,26 +303,30 @@ class _OperationMethod[S: BaseResource, **P, T]:
         return self.__get__(resource, type(resource))(*args, **kwargs)
 
 
-class operation:
+class operation[T]:
     """
     Mark a resource method as a JSON API operation on the endpoint ``path``.
 
     The path is formatted from the method's arguments, like
     :class:`ape_pie.decorators.endpoint`, and passed as the first argument after
-    ``self``. The method returns the HTTP response and the struct to decode it into.
-    Calling the operation processes the response into that struct. Use
-    ``.returning(OtherStruct)`` to process it into another struct for a single call.
+    ``self``. The method makes the HTTP call and returns the response. Calling the
+    operation processes the response into ``returns``. Use ``.returning(OtherStruct)``
+    to process it into another struct for a single call.
 
     .. code-block:: python
 
         class TodoResource(BaseResource["APIClient"]):
-            @operation("todos/{uuid}")
-            def retrieve(self, url_path: str, /, uuid: UUID):
-                return self.http_client.get(url_path), ToDo
+            @operation("todos/{uuid}", returns=ToDo)
+            def retrieve(self, _url_path: str, /, *, uuid: UUID):
+                return self.http_client.get(_url_path)
 
     :param path: the relative path to the client base URL. It's a format string that
       accepts path parameters in curly braces, e.g. ``my/path/{parameter}``. The method
       being decorated must declare the path parameters as keyword arguments.
+    :param returns: the shape to process the response into: a struct, or a type
+      expression like ``Sequence[ToDo]`` or a type alias. The type checker infers the
+      result of the operation from it. Wrap a type parameter of the resource in
+      :class:`TypeParam` to let the resource instance decide the shape.
     :param error_classes: optional override of the client error classes configuration,
       allowing specific error types/response shapes to be handled for a single
       operation. If a status code is not found in the operation overrides, it will fall
@@ -278,22 +338,45 @@ class operation:
       also specifying ``403``, then the ``4xx`` error class from the operation is used.
     """
 
+    @overload
     def __init__(
         self,
         path: str,
+        *,
+        returns: type[TypeParam[T]],
+        error_classes: ErrorClassesConfiguration | None = None,
+    ) -> None: ...
+
+    @overload
+    def __init__(
+        self,
+        path: str,
+        *,
+        returns: OutputShape[T],
+        error_classes: ErrorClassesConfiguration | None = None,
+    ) -> None: ...
+
+    def __init__(
+        self,
+        path: str,
+        *,
+        returns: OutputShape[T] | type[TypeParam[T]],
         error_classes: ErrorClassesConfiguration | None = None,
     ) -> None:
         self._endpoint = endpoint(path)
+        self._returns = returns
         self._error_classes = error_classes
 
-    def __call__[S: BaseResource, **P, T](
+    def __call__[S: BaseResource, **P](
         self,
-        f: Callable[Concatenate[S, URLPath, P], tuple[Response, OutputShape[T]]],
+        f: Callable[Concatenate[S, URLPath, P], Response],
         /,
     ) -> _OperationMethod[S, P, T]:
         if __debug__:
             _check_signature(f)
-        return _OperationMethod(self._endpoint(f), error_classes=self._error_classes)
+        return _OperationMethod(
+            self._endpoint(f), returns=self._returns, error_classes=self._error_classes
+        )
 
 
 def _check_signature(method: Callable[..., object]) -> None:

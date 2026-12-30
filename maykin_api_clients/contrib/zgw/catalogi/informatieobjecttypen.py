@@ -100,34 +100,30 @@ class InformatieObjectTypeParams(PaginationParams):
 
 
 class InformatieObjectTypeResource(BaseResource):
-    @operation("informatieobjecttypen")
+    @operation(
+        "informatieobjecttypen", returns=PaginatedResponseBody[InformatieObjectType]
+    )
     def list(self, _url_path: str, *, params: InformatieObjectTypeParams | None = None):
         """
         Look up a collection of "informatieobjecttypen" (document types).
 
         Concept document types are left out unless you filter on ``status``.
         """
-        return (
-            self.http_client.get(_url_path, params=as_params(params)),
-            PaginatedResponseBody[InformatieObjectType],
-        )
+        return self.http_client.get(_url_path, params=as_params(params))
 
-    @operation("informatieobjecttypen/{uuid}")
+    @operation("informatieobjecttypen/{uuid}", returns=InformatieObjectType)
     def retrieve(self, _url_path: str, *, uuid: UUID):
-        return self.http_client.get(_url_path), InformatieObjectType
+        return self.http_client.get(_url_path)
 
-    @operation("informatieobjecttypen")
+    @operation("informatieobjecttypen", returns=InformatieObjectType)
     def create(self, _url_path: str, *, payload: InformatieObjectTypeCreate):
         """
         Create an "informatieobjecttype" (document type).
 
         New document types are concepts and must be published before the case type.
         """
-        return (
-            self.http_client.post(_url_path, json=as_json(payload)),
-            InformatieObjectType,
-        )
+        return self.http_client.post(_url_path, json=as_json(payload))
 
-    @operation("informatieobjecttypen/{uuid}/publish")
+    @operation("informatieobjecttypen/{uuid}/publish", returns=InformatieObjectType)
     def publish(self, _url_path: str, *, uuid: UUID):
-        return self.http_client.post(_url_path), InformatieObjectType
+        return self.http_client.post(_url_path)

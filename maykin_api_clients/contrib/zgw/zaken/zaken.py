@@ -221,31 +221,25 @@ class ZaakParams(PaginationParams):
 
 
 class ZaakResource(BaseResource):
-    @operation("zaken")
+    @operation("zaken", returns=PaginatedResponseBody[Zaak])
     def list(self, _url_path: str, *, params: ZaakParams | None = None):
-        return (
-            self.http_client.get(
-                _url_path, params=as_params(params), headers={"Accept-Crs": CRS}
-            ),
-            PaginatedResponseBody[Zaak],
+        return self.http_client.get(
+            _url_path, params=as_params(params), headers={"Accept-Crs": CRS}
         )
 
-    @operation("zaken/{uuid}")
+    @operation("zaken/{uuid}", returns=Zaak)
     def retrieve(self, _url_path: str, *, uuid: UUID):
-        return self.http_client.get(_url_path, headers={"Accept-Crs": CRS}), Zaak
+        return self.http_client.get(_url_path, headers={"Accept-Crs": CRS})
 
-    @operation("zaken")
+    @operation("zaken", returns=Zaak)
     def create(self, _url_path: str, *, payload: ZaakCreate):
         """
         Create a "zaak" (case).
 
         The case type has to be published.
         """
-        return (
-            self.http_client.post(
-                _url_path,
-                json=as_json(payload),
-                headers={"Accept-Crs": CRS, "Content-Crs": CRS},
-            ),
-            Zaak,
+        return self.http_client.post(
+            _url_path,
+            json=as_json(payload),
+            headers={"Accept-Crs": CRS, "Content-Crs": CRS},
         )

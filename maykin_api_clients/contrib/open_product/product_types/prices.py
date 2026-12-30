@@ -62,9 +62,6 @@ class PrijsParams(PaginationParams):
 
 
 class PrijsResource(BaseResource):
-    @operation("producttypen/api/v1/prijzen")
+    @operation("producttypen/api/v1/prijzen", returns=PaginatedResponseBody[Prijs])
     def list(self, _url_path: str, *, params: PrijsParams | None = None):
-        return (
-            self.http_client.get(_url_path, params=as_params(params)),
-            PaginatedResponseBody[Prijs],
-        )
+        return self.http_client.get(_url_path, params=as_params(params))

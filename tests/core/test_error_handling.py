@@ -84,7 +84,7 @@ class CustomKnownHTTPResponseError(ClientHTTPResponseError[CustomErrorShape]):
 
 
 class ErrorResource(BaseResource["APIClient"]):
-    @operation("errors/{status_code}")
+    @operation("errors/{status_code}", returns=DummyStruct)
     def trigger(
         self,
         _url_path: str,
@@ -92,10 +92,7 @@ class ErrorResource(BaseResource["APIClient"]):
         status_code: ErrorStatus,
         params: TriggerErrorParams | None = None,
     ):
-        return (
-            self.http_client.get(_url_path, params=as_params(params)),
-            DummyStruct,
-        )
+        return self.http_client.get(_url_path, params=as_params(params))
 
     @operation(
         "errors/{status_code}",
@@ -103,6 +100,7 @@ class ErrorResource(BaseResource["APIClient"]):
             403: CustomPermissionDenied,
             "5xx": CustomKnownHTTPResponseError,
         },
+        returns=DummyStruct,
     )
     def trigger_custom(
         self,
@@ -111,14 +109,12 @@ class ErrorResource(BaseResource["APIClient"]):
         status_code: ErrorStatus,
         params: TriggerErrorParams | None = None,
     ):
-        return (
-            self.http_client.get(_url_path, params=as_params(params)),
-            DummyStruct,
-        )
+        return self.http_client.get(_url_path, params=as_params(params))
 
     @operation(
         "errors/{status_code}",
         error_classes={"4xx": CustomKnownHTTPResponseError},
+        returns=DummyStruct,
     )
     def trigger_custom_category(
         self,
@@ -127,16 +123,13 @@ class ErrorResource(BaseResource["APIClient"]):
         status_code: ErrorStatus,
         params: TriggerErrorParams | None = None,
     ):
-        return (
-            self.http_client.get(_url_path, params=as_params(params)),
-            DummyStruct,
-        )
+        return self.http_client.get(_url_path, params=as_params(params))
 
 
 class DummyResource(BaseResource["APIClient"]):
-    @operation("irrelevant")
+    @operation("irrelevant", returns=NoneType)
     def trigger_http_request(self, _url_path: str, **kwargs):
-        return (self.http_client.get(_url_path), NoneType)
+        return self.http_client.get(_url_path)
 
 
 class APIClient(BaseClient):

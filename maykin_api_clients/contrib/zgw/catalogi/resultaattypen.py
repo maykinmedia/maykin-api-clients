@@ -194,25 +194,19 @@ class ResultaatTypeParams(PaginationParams):
 
 
 class ResultaatTypeResource(BaseResource):
-    @operation("resultaattypen")
+    @operation("resultaattypen", returns=PaginatedResponseBody[ResultaatType])
     def list(self, _url_path: str, *, params: ResultaatTypeParams | None = None):
-        return (
-            self.http_client.get(_url_path, params=as_params(params)),
-            PaginatedResponseBody[ResultaatType],
-        )
+        return self.http_client.get(_url_path, params=as_params(params))
 
-    @operation("resultaattypen/{uuid}")
+    @operation("resultaattypen/{uuid}", returns=ResultaatType)
     def retrieve(self, _url_path: str, *, uuid: UUID):
-        return self.http_client.get(_url_path), ResultaatType
+        return self.http_client.get(_url_path)
 
-    @operation("resultaattypen")
+    @operation("resultaattypen", returns=ResultaatType)
     def create(self, _url_path: str, *, payload: ResultaatTypeCreate):
         """
         Create a "resultaattype" (result type) for a case type.
 
         Open Zaak validates the Selectielijst URLs by fetching them.
         """
-        return (
-            self.http_client.post(_url_path, json=as_json(payload)),
-            ResultaatType,
-        )
+        return self.http_client.post(_url_path, json=as_json(payload))
