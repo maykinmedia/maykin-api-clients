@@ -162,12 +162,9 @@ pairs that requests' ``params`` argument accepts:
 
 
     class TodoResource(BaseResource):
-        @operation("todos")
+        @operation("todos", returns=Sequence[ToDo])
         def list(self, _url_path: str, *, params: TodoParams | None = None):
-            return (
-                self.http_client.get(_url_path, params=as_params(params)),
-                Sequence[ToDo],
-            )
+            return self.http_client.get(_url_path, params=as_params(params))
 
 Values are serialized as follows:
 
@@ -260,12 +257,9 @@ In this case, it would be better to explicitly model the valid combinations:
 
     class Resource(BaseResource):
 
-        @operation("some-list-endpoint")
+        @operation("some-list-endpoint", returns=MySchema)
         def list(self, _url_path: str, *, params: QueryParams):
-            return (
-                self.http_client.get(_url_path, params=as_params(params)),
-                MySchema,
-            )
+            return self.http_client.get(_url_path, params=as_params(params))
 
 which has several advantages:
 

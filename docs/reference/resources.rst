@@ -78,20 +78,8 @@ unions and type aliases:
     todo = client.ToDo.retrieve.returning(MaybeToDo)(id=1)
     assert_type(todo, ToDoOverride | None)
 
-.. note:: When an operation *defines* a type alias as its output shape, pyright infers
-   the bare alias in the (unannotated) return value as ``TypeAliasType``, losing the
-   type. Annotate the method's return type with a ``TypeForm``:
-
-   .. code-block:: python
-
-       from requests import Response
-       from typing_extensions import TypeForm
-
-       @operation("todos/{id}")
-       def retrieve(
-           self, _url_path: str, *, id: int
-       ) -> tuple[Response, TypeForm[MaybeToDo]]:
-           return self.http_client.get(_url_path), MaybeToDo
+An operation can declare a type alias as its output shape too, e.g.
+``@operation("todos/{id}", returns=MaybeToDo)``.
 
 
 **Advantages**
@@ -114,46 +102,62 @@ Another approach to call-time customization is to override the client definition
 your codebase and "configure" it with custom classes to use for the output data. This
 requires support for them to be defined upfront in the clients shipped in this library.
 
-This pattern requires generic type arguments for proper type checker and IDE support:
+This pattern requires generic type arguments for proper type checker and IDE support.
+The resource is generic over the struct, and the operations use the type parameter in
+their output type. The resource instance gives the type parameter its value at runtime:
 
 .. code-block:: python
     :linenos:
-    :emphasize-lines: 8,10,12-13,19,26,33
+    :emphasize-lines: 8,10,12-19,21,25,29
 
     from collections.abc import Sequence
-    from typing import Generic
+    from typing import Generic, overload
 
-    from maykin_api_clients.core import BaseResource, as_json, operation
+    from maykin_api_clients.core import BaseResource, TypeParam, as_json, operation
     from typing_extensions import TypeVar
 
 
-    ToDoType = TypeVar("ToDoType", default=ToDo)
+    ToDoType = TypeVar("ToDoType", default=ToDo, covariant=True)
 
     class ToDoResource(BaseResource["ToDoClient"], Generic[ToDoType]):
 
-        def __init__(self, todo: type[ToDoType] = ToDo) -> None:
-            self.todo = todo
+        @overload
+        def __init__(self: ToDoResource[ToDo]) -> None: ...
 
-        @operation("todos")
+        @overload
+        def __init__(self, todo: type[ToDoType]) -> None: ...
+
+        def __init__(self, todo: type[object] = ToDo) -> None:
+            self.bind_type_params(ToDoType=todo)
+
+        @operation("todos", returns=Sequence[ToDoType])
         def list(self, _url_path: str, *):
-            return (
-                self.http_client.get(_url_path),
-                Sequence[self.todo],
-            )
+            return self.http_client.get(_url_path)
 
-        @operation("todos/{id}")
+        @operation("todos/{id}", returns=TypeParam[ToDoType])
         def retrieve(self, _url_path: str, *, id: int):
-            return (
-                self.http_client.get(_url_path),
-                self.todo,
-            )
+            return self.http_client.get(_url_path)
 
-        @operation("todos")
+        @operation("todos", returns=TypeParam[ToDoType])
         def create(self, _url_path: str, *, payload: CreateToDo):
-            return (
-                self.http_client.post(_url_path, json=as_json(payload)),
-                self.todo,
-            )
+            return self.http_client.post(_url_path, json=as_json(payload))
+
+A few details matter for type checkers:
+
+* :meth:`~maykin_api_clients.core.BaseResource.bind_type_params` maps the name of the
+  type parameter to its runtime value. Unbound type parameters fall back to their
+  default.
+* A bare type parameter as output type is wrapped in
+  :class:`~maykin_api_clients.core.TypeParam`, because pyright doesn't specialize it
+  otherwise. Type parameters nested in a type expression, like ``Sequence[ToDoType]``,
+  don't need it.
+* The type parameter is covariant, so that a client subclass can override the resource
+  with a subtype. For the same reason, resources are read-only on client instances.
+* The overloads on ``__init__`` let type checkers infer ``ToDoResource[ToDo]`` without
+  an argument. ty rejects ``todo: type[ToDoType] = ToDo``, since ``ToDo`` isn't valid
+  for every ``ToDoType``.
+* Generic output types must be covariant too, e.g. ``Sequence`` rather than ``list``,
+  or a frozen struct.
 
 
 Usage (e.g. in your project):

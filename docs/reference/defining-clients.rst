@@ -100,35 +100,32 @@ supported operations:
 
     class ToDoResource(BaseResource["ToDoClient"]):
 
-        @operation("todos")
+        @operation("todos", returns=Sequence[ToDo])
         def list(self, _url_path: str, *):
-            return (
-                self.http_client.get(_url_path),
-                Sequence[ToDo],
-            )
+            return self.http_client.get(_url_path)
 
-        @operation("todos/{id}")
+        @operation("todos/{id}", returns=ToDo)
         def retrieve(self, _url_path: str, *, id: int):
-            return (
-                self.http_client.get(_url_path),
-                ToDo,
-            )
+            return self.http_client.get(_url_path)
 
-        @operation("todos")
+        @operation("todos", returns=ToDo)
         def create(self, _url_path: str, *, payload: CreateToDo):
-            return (
-                self.http_client.post(_url_path, json=as_json(payload)),
-                ToDo,
-            )
+            return self.http_client.post(_url_path, json=as_json(payload))
 
 
-The requirements for an operation are fairly straight-forward. The method must return
-a two-tuple ``(response, output_type)``, where:
+The requirements for an operation are fairly straight-forward:
 
-* ``response`` is the HTTP response. In this case, it must be a :class:`requests.Response`
-  since ``requests`` is used for the HTTP transport. This might change in the future.
-* ``output_type`` is a type/class understood by msgspec. The response data will be
-  decoded into this type.
+* ``returns`` is the output type: a type/class understood by msgspec, or a type
+  expression like ``Sequence[ToDo]`` or a type alias. The response data will be decoded
+  into this type, and type checkers infer the result of calling the operation from it.
+* The method makes the HTTP call and returns the response. In this case, it must be a
+  :class:`requests.Response` since ``requests`` is used for the HTTP transport. This
+  might change in the future.
+
+.. note:: The output type is declared on the decorator rather than inferred from the
+   method body, because not every type checker infers the return type of unannotated
+   functions. Pyright does, but ty and mypy don't - with ``returns``, every type checker
+   knows the result of an operation without annotating each method.
 
 The details of what's happening here are explored in the following sub-sections. You can
 skip those if you simply want to proceed with your client.

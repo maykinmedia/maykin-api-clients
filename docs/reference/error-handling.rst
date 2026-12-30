@@ -263,12 +263,13 @@ The :class:`maykin_api_clients.core.operation` decorator takes an optional
 
     class MyResource(BaseResource):
 
-        @operation("my-resource/{id}", error_classes={404: MyResourceNotFound})
+        @operation(
+            "my-resource/{id}",
+            returns=MyStruct,
+            error_classes={404: MyResourceNotFound},
+        )
         def retrieve(self, _url_path: str, *, id: int):
-            return (
-                self.http_client.get(_url_path),
-                MyStruct,
-            )
+            return self.http_client.get(_url_path)
 
 
 When accessing my resource results in a 404, the response body would be decoded with
