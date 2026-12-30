@@ -113,18 +113,15 @@ class StatusTypeParams(PaginationParams):
 
 
 class StatusTypeResource(BaseResource):
-    @operation("statustypen")
+    @operation("statustypen", returns=PaginatedResponseBody[StatusType])
     def list(self, _url_path: str, *, params: StatusTypeParams | None = None):
-        return (
-            self.http_client.get(_url_path, params=as_params(params)),
-            PaginatedResponseBody[StatusType],
-        )
+        return self.http_client.get(_url_path, params=as_params(params))
 
-    @operation("statustypen/{uuid}")
+    @operation("statustypen/{uuid}", returns=StatusType)
     def retrieve(self, _url_path: str, *, uuid: UUID):
-        return self.http_client.get(_url_path), StatusType
+        return self.http_client.get(_url_path)
 
-    @operation("statustypen")
+    @operation("statustypen", returns=StatusType)
     def create(self, _url_path: str, *, payload: StatusTypeCreate):
         """
         Create a "statustype" (status type) for a case type.
@@ -132,4 +129,4 @@ class StatusTypeResource(BaseResource):
         The status type with the highest ``volgnummer`` of a case type is its final
         status (``is_eindstatus``).
         """
-        return self.http_client.post(_url_path, json=as_json(payload)), StatusType
+        return self.http_client.post(_url_path, json=as_json(payload))

@@ -4,8 +4,6 @@ from typing import Annotated, ClassVar, Literal, dataclass_transform
 from uuid import UUID
 
 import msgspec
-from requests import Response
-from typing_extensions import TypeForm
 
 from maykin_api_clients.core import (
     UNSET,
@@ -162,24 +160,19 @@ class RolParams(PaginationParams):
 
 
 class RolResource(BaseResource):
-    @operation("rollen")
+    @operation("rollen", returns=PaginatedResponseBody[Rol])
     def list(self, _url_path: str, *, params: RolParams | None = None):
-        return (
-            self.http_client.get(_url_path, params=as_params(params)),
-            PaginatedResponseBody[Rol],
-        )
+        return self.http_client.get(_url_path, params=as_params(params))
 
-    @operation("rollen/{uuid}")
-    def retrieve(self, _url_path: str, *, uuid: UUID) -> tuple[Response, TypeForm[Rol]]:
-        return self.http_client.get(_url_path), Rol
+    @operation("rollen/{uuid}", returns=Rol)
+    def retrieve(self, _url_path: str, *, uuid: UUID):
+        return self.http_client.get(_url_path)
 
-    @operation("rollen")
-    def create(
-        self, _url_path: str, *, payload: MedewerkerRolCreate
-    ) -> tuple[Response, TypeForm[Rol]]:
+    @operation("rollen", returns=Rol)
+    def create(self, _url_path: str, *, payload: MedewerkerRolCreate):
         """
         Create a "rol" (role) for an employee on a "zaak" (case).
 
         Only employee roles for now.
         """
-        return self.http_client.post(_url_path, json=as_json(payload)), Rol
+        return self.http_client.post(_url_path, json=as_json(payload))

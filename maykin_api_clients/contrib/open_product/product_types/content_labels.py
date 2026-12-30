@@ -8,9 +8,8 @@ class ContentLabel(BaseSchemaStruct):
 
 
 class ContentLabelResource(BaseResource):
-    @operation("producttypen/api/v1/contentlabels")
+    @operation(
+        "producttypen/api/v1/contentlabels", returns=PaginatedResponseBody[ContentLabel]
+    )
     def list(self, _url_path: str, *, params: PaginationParams | None = None):
-        return (
-            self.http_client.get(_url_path, params=as_params(params)),
-            PaginatedResponseBody[ContentLabel],
-        )
+        return self.http_client.get(_url_path, params=as_params(params))

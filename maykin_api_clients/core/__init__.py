@@ -15,7 +15,7 @@ from .exceptions import (
     ClientIOError,
     ClientTimeoutError,
 )
-from .operations import as_json, operation
+from .operations import TypeParam, as_json, operation
 from .query_params import ArrayStyle, BaseQueryParams, QueryParams, as_params
 from .resources import BaseResource
 from .structs import UNSET, BaseSchemaStruct, UnsetType
@@ -35,6 +35,7 @@ __all__ = [
     "ClientTimeoutError",
     "QueryParams",
     "TokenAuth",
+    "TypeParam",
     "UnsetType",
     "ZGWAuth",
     "as_json",

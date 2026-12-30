@@ -60,22 +60,19 @@ class StatusParams(PaginationParams):
 
 
 class StatusResource(BaseResource):
-    @operation("statussen")
+    @operation("statussen", returns=PaginatedResponseBody[Status])
     def list(self, _url_path: str, *, params: StatusParams | None = None):
-        return (
-            self.http_client.get(_url_path, params=as_params(params)),
-            PaginatedResponseBody[Status],
-        )
+        return self.http_client.get(_url_path, params=as_params(params))
 
-    @operation("statussen/{uuid}")
+    @operation("statussen/{uuid}", returns=Status)
     def retrieve(self, _url_path: str, *, uuid: UUID):
-        return self.http_client.get(_url_path), Status
+        return self.http_client.get(_url_path)
 
-    @operation("statussen")
+    @operation("statussen", returns=Status)
     def create(self, _url_path: str, *, payload: StatusCreate):
         """
         Set a status on a "zaak" (case).
 
         Setting the final status closes the case, which needs a result first.
         """
-        return self.http_client.post(_url_path, json=as_json(payload)), Status
+        return self.http_client.post(_url_path, json=as_json(payload))

@@ -71,17 +71,14 @@ class CatalogusParams(PaginationParams):
 
 
 class CatalogusResource(BaseResource):
-    @operation("catalogussen")
+    @operation("catalogussen", returns=PaginatedResponseBody[Catalogus])
     def list(self, _url_path: str, *, params: CatalogusParams | None = None):
-        return (
-            self.http_client.get(_url_path, params=as_params(params)),
-            PaginatedResponseBody[Catalogus],
-        )
+        return self.http_client.get(_url_path, params=as_params(params))
 
-    @operation("catalogussen/{uuid}")
+    @operation("catalogussen/{uuid}", returns=Catalogus)
     def retrieve(self, _url_path: str, *, uuid: UUID):
-        return self.http_client.get(_url_path), Catalogus
+        return self.http_client.get(_url_path)
 
-    @operation("catalogussen")
+    @operation("catalogussen", returns=Catalogus)
     def create(self, _url_path: str, *, payload: CatalogusCreate):
-        return self.http_client.post(_url_path, json=as_json(payload)), Catalogus
+        return self.http_client.post(_url_path, json=as_json(payload))

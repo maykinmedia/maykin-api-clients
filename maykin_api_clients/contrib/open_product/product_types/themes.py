@@ -63,9 +63,6 @@ class ThemaParams(PaginationParams):
 
 
 class ThemaResource(BaseResource):
-    @operation("producttypen/api/v1/themas")
+    @operation("producttypen/api/v1/themas", returns=PaginatedResponseBody[Thema])
     def list(self, _url_path: str, *, params: ThemaParams | None = None):
-        return (
-            self.http_client.get(_url_path, params=as_params(params)),
-            PaginatedResponseBody[Thema],
-        )
+        return self.http_client.get(_url_path, params=as_params(params))

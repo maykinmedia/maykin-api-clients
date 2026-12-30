@@ -60,14 +60,11 @@ class ZaakTypeInformatieObjectTypeCreate(ZGWSchemaStruct):
 
 
 class ZaakTypeInformatieObjectTypeResource(BaseResource):
-    @operation("zaaktype-informatieobjecttypen")
+    @operation("zaaktype-informatieobjecttypen", returns=ZaakTypeInformatieObjectType)
     def create(self, _url_path: str, *, payload: ZaakTypeInformatieObjectTypeCreate):
         """
         Link an "informatieobjecttype" (document type) to a "zaaktype" (case type).
 
         Both the case type and the document type must be in the same catalogus.
         """
-        return (
-            self.http_client.post(_url_path, json=as_json(payload)),
-            ZaakTypeInformatieObjectType,
-        )
+        return self.http_client.post(_url_path, json=as_json(payload))

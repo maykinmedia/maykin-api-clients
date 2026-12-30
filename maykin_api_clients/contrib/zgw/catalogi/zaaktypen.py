@@ -173,32 +173,29 @@ class ZaakTypeParams(PaginationParams):
 
 
 class ZaakTypeResource(BaseResource):
-    @operation("zaaktypen")
+    @operation("zaaktypen", returns=PaginatedResponseBody[ZaakType])
     def list(self, _url_path: str, *, params: ZaakTypeParams | None = None):
         """
         Look up a collection of "zaaktypen" (case types).
 
         Concept case types are left out unless you filter on ``status``.
         """
-        return (
-            self.http_client.get(_url_path, params=as_params(params)),
-            PaginatedResponseBody[ZaakType],
-        )
+        return self.http_client.get(_url_path, params=as_params(params))
 
-    @operation("zaaktypen/{uuid}")
+    @operation("zaaktypen/{uuid}", returns=ZaakType)
     def retrieve(self, _url_path: str, *, uuid: UUID):
-        return self.http_client.get(_url_path), ZaakType
+        return self.http_client.get(_url_path)
 
-    @operation("zaaktypen")
+    @operation("zaaktypen", returns=ZaakType)
     def create(self, _url_path: str, *, payload: ZaakTypeCreate):
         """
         Create a "zaaktype" (case type).
 
         New case types are concepts. Publish them before creating cases.
         """
-        return self.http_client.post(_url_path, json=as_json(payload)), ZaakType
+        return self.http_client.post(_url_path, json=as_json(payload))
 
-    @operation("zaaktypen/{uuid}/publish")
+    @operation("zaaktypen/{uuid}/publish", returns=ZaakType)
     def publish(self, _url_path: str, *, uuid: UUID):
         """
         Publish a concept "zaaktype" (case type).
@@ -206,4 +203,4 @@ class ZaakTypeResource(BaseResource):
         Open Zaak only publishes a case type with at least two status types, a result
         type, a role type, and published document types.
         """
-        return self.http_client.post(_url_path), ZaakType
+        return self.http_client.post(_url_path)
