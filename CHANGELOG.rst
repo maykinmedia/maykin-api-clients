@@ -2,6 +2,19 @@
 Changelog
 =========
 
+0.3.0 (2026-12-31)
+==================
+
+Feature release.
+
+**New features**
+
+* [#4] Added support for the ``Resultaat`` resource in the Zaken API (list, retrieve,
+  create).
+* [#35] Durations are now expressed as ``relativedelta`` in the ZGW APIs.
+* Added convenience attributes for the UUID of related resources: ``Zaak.status_uuid``,
+  ``Zaak.resultaat_uuid`` and ``Status.statustype__uuid``.
+
 0.2.0 (2026-12-24)
 ==================
 
