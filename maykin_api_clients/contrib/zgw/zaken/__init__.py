@@ -2,6 +2,7 @@
 Resources and structs for the Zaken API.
 """
 
+from .resultaten import Resultaat, ResultaatCreate, ResultaatParams, ResultaatResource
 from .rollen import (
     BaseRol,
     ContactPersoonRol,
@@ -46,6 +47,10 @@ __all__ = [
     "OrganisatorischeEenheidRol",
     "Processobject",
     "RelevanteZaak",
+    "Resultaat",
+    "ResultaatCreate",
+    "ResultaatParams",
+    "ResultaatResource",
     "Rol",
     "RolParams",
     "RolResource",

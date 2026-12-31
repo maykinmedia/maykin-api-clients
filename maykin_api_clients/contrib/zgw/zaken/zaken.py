@@ -167,6 +167,12 @@ class Zaak(ZGWSchemaStruct):
             return None
         return _extract_uuid_from_detail_resource_url(self.status)
 
+    @property
+    def resultaat_uuid(self) -> UUID | None:
+        if self.resultaat is None:
+            return None
+        return _extract_uuid_from_detail_resource_url(self.resultaat)
+
 
 class ZaakCreate(ZGWSchemaStruct):
     zaaktype: URL
