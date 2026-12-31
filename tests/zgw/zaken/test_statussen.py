@@ -43,4 +43,6 @@ def test_statussen(zaken_client: ZakenClient, published_zaaktype: PublishedZaakT
     )
     assert [status.url for status in page.results] == [second.url]
 
-    assert zaken_client.Zaak.retrieve(uuid=zaak.uuid).status == second.url
+    zaak = zaken_client.Zaak.retrieve(uuid=zaak.uuid)
+    assert zaak.status == second.url
+    assert zaak.status_uuid == second.uuid

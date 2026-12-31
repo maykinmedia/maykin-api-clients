@@ -14,7 +14,7 @@ from .catalogi import (
     ZaakTypeInformatieObjectTypeResource,
     ZaakTypeResource,
 )
-from .zaken import RolResource, StatusResource, ZaakResource
+from .zaken import ResultaatResource, RolResource, StatusResource, ZaakResource
 
 _requests_default_user_agent = default_user_agent()
 
@@ -70,6 +70,7 @@ class CatalogiClient(ZGWClient):
     """
 
     version = "0.1.0"
+
     Catalogus = CatalogusResource()
     ZaakType = ZaakTypeResource()
     InformatieObjectType = InformatieObjectTypeResource()
@@ -84,7 +85,9 @@ class ZakenClient(ZGWClient):
     Client for the Zaken API, e.g. ``https://open-zaak.example.com/zaken/api/v1/``.
     """
 
-    version = "0.1.0"
+    version = "0.2.0"
+
     Zaak = ZaakResource()
     Status = StatusResource()
     Rol = RolResource()
+    Resultaat = ResultaatResource()
