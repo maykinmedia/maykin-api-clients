@@ -30,6 +30,7 @@ from uuid import UUID
 import msgspec
 
 from .structs import BaseSchemaStruct, SchemaStructMeta, UnsetType
+from .transforms import enc_hook
 
 __all__ = ["ArrayStyle", "BaseQueryParams", "QueryParams", "as_params"]
 
@@ -368,7 +369,7 @@ def as_params(params: BaseQueryParams | None) -> QueryParams | None:
 
     strategy = type(params).__query_serialization_strategy__
     # msgspec already serializes datetimes/UUID/Decimals... into string representations
-    builtins = msgspec.to_builtins(params)
+    builtins = msgspec.to_builtins(params, enc_hook=enc_hook)
     assert isinstance(builtins, Mapping)
 
     result: QueryParams = []

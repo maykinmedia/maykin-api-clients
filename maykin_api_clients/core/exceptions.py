@@ -6,6 +6,7 @@ import msgspec
 import requests
 
 from .structs import BaseSchemaStruct
+from .transforms import dec_hook
 
 
 class ClientError(Exception):
@@ -218,7 +219,7 @@ class ClientHTTPResponseError[T: BaseSchemaStruct](ClientError):
             return cls(detail, response=response)
 
         try:
-            data = msgspec.json.decode(response.content, type=shape)
+            data = msgspec.json.decode(response.content, type=shape, dec_hook=dec_hook)
         # also catches msgspec.ValidationError
         except msgspec.DecodeError as exc:
             # wrap into our own layer which is part of the public API

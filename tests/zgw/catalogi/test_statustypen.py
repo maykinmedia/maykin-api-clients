@@ -1,4 +1,5 @@
 import pytest
+from dateutil.relativedelta import relativedelta
 
 from maykin_api_clients.contrib.zgw import CatalogiClient
 from maykin_api_clients.contrib.zgw.catalogi import (
@@ -22,6 +23,7 @@ def test_retrieve_and_list_statustypen(
     assert retrieved.is_eindstatus
     assert not catalogi_client.StatusType.retrieve(uuid=received.uuid).is_eindstatus
     assert retrieved.zaaktype == setup.zaaktype.url
+    assert isinstance(retrieved.doorlooptijd, relativedelta | None)
 
     page = catalogi_client.StatusType.list(
         params=StatusTypeParams(zaaktype=setup.zaaktype.url)

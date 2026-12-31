@@ -1,4 +1,5 @@
 import pytest
+from dateutil.relativedelta import relativedelta
 
 from maykin_api_clients.contrib.zgw import CatalogiClient
 from maykin_api_clients.contrib.zgw.catalogi import (
@@ -20,6 +21,7 @@ def test_retrieve_and_list_resultaattypen(
     assert retrieved.archiefnominatie == "vernietigen"
     assert retrieved.brondatum_archiefprocedure is not None
     assert retrieved.brondatum_archiefprocedure.afleidingswijze == "afgehandeld"
+    assert isinstance(retrieved.procestermijn, relativedelta | None)
 
     page = catalogi_client.ResultaatType.list(
         params=ResultaatTypeParams(zaaktype=setup.zaaktype.url)

@@ -39,6 +39,7 @@ from .exceptions import (
     ClientTimeoutError,
 )
 from .resources import BaseResource
+from .transforms import dec_hook, enc_hook
 
 if TYPE_CHECKING:
     from _typeshed import DataclassInstance
@@ -75,14 +76,14 @@ def process_response[T](
     # response does not have content
     if response.status_code in (204, 205, 304):
         try:
-            return msgspec.convert(None, type=into)
+            return msgspec.convert(None, type=into, dec_hook=dec_hook)
         except msgspec.DecodeError as exc:  # also catches msgspec.ValidationError
             raise ClientDecodeError(
                 "Response JSON could not be decoded", response=response, error=exc
             ) from exc
 
     try:
-        return msgspec.json.decode(response.content, type=into)
+        return msgspec.json.decode(response.content, type=into, dec_hook=dec_hook)
     except msgspec.DecodeError as exc:  # also catches msgspec.ValidationError
         raise ClientDecodeError(
             "Response JSON could not be decoded", response=response, error=exc
@@ -344,4 +345,4 @@ type JsonType = (
 
 
 def as_json(payload: msgspec.Struct | DataclassInstance) -> JsonType:
-    return msgspec.to_builtins(payload)
+    return msgspec.to_builtins(payload, enc_hook=enc_hook)

@@ -4,6 +4,7 @@ from typing import Annotated, Literal
 from uuid import UUID
 
 import msgspec
+from dateutil.relativedelta import relativedelta
 
 from maykin_api_clients.core import (
     UNSET,
@@ -66,11 +67,11 @@ class ZaakType(ZGWSchemaStruct):
     handeling_initiator: Annotated[str, msgspec.Meta(max_length=20)]
     onderwerp: Annotated[str, msgspec.Meta(max_length=80)]
     handeling_behandelaar: Annotated[str, msgspec.Meta(max_length=20)]
-    doorlooptijd: str  # ISO 8601 duration, see #35
-    servicenorm: str | None = None  # ISO 8601 duration, see #35
+    doorlooptijd: relativedelta  # ISO 8601 duration
+    servicenorm: relativedelta | None = None  # ISO 8601 duration
     opschorting_en_aanhouding_mogelijk: bool
     verlenging_mogelijk: bool
-    verlengingstermijn: str | None = None  # ISO 8601 duration, see #35
+    verlengingstermijn: relativedelta | None = None  # ISO 8601 duration
     trefwoorden: Sequence[Annotated[str, msgspec.Meta(max_length=30)]] = ()
     publicatie_indicatie: bool
     publicatietekst: str = ""
@@ -124,7 +125,7 @@ class ZaakTypeCreate(ZGWSchemaStruct):
     handeling_initiator: Annotated[str, msgspec.Meta(max_length=20)]
     onderwerp: Annotated[str, msgspec.Meta(max_length=80)]
     handeling_behandelaar: Annotated[str, msgspec.Meta(max_length=20)]
-    doorlooptijd: str  # ISO 8601 duration, see #35
+    doorlooptijd: relativedelta  # ISO 8601 duration
     opschorting_en_aanhouding_mogelijk: bool
     verlenging_mogelijk: bool
     publicatie_indicatie: bool
@@ -143,8 +144,8 @@ class ZaakTypeCreate(ZGWSchemaStruct):
         UNSET
     )
     toelichting: str | UnsetType = UNSET
-    servicenorm: str | None | UnsetType = UNSET  # ISO 8601 duration, see #35
-    verlengingstermijn: str | None | UnsetType = UNSET  # ISO 8601 duration, see #35
+    servicenorm: relativedelta | None | UnsetType = UNSET  # ISO 8601 duration
+    verlengingstermijn: relativedelta | None | UnsetType = UNSET  # ISO 8601 duration
     trefwoorden: Sequence[Annotated[str, msgspec.Meta(max_length=30)]] | UnsetType = (
         UNSET
     )

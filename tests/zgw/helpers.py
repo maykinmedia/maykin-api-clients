@@ -7,6 +7,8 @@ The dates are fixed so the recorded cassettes keep matching.
 from dataclasses import dataclass
 from datetime import date
 
+from dateutil.relativedelta import relativedelta
+
 from maykin_api_clients.contrib.zgw import CatalogiClient
 from maykin_api_clients.contrib.zgw.catalogi import (
     BrondatumArchiefprocedure,
@@ -68,7 +70,7 @@ def _create_concept_zaaktype(
             handeling_initiator="Aanvragen",
             onderwerp="Test",
             handeling_behandelaar="Behandelen",
-            doorlooptijd="P30D",
+            doorlooptijd=relativedelta(days=30),
             opschorting_en_aanhouding_mogelijk=False,
             verlenging_mogelijk=False,
             publicatie_indicatie=False,
@@ -158,7 +160,7 @@ def _create_published_zaaktype(
             resultaattypeomschrijving=RESULTAATTYPEOMSCHRIJVING_AFGEHANDELD,
             selectielijstklasse=SELECTIELIJST_RESULTAAT,
             archiefnominatie="vernietigen",
-            archiefactietermijn="P10Y",
+            archiefactietermijn=relativedelta(years=10),
             brondatum_archiefprocedure=BrondatumArchiefprocedure(
                 afleidingswijze="afgehandeld"
             ),
