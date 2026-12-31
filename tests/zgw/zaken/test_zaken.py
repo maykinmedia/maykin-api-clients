@@ -31,6 +31,8 @@ def test_create_and_retrieve_zaak(
 
     retrieved = zaken_client.Zaak.retrieve(uuid=zaak.uuid)
     assert retrieved.omschrijving == "Broken street light"
+    assert retrieved.zaaktype_uuid == published_zaaktype.zaaktype.uuid
+    assert retrieved.status_uuid is None
 
 
 @pytest.mark.vcr

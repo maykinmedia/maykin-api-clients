@@ -22,6 +22,7 @@ from ..typing import (
     RolOmschrijvingGeneriek,
     Vertrouwelijkheidaanduiding,
 )
+from ..utils import _extract_uuid_from_detail_resource_url
 from .typing import BetrokkeneType, URLOrEmpty
 
 type Archiefstatus = Literal[
@@ -158,7 +159,13 @@ class Zaak(ZGWSchemaStruct):
     @property
     def zaaktype_uuid(self) -> UUID:
         """The UUID of the case type, taken from the end of its URL."""
-        return UUID(self.zaaktype.rstrip("/").rsplit("/", 1)[-1])
+        return _extract_uuid_from_detail_resource_url(self.zaaktype)
+
+    @property
+    def status_uuid(self) -> UUID | None:
+        if self.status is None:
+            return None
+        return _extract_uuid_from_detail_resource_url(self.status)
 
 
 class ZaakCreate(ZGWSchemaStruct):
